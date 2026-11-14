@@ -32,29 +32,48 @@ int main(int argc, char** argv)
 
     int result = 0;
 
+    //run a single test class with TEST_CLASS=TestToolbar (optionally with a function name argument);
+    //without it QtTest aborts the binary on a function name unknown to the first class
+    const QByteArray test_class = qgetenv("TEST_CLASS");
+
     {
-        TestFiles test_files;
-        result |= QTest::qExec(&test_files, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestFiles")
+        {
+            TestFiles test_files;
+            result |= QTest::qExec(&test_files, argc, argv);
+        }
     }
 
     {
-        TestToolbar test_toolbar;
-        result |= QTest::qExec(&test_toolbar, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestToolbar")
+        {
+            TestToolbar test_toolbar;
+            result |= QTest::qExec(&test_toolbar, argc, argv);
+        }
     }
 
     {
-        TestResultSettings test_result_settings;
-        result |= QTest::qExec(&test_result_settings, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestResultSettings")
+        {
+            TestResultSettings test_result_settings;
+            result |= QTest::qExec(&test_result_settings, argc, argv);
+        }
     }
 
     {
-        TestSettings test_settings;
-        result |= QTest::qExec(&test_settings, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestSettings")
+        {
+            TestSettings test_settings;
+            result |= QTest::qExec(&test_settings, argc, argv);
+        }
     }
 
     {
-        TestIcons test_icons;
-        result |= QTest::qExec(&test_icons, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestIcons")
+        {
+            TestIcons test_icons;
+            result |= QTest::qExec(&test_icons, argc, argv);
+        }
     }
 
     return result;

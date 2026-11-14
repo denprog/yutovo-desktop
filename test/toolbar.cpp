@@ -5,6 +5,10 @@
 #include <QCheckBox>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QTimer>
+#include <QApplication>
+#include <QMenu>
+#include <atomic>
 #include "../src/document_widget.h"
 #include "../src/document_window.h"
 #include "../src/graph_settings_dialog.h"
@@ -377,6 +381,72 @@ void TestToolbar::testGraphFormatAxes()
     QTest::qWait(500);
     QVERIFY(document->GetGraphFormat(el->id, current));
     QVERIFY(current.axis.width == 1 && current.axis.ticks);
+}
+
+//The undo of the reveal click returns the collapsed box - the full context menu and mouse path
+void TestToolbar::testHideResultUndo()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    document->InsertCode(false, true);
+    document->InsertString("234", true);
+    document->WaitTask(document->InsertEquation(yutovo_solver::ResultType::AUTO, true));
+    //wait for the solve: clicking the still-unsolved '~' places the caret differently
+    QTRY_VERIFY(QString::fromStdU32String(document->ToText()).contains("234=234."));
+
+    auto widget = window->findChild<DocumentWidget*>();
+    QVERIFY(widget);
+    auto document_window = window->findChild<DocumentWindow*>();
+    QVERIFY(document_window);
+
+    //place the caret into the result content the way a real click does (a click lands in a string;
+    //an arrow-key stop on the result row resolves differently and hides the whole result menu)
+    yutovo::Rect result_rect;
+    QVERIFY(document->GetElementRect(yutovo::ElementId{0, 0, 0, 0, 0, 0, 0, 2, 0}, result_rect));
+    document->WaitTask(document->MoveCaret(result_rect.left + result_rect.width / 2, result_rect.top + result_rect.height / 2, false));
+    QTest::qWait(200);
+    QVERIFY(!document->FindCurrentParentByType(yutovo::ElementType::AUTO_RESULT).empty());
+
+    //the context menu event opens the modal menu, a timer triggers the Hide item of the popup
+    std::atomic<bool> triggered(false);
+    QTimer::singleShot(300,
+        [&triggered, this]()
+        {
+            QMenu* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (!menu)
+                return;
+            for (auto* a : menu->actions())
+            {
+                if (a->text() == "Hide result")
+                {
+                    a->trigger();
+                    menu->close();
+                    triggered = true;
+                    break;
+                }
+            }
+
+        });
+    QPoint menu_pos = document_window->mapFromGlobal(widget->mapToGlobal(QPoint(100, 40)));
+    QContextMenuEvent event(QContextMenuEvent::Mouse, menu_pos, widget->mapToGlobal(QPoint(100, 40)));
+    QApplication::sendEvent(document_window, &event);
+    QTest::qWait(500);
+    QVERIFY(triggered.load());
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("Show result"));
+
+    //the click on the collapsed box reveals the content
+    yutovo::Rect rect;
+    QVERIFY(document->GetElementRect(yutovo::ElementId{0, 0, 0, 0, 0, 0, 0, 2, 0}, rect));
+    QPoint doc_point = document_window->GetDocumentPoint();
+    QTest::mouseClick(widget, Qt::LeftButton, Qt::NoModifier,
+        QPoint(rect.left + rect.width / 2 - doc_point.x(), rect.top + rect.height / 2 - doc_point.y()));
+    QTest::qWait(500);
+    QVERIFY(!QString::fromStdString(document->ToHtml()).contains("Show result"));
+
+    //the undo of the reveal returns the collapsed box
+    document->Undo();
+    QTest::qWait(1500);
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("Show result"));
 }
 
 void TestToolbar::testUnorderedList()

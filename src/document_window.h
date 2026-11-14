@@ -185,7 +185,6 @@ private:
 
     ElementId context_menu_graph_id;
     ElementId context_menu_matrix_id;
-    ElementId context_menu_hide_id;
 };
 
 #endif

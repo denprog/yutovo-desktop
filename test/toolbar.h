@@ -35,6 +35,7 @@ private slots:
     void testDeterminant();
     void testMatrixResize();
     void testMatrixToolbar();
+    void testHideResultUndo();
 
     void testUnorderedList();
 

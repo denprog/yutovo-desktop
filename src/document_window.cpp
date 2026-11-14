@@ -480,7 +480,6 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
     {
         menu.addSeparator();
         menu.addAction(hide_result);
-        context_menu_hide_id = id;
     }
 
     if (!menu.isEmpty())
@@ -707,6 +706,7 @@ void DocumentWindow::CreateMenus()
     if (hide_result)
         hide_result->deleteLater();
     hide_result = new QAction(tr("Hide result"), this);
+    hide_result->setObjectName("hide_result_action");
     connect(hide_result, &QAction::triggered, this, &DocumentWindow::OnHideResult);
 }
 
@@ -1103,7 +1103,7 @@ void DocumentWindow::OnMatrixSize()
 
 void DocumentWindow::OnHideResult()
 {
-    document->HideResult(context_menu_hide_id, true);
+    document->HideResult(true);
 }
 
 #ifdef TEST_APP
