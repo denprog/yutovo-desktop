@@ -346,7 +346,9 @@ void DocumentWidget::mousePressEvent(QMouseEvent *event)
     }
     else if (event->buttons() == Qt::RightButton)
     {
-        caret_moving_task_id = document->MoveCaret(x, y, false);
+        //a right click with an existing selection keeps it - the context menu works on the selection
+        if (s.selection_state.IsEmpty())
+            caret_moving_task_id = document->MoveCaret(x, y, false);
     }
 }
 

@@ -52,6 +52,7 @@ private slots:
     void testMenuRebuildDoesNotLeak();
     void testCopyPasteGraph();
     void testRightClickMovesCaretToResult();
+    void testRightClickKeepsSelection();
     void testCopyWrongParagraph();
     void testUserInterfaceParagraphFormats();
     void testGermanInterfaceTranslation();

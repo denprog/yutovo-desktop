@@ -1481,6 +1481,43 @@ void TestFiles::testRightClickMovesCaretToResult()
     QTRY_VERIFY(current_result_id() == result_id);
 }
 
+//A right click on a selection keeps the selection - the context menu works on it
+void TestFiles::testRightClickKeepsSelection()
+{
+    auto editor = window->findChild<DocumentWidget*>();
+    QVERIFY(editor);
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto document_window = window->findChild<DocumentWindow*>();
+    QVERIFY(document_window);
+
+    document->InsertString(U"TextString", true);
+    document->MoveCaretHome(false);
+    document->MoveCaretRight(false);
+    document->MoveCaretRight(true);
+    document->MoveCaretRight(true);
+    document->WaitTask(document->MoveCaretRight(true));
+    QVERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    auto el = document->FindByString(ElementId{0}, U"TextString");
+    QVERIFY(el);
+    Rect r;
+    QVERIFY(document->GetElementRect(el->id, r));
+    QPoint doc_point = document_window->GetDocumentPoint();
+
+    //a right click inside the selection - the selection stays
+    QTest::mouseClick(editor, Qt::RightButton, Qt::NoModifier, QPoint(r.left + 20 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    //a right click away from the selection keeps it too - the caret does not move while a selection exists, same as the web version
+    QTest::mouseClick(editor, Qt::RightButton, Qt::NoModifier, QPoint(r.left - 10 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    //a left click collapses the selection as before
+    QTest::mouseClick(editor, Qt::LeftButton, Qt::NoModifier, QPoint(r.left + 20 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(document->GetEditorState().selection_state.IsEmpty());
+}
+
 void TestFiles::testCopyWrongParagraph()
 {
     auto editor = window->findChild<DocumentWidget*>();
