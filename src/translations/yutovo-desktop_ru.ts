@@ -107,6 +107,10 @@
         <source>Functions</source>
         <translation>Функции</translation>
     </message>
+        <message>
+            <source>Statements</source>
+            <translation>Инструкции</translation>
+        </message>
     <message>
         <source>Units</source>
         <translation>Размерности</translation>

@@ -107,6 +107,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <source>Functions</source>
         <translation>Funções</translation>
     </message>
+        <message>
+            <source>Statements</source>
+            <translation>Instruções</translation>
+        </message>
     <message>
         <source>Units</source>
         <translation>Unidades</translation>

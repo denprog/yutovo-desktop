@@ -105,6 +105,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Funzioni</translation>
         </message>
         <message>
+            <source>Statements</source>
+            <translation>Istruzioni</translation>
+        </message>
+        <message>
             <source>Units</source>
             <translation>Unità</translation>
         </message>

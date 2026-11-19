@@ -105,6 +105,10 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Fonctions</translation>
         </message>
         <message>
+            <source>Statements</source>
+            <translation>Instructions</translation>
+        </message>
+        <message>
             <source>Units</source>
             <translation>Unités</translation>
         </message>

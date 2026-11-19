@@ -29,6 +29,7 @@ private slots:
     void OnCodeBlockBorderColorClicked();
     void OnNumbersColorClicked();
     void OnFunctionsColorClicked();
+    void OnStatementsColorClicked();
     void OnVariablesColorClicked();
     void OnUnitsColorClicked();
     void OnShapesColorClicked();

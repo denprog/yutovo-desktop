@@ -105,6 +105,10 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <source>Functions</source>
         <translation>Funktionen</translation>
     </message>
+        <message>
+            <source>Statements</source>
+            <translation>Anweisungen</translation>
+        </message>
     <message>
         <source>Units</source>
         <translation>Einheiten</translation>
