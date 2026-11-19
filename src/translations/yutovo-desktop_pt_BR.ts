@@ -1008,6 +1008,30 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <source>Equation</source>
         <translation>Igualdade</translation>
     </message>
+<message>
+    <source>Equal</source>
+    <translation>Igual</translation>
+</message>
+<message>
+    <source>Greater</source>
+    <translation>Maior</translation>
+</message>
+<message>
+    <source>Less</source>
+    <translation>Menor</translation>
+</message>
+<message>
+    <source>Greater or equal</source>
+    <translation>Maior ou igual</translation>
+</message>
+<message>
+    <source>Less or equal</source>
+    <translation>Menor ou igual</translation>
+</message>
+<message>
+    <source>Not equal</source>
+    <translation>Diferente</translation>
+</message>
     <message>
         <source>Sine</source>
         <translation>Seno</translation>

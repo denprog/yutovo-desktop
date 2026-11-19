@@ -1009,6 +1009,30 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Igualdad</translation>
     </message>
     <message>
+        <source>Equal</source>
+        <translation>Igual</translation>
+    </message>
+    <message>
+        <source>Greater</source>
+        <translation>Mayor</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Menor</translation>
+    </message>
+    <message>
+        <source>Greater or equal</source>
+        <translation>Mayor o igual</translation>
+    </message>
+    <message>
+        <source>Less or equal</source>
+        <translation>Menor o igual</translation>
+    </message>
+    <message>
+        <source>Not equal</source>
+        <translation>Distinto</translation>
+    </message>
+    <message>
         <source>Sine</source>
         <translation>Seno</translation>
     </message>

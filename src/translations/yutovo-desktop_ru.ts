@@ -1013,6 +1013,30 @@
         <translation>Равенство</translation>
     </message>
     <message>
+        <source>Equal</source>
+        <translation>Равно</translation>
+    </message>
+    <message>
+        <source>Greater</source>
+        <translation>Больше</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Меньше</translation>
+    </message>
+    <message>
+        <source>Greater or equal</source>
+        <translation>Больше или равно</translation>
+    </message>
+    <message>
+        <source>Less or equal</source>
+        <translation>Меньше или равно</translation>
+    </message>
+    <message>
+        <source>Not equal</source>
+        <translation>Не равно</translation>
+    </message>
+    <message>
         <source>Sine</source>
         <translation>Синус</translation>
     </message>

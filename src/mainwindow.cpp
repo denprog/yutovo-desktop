@@ -1043,6 +1043,36 @@ void MainWindow::CreateAlgebraToolbar()
     action = new QAction(LoadIcon(":/icons/images/algebra/equation.png"), tr("Equation") + " (=)", this);
     connect(action, &QAction::triggered, this, &MainWindow::OnEquation);
     algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/equal.png"), tr("Equal") + " (Ctrl+=)", this);
+    action->setObjectName("actionEqual");
+    connect(action, &QAction::triggered, this, &MainWindow::OnEqual);
+    algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/greater.png"), tr("Greater") + " (>)", this);
+    action->setObjectName("actionGreater");
+    connect(action, &QAction::triggered, this, &MainWindow::OnGreater);
+    algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/less.png"), tr("Less") + " (<)", this);
+    action->setObjectName("actionLess");
+    connect(action, &QAction::triggered, this, &MainWindow::OnLess);
+    algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/greater_equal.png"), tr("Greater or equal") + " (Ctrl+Shift+>)", this);
+    action->setObjectName("actionGreaterEqual");
+    connect(action, &QAction::triggered, this, &MainWindow::OnGreaterEqual);
+    algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/less_equal.png"), tr("Less or equal") + " (Ctrl+Shift+<)", this);
+    action->setObjectName("actionLessEqual");
+    connect(action, &QAction::triggered, this, &MainWindow::OnLessEqual);
+    algebra_toolbar->addAction(action);
+
+    action = new QAction(LoadIcon(":/icons/images/algebra/not_equal.png"), tr("Not equal") + " (Ctrl+Shift+=)", this);
+    action->setObjectName("actionNotEqual");
+    connect(action, &QAction::triggered, this, &MainWindow::OnNotEqual);
+    algebra_toolbar->addAction(action);
 }
 
 void MainWindow::CreateTrigonometryToolbar()
@@ -3022,6 +3052,48 @@ void MainWindow::OnEquation()
     auto document = GetCurrentDocument();
     if (document)
         document->InsertEquation(ResultType::AUTO, true);
+}
+
+void MainWindow::OnEqual()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertEqual(true);
+}
+
+void MainWindow::OnGreater()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertGreater(true);
+}
+
+void MainWindow::OnLess()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertLess(true);
+}
+
+void MainWindow::OnGreaterEqual()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertGreaterEqual(true);
+}
+
+void MainWindow::OnLessEqual()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertLessEqual(true);
+}
+
+void MainWindow::OnNotEqual()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertNotEqual(true);
 }
 
 void MainWindow::OnAssignment()

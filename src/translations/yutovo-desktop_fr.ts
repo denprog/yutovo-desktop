@@ -1009,6 +1009,30 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <source>Equation</source>
             <translation>Équation</translation>
         </message>
+<message>
+    <source>Equal</source>
+    <translation>Égal</translation>
+</message>
+<message>
+    <source>Greater</source>
+    <translation>Supérieur</translation>
+</message>
+<message>
+    <source>Less</source>
+    <translation>Inférieur</translation>
+</message>
+<message>
+    <source>Greater or equal</source>
+    <translation>Supérieur ou égal</translation>
+</message>
+<message>
+    <source>Less or equal</source>
+    <translation>Inférieur ou égal</translation>
+</message>
+<message>
+    <source>Not equal</source>
+    <translation>Différent</translation>
+</message>
         <message>
             <source>Sine</source>
             <translation>Sinus</translation>

@@ -29,6 +29,7 @@ private slots:
     void testGraphHistogram();
     void testGraphFormatAxes();
 
+    void testComparison();
     void testMatrix();
     void testVector();
     void testVectorElement();

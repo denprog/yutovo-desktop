@@ -1009,6 +1009,30 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Equation</source>
             <translation>Equazione</translation>
         </message>
+<message>
+    <source>Equal</source>
+    <translation>Uguale</translation>
+</message>
+<message>
+    <source>Greater</source>
+    <translation>Maggiore</translation>
+</message>
+<message>
+    <source>Less</source>
+    <translation>Minore</translation>
+</message>
+<message>
+    <source>Greater or equal</source>
+    <translation>Maggiore o uguale</translation>
+</message>
+<message>
+    <source>Less or equal</source>
+    <translation>Minore o uguale</translation>
+</message>
+<message>
+    <source>Not equal</source>
+    <translation>Diverso</translation>
+</message>
         <message>
             <source>Sine</source>
             <translation>Seno</translation>

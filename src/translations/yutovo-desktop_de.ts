@@ -1011,6 +1011,30 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Gleichung</translation>
     </message>
     <message>
+        <source>Equal</source>
+        <translation>Gleich</translation>
+    </message>
+    <message>
+        <source>Greater</source>
+        <translation>Größer</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Kleiner</translation>
+    </message>
+    <message>
+        <source>Greater or equal</source>
+        <translation>Größer oder gleich</translation>
+    </message>
+    <message>
+        <source>Less or equal</source>
+        <translation>Kleiner oder gleich</translation>
+    </message>
+    <message>
+        <source>Not equal</source>
+        <translation>Ungleich</translation>
+    </message>
+    <message>
         <source>Sine</source>
         <translation>Sinus</translation>
     </message>

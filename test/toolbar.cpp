@@ -784,6 +784,95 @@ void TestToolbar::testMatrixResize()
     QCOMPARE(document->ToText(), U"[[,],[,]]");
 }
 
+//The comparison operators in the algebra toolbar
+void TestToolbar::testComparison()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(toolbar);
+    QVERIFY(toolbar->isVisible());
+
+    //the actions are searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto find_action = 
+        [toolbar](const QString& name) -> QAction*
+        {
+            for (QAction* a : toolbar->actions())
+                if (a->objectName() == name)
+                    return a;
+            return nullptr;
+        };
+    QAction* equal = find_action("actionEqual");
+    QAction* greater = find_action("actionGreater");
+    QAction* less = find_action("actionLess");
+    QAction* greater_equal = find_action("actionGreaterEqual");
+    QAction* less_equal = find_action("actionLessEqual");
+    QAction* not_equal = find_action("actionNotEqual");
+    QVERIFY(equal);
+    QVERIFY(greater);
+    QVERIFY(less);
+    QVERIFY(greater_equal);
+    QVERIFY(less_equal);
+    QVERIFY(not_equal);
+    QVERIFY(!equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!greater->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!less->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!greater_equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!less_equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!not_equal->icon().pixmap(QSize(32, 32)).isNull());
+
+    document->InsertCode(false, true);
+    QTest::qWait(200);
+
+    document->InsertString(U"x", true);
+    equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"5", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"a", true);
+    greater->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"b", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>b");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"c", true);
+    less->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"d", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<d");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"e", true);
+    greater_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"f", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾f");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"g", true);
+    less_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"h", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾fg⩽h");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"i", true);
+    not_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"j", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾fg⩽hi≠j");
+}
+
 //The matrices toolbar holds the matrix and determinant buttons, the View menu toggles it
 void TestToolbar::testMatrixToolbar()
 {
