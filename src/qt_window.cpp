@@ -399,6 +399,11 @@ std::u32string QtWindow::Translate(ElementId id, const std::u32string& str)
     return QCoreApplication::translate("Solver", yutovo::ToBasicString(str).c_str()).toStdU32String();
 }
 
+void QtWindow::OnSearchState(const uint count, const uint current)
+{
+    emit SearchState(count, current);
+}
+
 void QtWindow::OnCaretMoved(const EditorState _editor_state)
 {
     if (!document)

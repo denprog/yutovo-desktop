@@ -16,6 +16,7 @@
 #include <QSettings>
 #include <QTranslator>
 #include <QProcess>
+#include <QPointer>
 #include <QPrinter>
 #include <QSortFilterProxyModel>
 #include <QNetworkAccessManager>
@@ -32,6 +33,7 @@
 class QMenu;
 class QPushButton;
 class DocumentWindow;
+class FindDialog;
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -159,6 +161,9 @@ private slots:
     void OnInsertCode();
 
     void OnInsertTextBlock();
+
+    void OnFind();
+    void OnFindReplace();
 
     void OnUnorderedList(QAction* marker_action);
 
@@ -344,6 +349,8 @@ private:
 
     std::unique_ptr<QtPdfWindow> pdf_window;
 
+    QPointer<FindDialog> find_dialog;
+
     std::unique_ptr<QProcess> service;
 
     QTranslator desktop_translator, editor_translator, qt_translator;
@@ -396,6 +403,8 @@ private:
     QAction* export_pdf_action = nullptr;
     QAction* print_action = nullptr;
 
+    QAction* find_action = nullptr;
+    QAction* replace_action = nullptr;
     QAction* undo_action = nullptr;
     QAction* redo_action = nullptr;
 

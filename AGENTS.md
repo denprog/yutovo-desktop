@@ -96,7 +96,7 @@ Follow the naming rules of the yutovo-editor sources. Local variables, class dat
 Always place braces on their own line for control structures.
 
 ### Parenthesized expressions
-Never leave two blank lines in a row — use at most one blank line between definitions or statements.
+Never leave two blank lines in a row — use at most one blank line between definitions or statements. This rule only collapses runs of two or more blank lines: do not remove blank lines down to zero where the code separates definitions or statement blocks with a single blank line — that blank line stays.
 
 Comments that precede a function, method, or class (header/descriptive comments above the definition) start with a capital letter; comments inside a function body start with a lowercase letter.
 

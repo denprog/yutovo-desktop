@@ -82,6 +82,10 @@ ColorsSettingsForm::ColorsSettingsForm(yutovo::Config& _config, QWidget *parent)
     c = QColor::fromRgb(config.text_block.frame_color.ToInt());
     form->text_block_frame_color->setStyleSheet(QString("background-color: %1").arg(c.name()));
     connect(form->text_block_frame_color, SIGNAL(clicked()), this, SLOT(OnTextBlockFrameColorClicked()));
+
+    c = QColor::fromRgb(config.search_highlight_color.ToInt());
+    form->search_highlight_color->setStyleSheet(QString("background-color: %1").arg(c.name()));
+    connect(form->search_highlight_color, SIGNAL(clicked()), this, SLOT(OnSearchHighlightColorClicked()));
 }
 
 ColorsSettingsForm::~ColorsSettingsForm()
@@ -262,5 +266,16 @@ void ColorsSettingsForm::OnTextBlockFrameColorClicked()
         QColor c = d.selectedColor();
         config.text_block.frame_color = yutovo::Color{(uint8_t)c.alpha(), (uint8_t)c.red(), (uint8_t)c.green(), (uint8_t)c.blue()};
         form->text_block_frame_color->setStyleSheet(QString("background-color: %1").arg(c.name()));
+    }
+}
+
+void ColorsSettingsForm::OnSearchHighlightColorClicked()
+{
+    QColorDialog d(QColor::fromRgba(config.search_highlight_color.ToInt()), this);
+    if (d.exec() == QDialog::Accepted)
+    {
+        QColor c = d.selectedColor();
+        config.search_highlight_color = yutovo::Color{(uint8_t)c.alpha(), (uint8_t)c.red(), (uint8_t)c.green(), (uint8_t)c.blue()};
+        form->search_highlight_color->setStyleSheet(QString("background-color: %1").arg(c.name()));
     }
 }

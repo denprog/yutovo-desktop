@@ -42,6 +42,7 @@ private slots:
     void OnPageBorderColorClicked();
     void OnTextBlockBackgroundColorClicked();
     void OnTextBlockFrameColorClicked();
+    void OnSearchHighlightColorClicked();
 
 private:
     Ui::ColorsSettingsForm *form;

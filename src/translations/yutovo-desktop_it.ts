@@ -476,7 +476,94 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         </message>
     </context>
     <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Trova</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Sostituisci</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Trova:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Sostituisci con:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Rispetta maiuscole/minuscole</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Parola intera</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Corrispondenza precedente (Maiusc+Invio)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Corrispondenza successiva (Invio)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Chiudi la finestra (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Sostituisci tutto</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Sostituisce la corrispondenza corrente e trova la successiva</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Sostituisce tutte le corrispondenze nel documento</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Non trovato</translation>
+    </message>
+</context>
+<context>
         <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Trova</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Sostituisci</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Trova...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Trova una sottostringa nel documento</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Sostituisci...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Sostituisci sottostringhe nel documento</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Evidenziazione ricerca</translation>
+    </message>
         <message>
             <source>This document online</source>
             <translation>Questo documento online</translation>

@@ -72,6 +72,7 @@ public:
     virtual std::u32string Translate(ElementId id, const std::u32string& str);
     
     virtual void OnCaretMoved(const EditorState _editor_state);
+    virtual void OnSearchState(const uint count, const uint current);
 
     virtual void OnFormatChanged(const EditorState editor_state);
 
@@ -108,6 +109,7 @@ private:
 signals:
     void DocumentUpdated(const Rect rect);
     void CaretMoved(const EditorState editor_state);
+    void SearchState(uint count, uint current);
     void DocumentChanged(const bool changed);
     void SaveResult(const uint task_id, IOResult result);
     void LoadResult(const uint task_id, IOResult result);

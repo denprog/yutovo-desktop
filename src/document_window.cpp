@@ -47,6 +47,7 @@ DocumentWindow::DocumentWindow(yutovo::Config& _config, QSettings& _settings, QW
     connect(document_widget, &DocumentWidget::WheelHorizontal, this, &DocumentWindow::OnWheelHorizontal);
 
     connect(&document_widget->window, &QtWindow::CaretMoved, this, &DocumentWindow::OnCaretMoved);
+    connect(&document_widget->window, &QtWindow::SearchState, this, &DocumentWindow::OnSearchState);
     connect(&document_widget->window, &QtWindow::DocumentChanged, this, &DocumentWindow::OnDocumentChanged);
     connect(&document_widget->window, &QtWindow::SaveResult, this, &DocumentWindow::OnSaveResult);
     connect(&document_widget->window, &QtWindow::LoadResult, this, &DocumentWindow::OnLoadResult);
@@ -737,6 +738,11 @@ void DocumentWindow::OnCaretMoved(const EditorState editor_state)
     emit CaretMoved(editor_state);
 }
 
+void DocumentWindow::OnSearchState(uint count, uint current)
+{
+    emit SearchState(count, current);
+}
+
 void DocumentWindow::OnSaveResult(const uint task_id, IOResult result)
 {
     emit SaveResult(task_id, result);
@@ -1050,6 +1056,11 @@ void DocumentWindow::OnComplexFormExponential()
 ElementId DocumentWindow::GetResultId()
 {
     return document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::COMPLEX_RESULT});
+}
+
+DocumentPtr DocumentWindow::GetDocument() const
+{
+    return document;
 }
 
 void DocumentWindow::OnCopyImage()

@@ -84,6 +84,8 @@ add_executable(${PROJECT_NAME} WIN32
     set_uint_dialog.ui
     set_uint_dialog.cpp
     matrix_dialog.cpp
+    find_dialog.ui
+    find_dialog.cpp
     set_unit_dialog.ui
     set_unit_dialog.cpp
     colors_settings_form.ui

@@ -93,7 +93,94 @@ You assume all responsibility and risk in relation to your use of this applicati
     </message>
 </context>
 <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Replace</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Find:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Replace with:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Match case</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Match whole word</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Previous match (Shift+Enter)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Next match (Enter)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Close the dialog (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Replace all</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Replace the current match and find the next one</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Replace every match in the document</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Not found</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Replace</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Find...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Find a substring in the document</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Replace...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Replace substrings in the document</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Search highlight</translation>
+    </message>
     <message>
         <source>This document online</source>
         <translation>This document online</translation>

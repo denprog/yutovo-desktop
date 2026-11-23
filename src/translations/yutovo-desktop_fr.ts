@@ -476,7 +476,94 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
         </message>
     </context>
     <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Remplacer</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Rechercher :</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Remplacer par :</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Respecter la casse</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Mot entier</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Résultat précédent (Maj+Entrée)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Résultat suivant (Entrée)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Fermer la boîte de dialogue (Échap)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Tout remplacer</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Remplacer le résultat actuel et rechercher le suivant</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Remplacer tous les résultats du document</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Introuvable</translation>
+    </message>
+</context>
+<context>
         <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Remplacer</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Rechercher...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Rechercher une sous-chaîne dans le document</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Remplacer...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Remplacer des sous-chaînes dans le document</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Surbrillance de recherche</translation>
+    </message>
         <message>
             <source>This document online</source>
             <translation>Ce document en ligne</translation>

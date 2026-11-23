@@ -29,6 +29,8 @@ public:
 
     void CreateMenus();
 
+    yutovo::DocumentPtr GetDocument() const;
+
 private slots:
     void OnVerticalValueChanged(int value);
     void OnHorizontalValueChanged(int value);
@@ -37,6 +39,7 @@ private slots:
     void OnWheelHorizontal(const int value);
 
     void OnCaretMoved(const EditorState editor_state);
+    void OnSearchState(uint count, uint current);
     void OnSaveResult(const uint task_id, IOResult result);
     void OnLoadResult(const uint task_id, IOResult result);
     void OnLoadInclude(const uint task_id, const QString& file_name);
@@ -93,6 +96,7 @@ private slots:
 
 signals:
     void CaretMoved(const EditorState editor_state);
+    void SearchState(uint count, uint current);
     void DocumentChanged(const bool changed);
     void SaveResult(const uint task_id, IOResult result);
     void LoadResult(const uint task_id, IOResult result);

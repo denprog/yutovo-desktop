@@ -7,6 +7,7 @@
 #include "toolbar.h"
 #include "result_settings.h"
 #include "settings.h"
+#include "find.h"
 #include "icons.h"
 
 int main(int argc, char** argv)
@@ -65,6 +66,14 @@ int main(int argc, char** argv)
         {
             TestSettings test_settings;
             result |= QTest::qExec(&test_settings, argc, argv);
+        }
+    }
+
+    {
+        if (test_class.isEmpty() || test_class == "TestFind")
+        {
+            TestFind test_find;
+            result |= QTest::qExec(&test_find, argc, argv);
         }
     }
 

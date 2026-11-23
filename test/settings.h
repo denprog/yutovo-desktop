@@ -25,6 +25,7 @@ private slots:
 
     void testResultSettingsApplyToOpenDocuments();
     void testResultSettingsKeptWhenNotChanged();
+    void testSearchHighlightColorButton();
 
 private:
     MainWindow* window;

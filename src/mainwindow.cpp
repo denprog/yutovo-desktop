@@ -38,6 +38,7 @@
 #include <yutovo-editor/style.h>
 #include <yutovo-calculator/math_helper.h>
 #include "document_window.h"
+#include "find_dialog.h"
 #include "about_dialog.h"
 #include "settings_dialog.h"
 #include "properties_dialog.h"
@@ -445,6 +446,10 @@ void MainWindow::AddEditorTab(const QString name, const QString tooltip)
 
     wnd->CreateDocument();
 
+    //currentChanged fires before the document exists - point the find dialog at the ready document
+    if (find_dialog)
+        find_dialog->SetDocumentWindow(wnd);
+
     auto document = GetCurrentDocument();
     auto s = wnd->document_widget->size();
     document->Resize(s.width(), s.height());
@@ -567,6 +572,22 @@ void MainWindow::CreateActions()
     //edit menu and toolbar
     QMenu* edit_menu = menuBar()->addMenu(tr("&Edit"));
 
+    find_action = new QAction(LoadIcon(":/icons/images/standard/find.png"), tr("&Find..."), this);
+    find_action->setObjectName("find_action");
+    find_action->setShortcut(QKeySequence::Find);
+    find_action->setStatusTip(tr("Find a substring in the document"));
+    find_action->setToolTip(tr("Find") + " (Ctrl+F)");
+    connect(find_action, &QAction::triggered, this, &MainWindow::OnFind);
+    edit_menu->addAction(find_action);
+
+    replace_action = new QAction(LoadIcon(":/icons/images/standard/find_replace.png"), tr("&Replace..."), this);
+    replace_action->setObjectName("replace_action");
+    replace_action->setShortcut(QKeySequence::Replace);
+    replace_action->setStatusTip(tr("Replace substrings in the document"));
+    replace_action->setToolTip(tr("Replace") + " (Ctrl+R)");
+    connect(replace_action, &QAction::triggered, this, &MainWindow::OnFindReplace);
+    edit_menu->addAction(replace_action);
+
     edit_menu->addSeparator();
     standard_toolbar->addSeparator();
 
@@ -607,6 +628,10 @@ void MainWindow::CreateActions()
     connect(paste_action, &QAction::triggered, this, &MainWindow::Paste);
     edit_menu->addAction(paste_action);
     standard_toolbar->addAction(paste_action);
+
+    standard_toolbar->addSeparator();
+    standard_toolbar->addAction(find_action);
+    standard_toolbar->addAction(replace_action);
 
     standard_toolbar->addSeparator();
 
@@ -2577,6 +2602,10 @@ bool MainWindow::OnCloseEditorTab(int index)
 
 void MainWindow::OnEditorChanged(int index)
 {
+    //the find dialog keeps acting on the current tab
+    if (find_dialog)
+        find_dialog->SetDocumentWindow((DocumentWindow*)ui->editor_tabs->widget(index));
+
     auto document = GetCurrentDocument();
     if (!document)
         return;
@@ -2624,6 +2653,25 @@ void MainWindow::OnInsertTextBlock()
     auto document = GetCurrentDocument();
     if (document)
         document->InsertTextBlock(true);
+}
+
+void MainWindow::OnFind()
+{
+    if (!find_dialog)
+        find_dialog = new FindDialog(this);
+    find_dialog->SetDocumentWindow((DocumentWindow*)ui->editor_tabs->currentWidget());
+    find_dialog->SetReplaceMode(false);
+    find_dialog->Activate();
+}
+
+void MainWindow::OnFindReplace()
+{
+    //an open find dialog turns into the replace dialog - the search state is kept
+    if (!find_dialog)
+        find_dialog = new FindDialog(this);
+    find_dialog->SetDocumentWindow((DocumentWindow*)ui->editor_tabs->currentWidget());
+    find_dialog->SetReplaceMode(true);
+    find_dialog->Activate();
 }
 
 void MainWindow::OnUnorderedList(QAction* marker_action)
@@ -3911,6 +3959,7 @@ void MainWindow::WriteSettings()
     settings.setValue("page_border_color", config.page_border_color.ToInt());
     settings.setValue("text_block_background_color", config.text_block.background_color.ToInt());
     settings.setValue("text_block_frame_color", config.text_block.frame_color.ToInt());
+    settings.setValue("search_highlight_color", config.search_highlight_color.ToInt());
     settings.endGroup();
 
     settings.beginGroup("Fonts");
@@ -4074,6 +4123,7 @@ void MainWindow::ReadSettings()
     config.text_block.background_color = Color::FromInt(settings.value("text_block_background_color",
         Color::FromHex("#f0f0c2").ToInt()).toInt());
     config.text_block.frame_color = Color::FromInt(settings.value("text_block_frame_color", Color::White().ToInt()).toInt());
+    config.search_highlight_color = Color::FromInt(settings.value("search_highlight_color", Color::FromHex("#ffb84d").ToInt()).toInt());
     settings.endGroup();
 
     settings.beginGroup("Calculator");
