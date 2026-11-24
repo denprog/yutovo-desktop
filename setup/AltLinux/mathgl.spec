@@ -98,5 +98,5 @@ rm -f %{buildroot}%{_bindir}/mgl.cgi
 %{_libdir}/cmake/mathgl2/
 
 %changelog
-* Thu Oct 16 2026 Denis Gordenin <denis@yutovo.com> - 8.0.3-alt1
+* Thu Oct 16 2026 Denis Gordenin <denprog@altlinux.ru> - 8.0.3-alt1
 - Initial build for ALT Sisyphus

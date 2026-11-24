@@ -315,11 +315,11 @@ update-mime-database %{_datadir}/mime &> /dev/null || :
 %{_datadir}/%{name}/
 
 %changelog
-* Sun Oct 18 2026 Denis Gordenin <denis@yutovo.com> - 1.8.1-alt1
+* Sun Oct 18 2026 Denis Gordenin <denprog@altlinux.ru> - 1.8.1-alt1
 - Update to 1.8.1: release branches of all submodules (logger 1.0.7,
   calculator 1.6.2, solver 1.3.2 with boost::process v2, editor 1.8.1)
 
-* Mon Oct 12 2026 Denis Gordenin <denis@yutovo.com> - 1.7.1-alt2
+* Mon Oct 12 2026 Denis Gordenin <denprog@altlinux.ru> - 1.7.1-alt2
 - Use system libraries from Sisyphus: giac (libgiac-devel, shared), libharu,
   libgmpxx and boost modules instead of bundled sources
 - Bundled boost 1.83 headers stay for the solver only: it uses the
@@ -328,11 +328,11 @@ update-mime-database %{_datadir}/mime &> /dev/null || :
   bundled mathgl is linked as a shared library (shipped in the package)
 - mathgl is still built from source (not packaged in Sisyphus)
 
-* Mon Aug 31 2026 Denis Gordenin <denis@yutovo.com> - 1.7.1-alt1
+* Mon Aug 31 2026 Denis Gordenin <denprog@altlinux.ru> - 1.7.1-alt1
 - Update to 1.7.1: giac 2.0.0 replaces symengine, new yutovo-calculator 1.6.1,
   yutovo-solver 1.3.1, yutovo-library 1.1.1 (make_library.sh)
 - Package the yutovo-solver-calculator-worker helper binary
 - Use system gmp/mpfr/boost instead of bundled static builds
 
-* Mon Jun 29 2026 Denis Gordenin <denis@yutovo.com> - 1.6.2-alt1
+* Mon Jun 29 2026 Denis Gordenin <denprog@altlinux.ru> - 1.6.2-alt1
 - Build for ALT Linux: symengine from source, adapted deps, fixed macros
