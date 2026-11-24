@@ -1,8 +1,2 @@
-spec: setup/AltLinux/yutovo-desktop.spec
-tar.gz: . name=yutovo-desktop-@version@ exclude=.gear-rules exclude=modules/** exclude=third-party/**
-tar.gz: modules/yutovo-logger name=yutovo-logger-1.0.8
-tar.gz: modules/yutovo-calculator name=yutovo-calculator-1.7.1
-tar.gz: modules/yutovo-solver name=yutovo-solver-1.4.1
-tar.gz: modules/yutovo-editor name=yutovo-editor-@version@
-tar.gz: modules/yutovo-library name=yutovo-library-1.2.1
-tar.gz: third-party/mathgl name=mathgl-8.0.3
+spec: setup/AltLinux/mathgl.spec
+tar: third-party/mathgl name=mathgl-8.0.3
