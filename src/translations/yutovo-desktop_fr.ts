@@ -1069,6 +1069,46 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Crochets</translation>
         </message>
         <message>
+            <source>Module brackets</source>
+            <translation>Barres de module</translation>
+        </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrices</translation>
+        </message>
+        <message>
+            <source>Matrix</source>
+            <translation>Matrice</translation>
+        </message>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Insérer une matrice</translation>
+        </message>
+        <message>
+            <source>Determinant</source>
+            <translation>Déterminant</translation>
+        </message>
+        <message>
+            <source>Insert determinant</source>
+            <translation>Insérer un déterminant</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vecteur</translation>
+        </message>
+        <message>
+            <source>Insert vector</source>
+            <translation>Insérer un vecteur</translation>
+        </message>
+        <message>
+            <source>Vector with arrow</source>
+            <translation>Vecteur avec flèche</translation>
+        </message>
+        <message>
+            <source>Insert vector with arrow</source>
+            <translation>Insérer un vecteur avec flèche</translation>
+        </message>
+        <message>
             <source>Radian</source>
             <translation>Radian</translation>
         </message>
@@ -1599,6 +1639,21 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
         <message>
             <source>Evaluate at point</source>
             <translation>Évaluer en un point</translation>
+        </message>
+    </context>
+    <context>
+        <name>MatrixDialog</name>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Insérer une matrice</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Lignes</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colonnes</translation>
         </message>
     </context>
     <context>

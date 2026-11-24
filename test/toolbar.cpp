@@ -724,6 +724,60 @@ void TestToolbar::testVectorElement()
     QCOMPARE(document->ToText(), U"a+b");
 }
 
+//The module brackets toolbar button
+void TestToolbar::testModuleBrackets()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the action is searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(toolbar);
+    QAction* action = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionModuleBrackets")
+            action = a;
+    }
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    //the button is placed right after the square brackets button
+    QAction* square = nullptr;
+    const QList<QAction*>& acts = toolbar->actions();
+    int square_pos = -1;
+    int module_pos = -1;
+    for (int i = 0; i < acts.size(); ++i)
+    {
+        if (acts[i]->objectName() == "actionModuleBrackets")
+            module_pos = i;
+        //the square brackets action has no objectName, it is found by its text
+        if (acts[i]->text() == "Square brackets")
+            square_pos = i;
+    }
+    QVERIFY(square_pos >= 0);
+    QCOMPARE(module_pos, square_pos + 1);
+
+    document->InsertCode(false, true);
+    action->trigger();
+    QTest::qWait(200);
+    document->InsertString("5", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"|5|");
+
+    document->Undo();
+    document->WaitUndo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"||");
+
+    document->Redo();
+    document->WaitRedo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"|5|");
+}
+
 //The determinant toolbar button
 void TestToolbar::testDeterminant()
 {

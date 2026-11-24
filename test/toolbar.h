@@ -33,6 +33,7 @@ private slots:
     void testMatrix();
     void testVector();
     void testVectorElement();
+    void testModuleBrackets();
     void testDeterminant();
     void testMatrixResize();
     void testMatrixToolbar();

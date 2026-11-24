@@ -1068,6 +1068,46 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Colchetes</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Barras de módulo</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrizes</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matriz</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Inserir matriz</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinante</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Inserir determinante</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vetor</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Inserir vetor</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vetor com seta</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Inserir vetor com seta</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Radiano</translation>
     </message>
@@ -1598,6 +1638,21 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     <message>
         <source>Evaluate at point</source>
         <translation>Avaliar no ponto</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Inserir matriz</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Colunas</translation>
     </message>
 </context>
 <context>

@@ -1072,6 +1072,46 @@
         <translation>Квадратные скобки</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Прямые скобки</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Матрицы</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Матрица</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Вставить матрицу</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Определитель</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Вставить определитель</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Вектор</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Вставить вектор</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Вектор со стрелкой</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Вставить вектор со стрелкой</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Радиан</translation>
     </message>
@@ -1602,6 +1642,21 @@
     <message>
         <source>Evaluate at point</source>
         <translation>Вычислить в точке</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Вставить матрицу</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Строки</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Столбцы</translation>
     </message>
 </context>
 <context>

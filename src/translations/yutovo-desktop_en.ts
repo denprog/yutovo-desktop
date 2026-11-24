@@ -154,6 +154,42 @@ You assume all responsibility and risk in relation to your use of this applicati
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Matrices</source>
+        <translation>Matrices</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matrix</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insert matrix</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinant</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Insert determinant</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vector</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Insert vector</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vector with arrow</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Insert vector with arrow</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Find</translation>
     </message>
@@ -468,6 +504,21 @@ You assume all responsibility and risk in relation to your use of this applicati
     <message>
         <source>Evaluate at point</source>
         <translation>Evaluate at point</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insert matrix</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Rows</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Columns</translation>
     </message>
 </context>
 <context>

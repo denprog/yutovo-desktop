@@ -201,6 +201,7 @@ private slots:
     void OnProduct();
     void OnRoundBrackets();
     void OnSquareBrackets();
+    void OnModuleBrackets();
     void OnRadian();
     void OnDegree();
     void OnMinute();

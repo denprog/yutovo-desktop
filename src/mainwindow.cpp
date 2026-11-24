@@ -1009,6 +1009,12 @@ void MainWindow::CreateAlgebraToolbar()
     connect(action, &QAction::triggered, this, &MainWindow::OnSquareBrackets);
     algebra_toolbar->addAction(action);
 
+    action = new QAction(LoadIcon(":/icons/images/algebra/module_brackets.png"), tr("Module brackets"), this);
+    action->setObjectName("actionModuleBrackets");
+    action->setToolTip(tr("Module brackets"));
+    connect(action, &QAction::triggered, this, &MainWindow::OnModuleBrackets);
+    algebra_toolbar->addAction(action);
+
     action = new QAction(LoadIcon(":/icons/images/algebra/evaluation_bar.png"), tr("Evaluate at point"), this);
     action->setObjectName("actionEvaluationBar");
     action->setToolTip(tr("Evaluate at point"));
@@ -3030,6 +3036,13 @@ void MainWindow::OnSquareBrackets()
     auto document = GetCurrentDocument();
     if (document)
         document->InsertSquareBrackets(true);
+}
+
+void MainWindow::OnModuleBrackets()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertModuleBrackets(true);
 }
 
 void MainWindow::OnRadian()

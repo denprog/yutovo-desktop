@@ -1068,6 +1068,46 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Corchetes</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Barras de módulo</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrices</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matriz</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insertar matriz</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinante</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Insertar determinante</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vector</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Insertar vector</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vector con flecha</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Insertar vector con flecha</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Radián</translation>
     </message>
@@ -1598,6 +1638,21 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
     <message>
         <source>Evaluate at point</source>
         <translation>Evaluar en un punto</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insertar matriz</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Filas</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Columnas</translation>
     </message>
 </context>
 <context>

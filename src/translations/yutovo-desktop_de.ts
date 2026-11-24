@@ -1070,6 +1070,46 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Eckige Klammern</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Betragsstriche</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrizen</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matrix</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Matrix einfügen</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinante</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Determinante einfügen</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vektor</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Vektor einfügen</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vektor mit Pfeil</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Vektor mit Pfeil einfügen</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Radiant</translation>
     </message>
@@ -1600,6 +1640,21 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
     <message>
         <source>Evaluate at point</source>
         <translation>An einem Punkt auswerten</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Matrix einfügen</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Zeilen</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Spalten</translation>
     </message>
 </context>
 <context>

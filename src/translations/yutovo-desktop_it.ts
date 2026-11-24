@@ -1069,6 +1069,46 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Parentesi quadre</translation>
         </message>
         <message>
+            <source>Module brackets</source>
+            <translation>Barre di modulo</translation>
+        </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrici</translation>
+        </message>
+        <message>
+            <source>Matrix</source>
+            <translation>Matrice</translation>
+        </message>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Inserisci matrice</translation>
+        </message>
+        <message>
+            <source>Determinant</source>
+            <translation>Determinante</translation>
+        </message>
+        <message>
+            <source>Insert determinant</source>
+            <translation>Inserisci determinante</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vettore</translation>
+        </message>
+        <message>
+            <source>Insert vector</source>
+            <translation>Inserisci vettore</translation>
+        </message>
+        <message>
+            <source>Vector with arrow</source>
+            <translation>Vettore con freccia</translation>
+        </message>
+        <message>
+            <source>Insert vector with arrow</source>
+            <translation>Inserisci vettore con freccia</translation>
+        </message>
+        <message>
             <source>Radian</source>
             <translation>Radiante</translation>
         </message>
@@ -1599,6 +1639,21 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Evaluate at point</source>
             <translation>Valuta in un punto</translation>
+        </message>
+    </context>
+    <context>
+        <name>MatrixDialog</name>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Inserisci matrice</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Righe</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colonne</translation>
         </message>
     </context>
     <context>
