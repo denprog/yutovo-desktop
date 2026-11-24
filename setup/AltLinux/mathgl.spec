@@ -34,8 +34,6 @@ high-quality scientific graphics.
 Summary: Development files for MathGL
 Group: Sciences/Mathematics
 Requires: libmgl8 = %{version}-%{release}
-Requires: libpng-devel
-Requires: zlib-devel
 %description -n libmgl-devel
 Development files (headers, CMake import configs) for MathGL,
 a cross-platform library for making high-quality scientific graphics.
