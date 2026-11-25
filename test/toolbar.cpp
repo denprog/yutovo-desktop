@@ -681,7 +681,7 @@ void TestToolbar::testVector()
     document->MoveCaretRight(false);
     document->WaitTask(document->InsertString("2", true));
     QTest::qWait(500);
-    QCOMPARE(document->ToText(), U"[[1],[2]]");
+    QCOMPARE(document->ToText(), U"((1),(2))");
 }
 
 //The vector with arrow toolbar button
