@@ -4670,6 +4670,8 @@ void MainWindow::EnableButtons(bool enable)
     copy_action->setEnabled(enable);
     paste_action->setEnabled(enable);
     cut_action->setEnabled(enable);
+    find_action->setEnabled(enable);
+    replace_action->setEnabled(enable);
     properties_action->setEnabled(enable);
     recalculate_action->setEnabled(enable);
     calculator_action->setEnabled(enable);
