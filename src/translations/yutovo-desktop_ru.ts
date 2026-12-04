@@ -317,6 +317,14 @@
         <source>Link</source>
         <translation>Ссылка</translation>
     </message>
+    <message>
+        <source>Matrix size</source>
+        <translation>Размер матрицы</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Размер определителя</translation>
+    </message>
 </context>
 <context>
     <name>DocumentsSettingsForm</name>

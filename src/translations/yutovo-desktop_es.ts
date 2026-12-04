@@ -372,6 +372,14 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <source>Link</source>
         <translation>Enlace</translation>
     </message>
+    <message>
+        <source>Matrix size</source>
+        <translation>Tamaño de la matriz</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Tamaño del determinante</translation>
+    </message>
 </context>
 <context>
     <name>DocumentsSettingsForm</name>

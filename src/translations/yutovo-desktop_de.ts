@@ -315,6 +315,14 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <source>Link</source>
         <translation>Link</translation>
     </message>
+    <message>
+        <source>Matrix size</source>
+        <translation>Matrixgröße</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Determinantengröße</translation>
+    </message>
 </context>
 <context>
     <name>DocumentsSettingsForm</name>

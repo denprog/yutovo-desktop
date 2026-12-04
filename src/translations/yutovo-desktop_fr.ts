@@ -314,6 +314,14 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <source>Link</source>
             <translation>Lien</translation>
         </message>
+        <message>
+            <source>Matrix size</source>
+            <translation>Taille de la matrice</translation>
+        </message>
+        <message>
+            <source>Determinant size</source>
+            <translation>Taille du déterminant</translation>
+        </message>
     </context>
     <context>
         <name>DocumentsSettingsForm</name>

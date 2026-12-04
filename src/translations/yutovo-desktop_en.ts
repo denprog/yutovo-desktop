@@ -664,4 +664,15 @@ You assume all responsibility and risk in relation to your use of this applicati
         <translation>Download: &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;</translation>
     </message>
 </context>
+<context>
+    <name>DocumentWindow</name>
+    <message>
+        <source>Matrix size</source>
+        <translation>Matrix size</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Determinant size</translation>
+    </message>
+</context>
 </TS>

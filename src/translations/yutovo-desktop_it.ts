@@ -314,6 +314,14 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Link</source>
             <translation>Collegamento</translation>
         </message>
+        <message>
+            <source>Matrix size</source>
+            <translation>Dimensione della matrice</translation>
+        </message>
+        <message>
+            <source>Determinant size</source>
+            <translation>Dimensione del determinante</translation>
+        </message>
     </context>
     <context>
         <name>DocumentsSettingsForm</name>
