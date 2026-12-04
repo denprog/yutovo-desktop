@@ -82,6 +82,7 @@ void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
     Add(QKeySequence("Ctrl+Shift+,"), "\\cmp_less_equal", std::function<void ()>(std::bind(&Document::InsertLessEqual, document.get(), true)), 
         CommandContext::Formula);
     Add(QKeySequence("Ctrl+Shift+C"), "\\code", std::function<void ()>(std::bind(&Document::InsertCode, document.get(), false, true)));
+    Add(QKeySequence("Ctrl+Shift+X"), "\\text_block", std::function<void ()>(std::bind(&Document::InsertTextBlock, document.get(), true)));
     Add(QKeySequence("Ctrl+Shift+D"), "\\div", std::function<void ()>(std::bind(&Document::InsertDivision, document.get(), true, false)));
     Add(QKeySequence(""), '+', "\\plus", std::function<void ()>(std::bind(&Document::InsertPlus, document.get(), true, false)), 
         CommandContext::Formula);
