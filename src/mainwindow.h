@@ -89,6 +89,8 @@ private:
     void CreateCalculusToolbar();
     void CreateStatusBar();
 
+    void UpdateActionToolTips();
+
     void SetFocus();
 
     void New();

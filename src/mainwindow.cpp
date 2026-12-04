@@ -38,6 +38,7 @@
 #include <yutovo-editor/style.h>
 #include <yutovo-calculator/math_helper.h>
 #include "document_window.h"
+#include "command_map.h"
 #include "find_dialog.h"
 #include "about_dialog.h"
 #include "settings_dialog.h"
@@ -142,6 +143,7 @@ void MainWindow::Start(QString filename)
     CreateLogicalToolbar();
     CreateCalculusToolbar();
     CreateStatusBar();
+    UpdateActionToolTips();
 
     //restore toolbar positions now that they exist
     const auto state = settings.value("MainWindow/state", QByteArray()).toByteArray();
@@ -393,7 +395,8 @@ void MainWindow::SetupGuiActions()
     CreateMatrixToolbar();
     CreateLogicalToolbar();
     CreateCalculusToolbar();
-    
+    UpdateActionToolTips();
+
     if (!saved_state.isEmpty())
         restoreState(saved_state);
     
@@ -460,6 +463,9 @@ void MainWindow::AddEditorTab(const QString name, const QString tooltip)
     UpdateCaption();
 
     EnableButtons(true);
+
+    //the editor shortcuts of the new document are known now - refresh the action tooltips
+    UpdateActionToolTips();
 }
 
 DocumentPtr MainWindow::GetCurrentDocument()
@@ -576,7 +582,7 @@ void MainWindow::CreateActions()
     find_action->setObjectName("find_action");
     find_action->setShortcut(QKeySequence::Find);
     find_action->setStatusTip(tr("Find a substring in the document"));
-    find_action->setToolTip(tr("Find") + " (Ctrl+F)");
+    find_action->setToolTip(tr("Find"));
     connect(find_action, &QAction::triggered, this, &MainWindow::OnFind);
     edit_menu->addAction(find_action);
 
@@ -584,21 +590,21 @@ void MainWindow::CreateActions()
     replace_action->setObjectName("replace_action");
     replace_action->setShortcut(QKeySequence::Replace);
     replace_action->setStatusTip(tr("Replace substrings in the document"));
-    replace_action->setToolTip(tr("Replace") + " (Ctrl+R)");
+    replace_action->setToolTip(tr("Replace"));
     connect(replace_action, &QAction::triggered, this, &MainWindow::OnFindReplace);
     edit_menu->addAction(replace_action);
 
     edit_menu->addSeparator();
     standard_toolbar->addSeparator();
 
-    undo_action = new QAction(LoadIcon(":/icons/images/standard/undo.png"), tr("U&ndo") + " (Ctrl+Z)", this);
+    undo_action = new QAction(LoadIcon(":/icons/images/standard/undo.png"), tr("U&ndo"), this);
     undo_action->setShortcuts(QKeySequence::Undo);
     undo_action->setStatusTip(tr("Undo the last operation"));
     connect(undo_action, &QAction::triggered, this, &MainWindow::Undo);
     edit_menu->addAction(undo_action);
     standard_toolbar->addAction(undo_action);
 
-    redo_action = new QAction(LoadIcon(":/icons/images/standard/redo.png"), tr("&Redo") + " (Ctrl+Y)", this);
+    redo_action = new QAction(LoadIcon(":/icons/images/standard/redo.png"), tr("&Redo"), this);
     redo_action->setShortcuts(QKeySequence::Redo);
     redo_action->setStatusTip(tr("Redo the last operation"));
     connect(redo_action, &QAction::triggered, this, &MainWindow::Redo);
@@ -608,27 +614,29 @@ void MainWindow::CreateActions()
     edit_menu->addSeparator();
     standard_toolbar->addSeparator();
 
-    cut_action = new QAction(LoadIcon(":/icons/images/standard/cut.png"), tr("Cu&t") + " (Shift+Del)", this);
+    cut_action = new QAction(LoadIcon(":/icons/images/standard/cut.png"), tr("Cu&t"), this);
     cut_action->setShortcuts(QKeySequence::Cut);
     cut_action->setStatusTip(tr("Cut the current selection's contents to the clipboard"));
     connect(cut_action, &QAction::triggered, this, &MainWindow::Cut);
     edit_menu->addAction(cut_action);
     standard_toolbar->addAction(cut_action);
 
-    copy_action = new QAction(LoadIcon(":/icons/images/standard/copy.png"), tr("&Copy") + " (Ctrl+Ins)", this);
+    copy_action = new QAction(LoadIcon(":/icons/images/standard/copy.png"), tr("&Copy"), this);
     copy_action->setShortcuts(QKeySequence::Copy);
     copy_action->setStatusTip(tr("Copy the current selection's contents to the clipboard"));
     connect(copy_action, &QAction::triggered, this, &MainWindow::Copy);
     edit_menu->addAction(copy_action);
     standard_toolbar->addAction(copy_action);
 
-    paste_action = new QAction(LoadIcon(":/icons/images/standard/paste.png"), tr("&Paste") + " (Shift+Ins)", this);
+    paste_action = new QAction(LoadIcon(":/icons/images/standard/paste.png"), tr("&Paste"), this);
     paste_action->setShortcuts(QKeySequence::Paste);
     paste_action->setStatusTip(tr("Paste the clipboard's contents into the current selection"));
     connect(paste_action, &QAction::triggered, this, &MainWindow::Paste);
     edit_menu->addAction(paste_action);
     standard_toolbar->addAction(paste_action);
 
+    edit_menu->addSeparator();
+    
     select_all_action = new QAction(tr("Select &All"), this);
     select_all_action->setShortcut(QKeySequence::SelectAll);
     select_all_action->setStatusTip(tr("Select the whole document"));
@@ -659,12 +667,14 @@ void MainWindow::CreateActions()
     format_toolbar->setStyleSheet("QToolBar{spacing:4px;}");
 
     calculator_action = new QAction(LoadIcon(":/icons/images/format/code.png"), tr("Insert calculator"), this);
+    calculator_action->setProperty("command", "\\code");
     calculator_action->setStatusTip(tr("Insert calculator"));
     connect(calculator_action, &QAction::triggered, this, &MainWindow::OnInsertCode);
     format_toolbar->addAction(calculator_action);
 
     text_block_action = new QAction(LoadIcon(":/icons/images/format/text_block.png"), tr("Insert text block"), this);
     text_block_action->setObjectName("text_block_action");
+    text_block_action->setProperty("command", "\\text_block");
     text_block_action->setStatusTip(tr("Insert text block"));
     connect(text_block_action, &QAction::triggered, this, &MainWindow::OnInsertTextBlock);
     format_toolbar->addAction(text_block_action);
@@ -979,23 +989,28 @@ void MainWindow::CreateAlgebraToolbar()
     connect(action, &QAction::triggered, this, &MainWindow::OnMultiply);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/division.png"), tr("Division") + " (/)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/division.png"), tr("Division"), this);
+    action->setProperty("command", "\\div");
     connect(action, &QAction::triggered, this, &MainWindow::OnDivision);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/power.png"), tr("Power") + " (Ctrl+Shift+P)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/power.png"), tr("Power"), this);
+    action->setProperty("command", "\\pow");
     connect(action, &QAction::triggered, this, &MainWindow::OnPower);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/sqrt.png"), tr("Square root") + " (Ctrl+Shift+Q)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/sqrt.png"), tr("Square root"), this);
+    action->setProperty("command", "\\sqrt");
     connect(action, &QAction::triggered, this, &MainWindow::OnSquareRoot);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/nth_root.png"), tr("Nth root") + " (Ctrl+Shift+N)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/nth_root.png"), tr("Nth root"), this);
+    action->setProperty("command", "\\nth");
     connect(action, &QAction::triggered, this, &MainWindow::OnNthRoot);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/subscript.png"), tr("Subscript") + " (Ctrl+Shift+S)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/subscript.png"), tr("Subscript"), this);
+    action->setProperty("command", "\\sub");
     connect(action, &QAction::triggered, this, &MainWindow::OnSubscript);
     algebra_toolbar->addAction(action);
 
@@ -1081,8 +1096,9 @@ void MainWindow::CreateAlgebraToolbar()
     connect(action, &QAction::triggered, this, &MainWindow::OnEquation);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/equal.png"), tr("Equal") + " (Ctrl+=)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/equal.png"), tr("Equal"), this);
     action->setObjectName("actionEqual");
+    action->setProperty("command", "\\cmp_equal");
     connect(action, &QAction::triggered, this, &MainWindow::OnEqual);
     algebra_toolbar->addAction(action);
 
@@ -1096,18 +1112,21 @@ void MainWindow::CreateAlgebraToolbar()
     connect(action, &QAction::triggered, this, &MainWindow::OnLess);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/greater_equal.png"), tr("Greater or equal") + " (Ctrl+Shift+>)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/greater_equal.png"), tr("Greater or equal"), this);
     action->setObjectName("actionGreaterEqual");
+    action->setProperty("command", "\\cmp_greater_equal");
     connect(action, &QAction::triggered, this, &MainWindow::OnGreaterEqual);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/less_equal.png"), tr("Less or equal") + " (Ctrl+Shift+<)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/less_equal.png"), tr("Less or equal"), this);
     action->setObjectName("actionLessEqual");
+    action->setProperty("command", "\\cmp_less_equal");
     connect(action, &QAction::triggered, this, &MainWindow::OnLessEqual);
     algebra_toolbar->addAction(action);
 
-    action = new QAction(LoadIcon(":/icons/images/algebra/not_equal.png"), tr("Not equal") + " (Ctrl+Shift+=)", this);
+    action = new QAction(LoadIcon(":/icons/images/algebra/not_equal.png"), tr("Not equal"), this);
     action->setObjectName("actionNotEqual");
+    action->setProperty("command", "\\cmp_not_equal");
     connect(action, &QAction::triggered, this, &MainWindow::OnNotEqual);
     algebra_toolbar->addAction(action);
 }
@@ -1506,6 +1525,54 @@ void MainWindow::CreateStatusBar()
         document_online_label->setTextInteractionFlags(Qt::TextBrowserInteraction);
         document_online_label->setOpenExternalLinks(true);
         statusBar()->addWidget(document_online_label);
+    }
+}
+
+//Appends a shortcut to the tooltip of every action that has one
+void MainWindow::UpdateActionToolTips()
+{
+    //removes the mnemonic marker from the action text: "Cu&t" becomes "Cut", "R&&D" becomes "R&D"
+    auto strip_mnemonic =
+        [](const QString& text) -> QString
+        {
+            QString result;
+            result.reserve(text.size());
+            for (int i = 0; i < text.size(); ++i)
+            {
+                if (text.at(i) == QLatin1Char('&') && i + 1 < text.size())
+                {
+                    ++i;
+                    result += text.at(i);
+                }
+                else
+                    result += text.at(i);
+            }
+            return result;
+        };
+
+    const auto actions = findChildren<QAction*>();
+    for (QAction* action : actions)
+    {
+        QKeySequence shortcut = action->shortcut();
+        if (shortcut.isEmpty())
+        {
+            const QString command = action->property("command").toString();
+            if (!command.isEmpty())
+                shortcut = ShortcutsMap::GetShortcut(command.toStdString());
+        }
+        if (shortcut.isEmpty())
+            continue;
+
+        //the base tooltip is cached because the function runs again when the editor shortcuts become known
+        QString base = action->property("base_tool_tip").toString();
+        if (base.isEmpty())
+        {
+            base = action->toolTip();
+            if (base.isEmpty())
+                base = strip_mnemonic(action->text());
+            action->setProperty("base_tool_tip", base);
+        }
+        action->setToolTip(base + " (" + shortcut.toString(QKeySequence::NativeText) + ")");
     }
 }
 

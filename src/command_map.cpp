@@ -13,6 +13,8 @@ namespace yutovo
 
 //ShortcutsMap
 
+std::map<std::string, QKeySequence> ShortcutsMap::command_shortcuts;
+
 void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
 {
     document = _document;
@@ -210,23 +212,42 @@ bool ShortcutsMap::Call(const QKeySequence& shortcut, QChar symbol, const Editor
     return false;
 }
 
+QKeySequence ShortcutsMap::GetShortcut(const std::string& command)
+{
+    auto it = command_shortcuts.find(command);
+    if (it == command_shortcuts.end())
+        return QKeySequence();
+    return it->second;
+}
+
+void ShortcutsMap::RegisterShortcut(const QKeySequence& shortcut, const std::string& command)
+{
+    //keep the first shortcut of a command so alternative key sequences do not override the primary one
+    if (!shortcut.isEmpty() && !command.empty() && command_shortcuts.find(command) == command_shortcuts.end())
+        command_shortcuts[command] = shortcut;
+}
+
 void ShortcutsMap::Add(QKeySequence shortcut, std::string command, std::function<void (void)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapVoid{shortcut, QChar(), command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, QChar symbol, std::string command, std::function<void (void)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapVoid{shortcut, symbol, command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, std::string command, std::function<void (const std::string&)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapString{shortcut, QChar(), command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, QChar symbol, std::string command, std::function<void (const std::string&)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapString{shortcut, symbol, command, context, func});
 }
 

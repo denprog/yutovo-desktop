@@ -76,6 +76,9 @@ External (Windows): via vcpkg — Boost, BZip2, RapidJSON, libharu, mpfr.
 
 ## Code style
 
+### Definition order
+Function definitions in a .cpp file must follow exactly the same order as their declarations in the corresponding header.
+
 ### Naming
 Follow the naming rules of the yutovo-editor sources. Local variables, class data members, and lambdas use `snake_case` (`caret_moving_task_id`, `is_ident_start`, `count_list_items`); methods and free functions use `PascalCase` (`MoveCaret`, `FindCurrentParentByType`). Test slots in `test/` keep the existing `testCamelCase` form (`testCopyPasteGraph`).
 

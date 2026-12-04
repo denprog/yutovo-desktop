@@ -11,6 +11,7 @@
 #include <QKeySequence>
 #include <QWidget>
 #include <functional>
+#include <map>
 #include <variant>
 #include <yutovo-editor/document.h>
 
@@ -63,7 +64,11 @@ public:
 
     bool Call(const QKeySequence& shortcut, QChar symbol, const EditorState& editor_state);
 
+    static QKeySequence GetShortcut(const std::string& command);
+
 private:
+    static void RegisterShortcut(const QKeySequence& shortcut, const std::string& command);
+
     void Add(QKeySequence shortcut, std::string command, std::function<void (void)> func, CommandContext context = CommandContext::Everywhere);
     void Add(QKeySequence shortcut, QChar symbol, std::string command, std::function<void (void)> func, 
         CommandContext context = CommandContext::Everywhere);
@@ -78,6 +83,8 @@ private:
 private:
     DocumentPtr document;
     std::vector<CommandMapVariant> command_maps;
+
+    static std::map<std::string, QKeySequence> command_shortcuts;
 };
 
 }
