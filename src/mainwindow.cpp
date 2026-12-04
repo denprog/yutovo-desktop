@@ -629,6 +629,12 @@ void MainWindow::CreateActions()
     edit_menu->addAction(paste_action);
     standard_toolbar->addAction(paste_action);
 
+    select_all_action = new QAction(tr("Select &All"), this);
+    select_all_action->setShortcut(QKeySequence::SelectAll);
+    select_all_action->setStatusTip(tr("Select the whole document"));
+    connect(select_all_action, &QAction::triggered, this, &MainWindow::SelectAll);
+    edit_menu->addAction(select_all_action);
+
     standard_toolbar->addSeparator();
     standard_toolbar->addAction(find_action);
     standard_toolbar->addAction(replace_action);
@@ -2198,6 +2204,13 @@ void MainWindow::Cut()
     auto document = GetCurrentDocument();
     if (document)
         document->Cut(clipboard_json, clipboard_text, clipboard_image);
+}
+
+void MainWindow::SelectAll()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->SelectAll();
 }
 
 void MainWindow::Link()
@@ -4670,6 +4683,7 @@ void MainWindow::EnableButtons(bool enable)
     copy_action->setEnabled(enable);
     paste_action->setEnabled(enable);
     cut_action->setEnabled(enable);
+    select_all_action->setEnabled(enable);
     find_action->setEnabled(enable);
     replace_action->setEnabled(enable);
     properties_action->setEnabled(enable);

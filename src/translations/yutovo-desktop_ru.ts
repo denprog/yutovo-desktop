@@ -728,6 +728,14 @@
         <translation>Вставить содержимое буфера обмена в документ</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Вы&amp;делить всё</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Выделить весь документ</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>Свойства</translation>
     </message>

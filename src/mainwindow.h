@@ -112,6 +112,7 @@ private:
     void Copy();
     void Paste();
     void Cut();
+    void SelectAll();
 
     void Link();
 
@@ -412,6 +413,7 @@ private:
     QAction* copy_action = nullptr;
     QAction* paste_action = nullptr;
     QAction* cut_action = nullptr;
+    QAction* select_all_action = nullptr;
 
     QAction* properties_action = nullptr;
 

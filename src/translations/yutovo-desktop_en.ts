@@ -214,6 +214,14 @@ You assume all responsibility and risk in relation to your use of this applicati
         <translation>Replace substrings in the document</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Select &amp;All</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Select the whole document</translation>
+    </message>
+    <message>
         <source>Search highlight</source>
         <translation>Search highlight</translation>
     </message>

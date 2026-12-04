@@ -726,6 +726,14 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Inhalt der Zwischenablage in die aktuelle Auswahl einfügen</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Alles auswählen</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Das gesamte Dokument auswählen</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>&amp;Eigenschaften</translation>
     </message>

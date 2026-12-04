@@ -725,6 +725,14 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Coller le contenu du presse-papiers dans la sélection actuelle</translation>
         </message>
         <message>
+            <source>Select &amp;All</source>
+            <translation>&amp;Tout sélectionner</translation>
+        </message>
+        <message>
+            <source>Select the whole document</source>
+            <translation>Sélectionner tout le document</translation>
+        </message>
+        <message>
             <source>&amp;Properties</source>
             <translation>&amp;Propriétés</translation>
         </message>

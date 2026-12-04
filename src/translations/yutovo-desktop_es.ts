@@ -728,6 +728,14 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Pegar el contenido del portapapeles en el documento</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>&amp;Seleccionar todo</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Seleccionar todo el documento</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>Propiedades</translation>
     </message>

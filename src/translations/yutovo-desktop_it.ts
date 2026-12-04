@@ -725,6 +725,14 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Incolla il contenuto degli appunti nella selezione corrente</translation>
         </message>
         <message>
+            <source>Select &amp;All</source>
+            <translation>Seleziona tutto</translation>
+        </message>
+        <message>
+            <source>Select the whole document</source>
+            <translation>Seleziona l'intero documento</translation>
+        </message>
+        <message>
             <source>&amp;Properties</source>
             <translation>&amp;Proprietà</translation>
         </message>

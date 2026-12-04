@@ -728,6 +728,14 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Colar o conteúdo da área de transferência no documento</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Selecionar tudo</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Selecionar todo o documento</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>Propriedades</translation>
     </message>
