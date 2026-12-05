@@ -811,6 +811,18 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
             <source>Square list marker</source>
             <translation>Marcador de lista: quadrado</translation>
         </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Lista numerada</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Lista numerada com pontos</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Lista numerada com parênteses</translation>
+        </message>
     <message>
         <source>Bold</source>
         <translation>Negrito</translation>

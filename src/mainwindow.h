@@ -169,6 +169,7 @@ private slots:
     void OnFindReplace();
 
     void OnUnorderedList(QAction* marker_action);
+    void OnNumberedList(QAction* variant_action);
 
     void OnCurrentScaleChanged(int index);
     void OnCurrentScaleEditingFinished();
@@ -383,6 +384,7 @@ private:
     bool block_format_slots = false;
     QComboBox* paragraph_format_combo = nullptr;
     QPushButton* unordered_list_button = nullptr;
+    QPushButton* numbered_list_button = nullptr;
     
     QFontComboBox* family_combo = nullptr;
     QComboBox* size_combo = nullptr;

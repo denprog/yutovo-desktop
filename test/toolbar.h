@@ -40,6 +40,7 @@ private slots:
     void testHideResultUndo();
 
     void testUnorderedList();
+    void testNumberedList();
 
     void testTextBlock();
     void testTextBlockNoCodeBlock();

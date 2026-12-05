@@ -529,6 +529,78 @@ void TestToolbar::testUnorderedList()
     QCOMPARE(count_list_items(), 2);
 }
 
+void TestToolbar::testNumberedList()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the dropdown button offers both numbered list variants
+    auto button = window->findChild<QPushButton*>("numbered_list_button");
+    QVERIFY(button);
+    QVERIFY(!button->icon().isNull());
+    QVERIFY(button->menu());
+    QCOMPARE(button->menu()->actions().size(), 2);
+
+    auto dot = window->findChild<QAction*>("numbered_list_dot_action");
+    auto paren = window->findChild<QAction*>("numbered_list_paren_action");
+    QVERIFY(dot);
+    QVERIFY(paren);
+    QVERIFY(!dot->icon().isNull());
+    QVERIFY(!paren->icon().isNull());
+    //the variant labels are literal number samples
+    QCOMPARE(dot->text(), "1. 2. 3.");
+    QCOMPARE(paren->text(), "1) 2) 3.");
+
+    //the button is disabled while the caret sits inside the code block of a new document - typing there moves the caret and syncs the toolbar
+    auto widget = window->findChild<DocumentWidget*>();
+    QVERIFY(widget);
+    QTest::keyClicks(widget, "1");
+    QTest::qWait(200);
+    QVERIFY(!button->isEnabled());
+
+    //click into the document text below the code block - the button enables and a list item can be typed
+    QTest::mouseClick(widget, Qt::LeftButton, Qt::NoModifier, QPoint(300, 350));
+    QTest::qWait(200);
+    QVERIFY(button->isEnabled());
+    document->WaitTask(document->InsertString("Item", true));
+
+    auto count_list_items =
+        [document]() -> int
+        {
+            std::string html = document->ToHtml();
+            int count = 0;
+            for (size_t pos = html.find("<li>"); pos != std::string::npos; pos = html.find("<li>", pos + 4))
+                ++count;
+            return count;
+        };
+
+    //the numbered items group into an ordered list
+    dot->trigger();
+    QTest::qWait(200);
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("<ol>"));
+    QCOMPARE(count_list_items(), 1);
+
+    //Enter continues the list
+    document->WaitTask(document->InsertParagraph(true));
+    QCOMPARE(count_list_items(), 2);
+
+    //the other variant replaces the current one - the caret sits in the second item, the numbering restarts in a new list
+    paren->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 2);
+    QVERIFY2(QString::fromStdString(document->ToHtml()).contains("</ol><ol>"), QString::fromStdString(document->ToHtml()).toUtf8());
+
+    //applying the same variant again toggles it off
+    paren->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 1);
+
+    //the dot variant applies again
+    dot->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 2);
+}
+
 void TestToolbar::testTextBlock()
 {
     auto document = window->GetCurrentDocument();

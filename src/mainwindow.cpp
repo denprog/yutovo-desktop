@@ -838,6 +838,40 @@ void MainWindow::CreateActions()
     unordered_list_button->setEnabled(false);
     format_toolbar->addWidget(unordered_list_button);
 
+    numbered_list_button = new QPushButton(this);
+    numbered_list_button->setObjectName("numbered_list_button");
+    numbered_list_button->setIcon(LoadIcon(":/icons/images/format/numbered_list.png"));
+    numbered_list_button->setToolTip(tr("Numbered list"));
+    numbered_list_button->setStatusTip(tr("Numbered list"));
+    numbered_list_button->setFlat(true);
+    QMenu* numbered_list_menu = new QMenu(numbered_list_button);
+    //the variant labels are literal number samples - they need no translation
+    QAction* numbered_dot_action = new QAction(LoadIcon(":/icons/images/format/list_numbered_dot.png"), QStringLiteral("1. 2. 3."), this);
+    numbered_dot_action->setObjectName("numbered_list_dot_action");
+    numbered_dot_action->setData(1);
+    numbered_dot_action->setStatusTip(tr("Numbered list with dots"));
+    numbered_list_menu->addAction(numbered_dot_action);
+    QAction* numbered_paren_action = new QAction(LoadIcon(":/icons/images/format/list_numbered_bracket.png"), QStringLiteral("1) 2) 3."), this);
+    numbered_paren_action->setObjectName("numbered_list_paren_action");
+    numbered_paren_action->setData(2);
+    numbered_paren_action->setStatusTip(tr("Numbered list with brackets"));
+    numbered_list_menu->addAction(numbered_paren_action);
+    numbered_list_button->setMenu(numbered_list_menu);
+    auto connect_numbered_action =
+        [this](QAction* variant_action)
+        {
+            connect(variant_action, &QAction::triggered, this,
+                [this, variant_action]()
+                {
+                    OnNumberedList(variant_action);
+                });
+        };
+    connect_numbered_action(numbered_dot_action);
+    connect_numbered_action(numbered_paren_action);
+    //the caret of a new document starts inside the calculator where list markers do not apply
+    numbered_list_button->setEnabled(false);
+    format_toolbar->addWidget(numbered_list_button);
+
     //view menu
     QMenu* view_menu = menuBar()->addMenu(tr("&View"));
 
@@ -2773,6 +2807,18 @@ void MainWindow::OnUnorderedList(QAction* marker_action)
     document->SetCurrentParagraphMarker(markers[index - 1], true);
 }
 
+void MainWindow::OnNumberedList(QAction* variant_action)
+{
+    auto document = GetCurrentDocument();
+    if (!document)
+        return;
+    static const std::u32string markers[2] = {yutovo::ParagraphFormat::numbered_dot_marker, yutovo::ParagraphFormat::numbered_bracket_marker};
+    int index = variant_action->data().toInt();
+    if (index < 1 || index > 2)
+        return;
+    document->SetCurrentParagraphMarker(markers[index - 1], true);
+}
+
 void MainWindow::OnCurrentScaleChanged(int index)
 {
     if (block_scale_slots)
@@ -3679,6 +3725,7 @@ void MainWindow::OnCaretMoved(const EditorState editor_state)
     //list markers live on plain text paragraphs only - not inside code or text blocks
     auto list_paragraph = document->FindParentParagraph(c.id);
     unordered_list_button->setEnabled(list_paragraph && list_paragraph->type == ElementType::PARAGRAPH);
+    numbered_list_button->setEnabled(list_paragraph && list_paragraph->type == ElementType::PARAGRAPH);
     if (code_block)
     {
         align_left_action->setChecked(false);
@@ -4762,6 +4809,7 @@ void MainWindow::EnableButtons(bool enable)
     align_center_action->setEnabled(enable);
     align_justify_action->setEnabled(enable);
     unordered_list_button->setEnabled(enable);
+    numbered_list_button->setEnabled(enable);
     bold_action->setEnabled(enable);
     italic_action->setEnabled(enable);
     underline_action->setEnabled(enable);

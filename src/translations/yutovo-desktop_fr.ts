@@ -808,6 +808,18 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
                 <source>Square list marker</source>
                 <translation>Puce de liste : carré</translation>
             </message>
+            <message>
+                <source>Numbered list</source>
+                <translation>Liste numérotée</translation>
+            </message>
+            <message>
+                <source>Numbered list with dots</source>
+                <translation>Liste numérotée avec points</translation>
+            </message>
+            <message>
+                <source>Numbered list with brackets</source>
+                <translation>Liste numérotée avec parenthèses</translation>
+            </message>
         <message>
             <source>Bold</source>
             <translation>Gras</translation>

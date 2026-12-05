@@ -811,6 +811,18 @@
             <source>Square list marker</source>
             <translation>Маркер списка: квадрат</translation>
         </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Нумерованный список</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Нумерованный список с точками</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Нумерованный список со скобками</translation>
+        </message>
     <message>
         <source>Bold</source>
         <translation>Жирный</translation>

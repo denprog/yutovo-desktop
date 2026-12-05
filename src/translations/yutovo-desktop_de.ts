@@ -809,6 +809,18 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
             <source>Square list marker</source>
             <translation>Listenzeichen: Quadrat</translation>
         </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Nummerierte Liste</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Nummerierte Liste mit Punkten</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Nummerierte Liste mit Klammern</translation>
+        </message>
     <message>
         <source>Bold</source>
         <translation>Fett</translation>

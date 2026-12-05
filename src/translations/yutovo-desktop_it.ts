@@ -808,6 +808,18 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
                 <source>Square list marker</source>
                 <translation>Punto elenco: quadrato</translation>
             </message>
+            <message>
+                <source>Numbered list</source>
+                <translation>Elenco numerato</translation>
+            </message>
+            <message>
+                <source>Numbered list with dots</source>
+                <translation>Elenco numerato con punti</translation>
+            </message>
+            <message>
+                <source>Numbered list with brackets</source>
+                <translation>Elenco numerato con parentesi</translation>
+            </message>
         <message>
             <source>Bold</source>
             <translation>Grassetto</translation>
