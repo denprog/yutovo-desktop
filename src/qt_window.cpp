@@ -727,7 +727,5 @@ QFont QtWindow::GetFont(const StringFormatPtr format) const
     int size = format->size;
     if ((format->subscript || format->superscript) && size > 2)
         size /= 2;
-    QFont f(format->family.c_str(), size);
-    f.setStyleStrategy(QFont::NoFontMerging);
-    return f;
+    return QFont(format->family.c_str(), size);
 }
