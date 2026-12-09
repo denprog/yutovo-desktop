@@ -281,7 +281,28 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
             if (rt != ResultType::VECTOR_RATIONAL)
                 menu.addAction(set_precision);
             if (rt == ResultType::VECTOR_REAL || rt == ResultType::VECTOR_COMPLEX)
+            {
                 menu.addAction(set_exp);
+
+                AngleMeasure default_angle_measure = document->GetDefaultAngleMeasure(id);
+                AngleMeasure result_angle_measure = document->GetResultAngleMeasure(id);
+
+                QMenu* angle_measure_menu = menu.addMenu(tr("Default angle measure"));
+                angle_measure_menu->addAction(default_radian);
+                angle_measure_menu->addAction(default_degree);
+                angle_measure_menu->addAction(default_grad);
+                default_radian->setChecked(default_angle_measure == AngleMeasure::Radian);
+                default_degree->setChecked(default_angle_measure == AngleMeasure::Degree);
+                default_grad->setChecked(default_angle_measure == AngleMeasure::Grad);
+
+                angle_measure_menu = menu.addMenu(tr("Result angle measure"));
+                angle_measure_menu->addAction(result_radian);
+                angle_measure_menu->addAction(result_degree);
+                angle_measure_menu->addAction(result_grad);
+                result_radian->setChecked(result_angle_measure == AngleMeasure::Radian);
+                result_degree->setChecked(result_angle_measure == AngleMeasure::Degree);
+                result_grad->setChecked(result_angle_measure == AngleMeasure::Grad);
+            }
         };
 
     auto add_array_real_menu = 
@@ -416,6 +437,15 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
                 break;
             case ResultType::SYMBOLIC_COMPLEX:
                 add_symbolic_menu(id, ResultType::SYMBOLIC_COMPLEX);
+                break;
+            case ResultType::VECTOR_REAL:
+                add_vector_menu(id, ResultType::VECTOR_REAL);
+                break;
+            case ResultType::VECTOR_RATIONAL:
+                add_vector_menu(id, ResultType::VECTOR_RATIONAL);
+                break;
+            case ResultType::VECTOR_COMPLEX:
+                add_vector_menu(id, ResultType::VECTOR_COMPLEX);
                 break;
             }
             break;
@@ -858,7 +888,8 @@ void DocumentWindow::OnPresentAsVectorComplex()
 void DocumentWindow::OnSetPrecision()
 {
     ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT,
-        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT});
+        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
     if (id.empty())
         return;
     
@@ -872,7 +903,8 @@ void DocumentWindow::OnSetPrecision()
 void DocumentWindow::OnSetExp()
 {
     ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT,
-        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT});
+        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
     if (id.empty())
         return;
     
@@ -1055,7 +1087,8 @@ void DocumentWindow::OnComplexFormExponential()
 
 ElementId DocumentWindow::GetResultId()
 {
-    return document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::COMPLEX_RESULT});
+    return document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
 }
 
 DocumentPtr DocumentWindow::GetDocument() const

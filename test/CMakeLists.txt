@@ -72,6 +72,7 @@ add_executable(${PROJECT_NAME}_test
     settings.cpp
     icons.cpp
     find.cpp
+    solver.cpp
     ${APP_SOURCES}
     ${CMAKE_CURRENT_SOURCE_DIR}/../src/resources.qrc
 )

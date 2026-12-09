@@ -9,6 +9,7 @@
 #include "settings.h"
 #include "find.h"
 #include "icons.h"
+#include "solver.h"
 
 int main(int argc, char** argv)
 {
@@ -36,6 +37,14 @@ int main(int argc, char** argv)
     //run a single test class with TEST_CLASS=TestToolbar (optionally with a function name argument);
     //without it QtTest aborts the binary on a function name unknown to the first class
     const QByteArray test_class = qgetenv("TEST_CLASS");
+
+    {
+        if (test_class.isEmpty() || test_class == "TestSolver")
+        {
+            TestSolver test_solver_angle;
+            result |= QTest::qExec(&test_solver_angle, argc, argv);
+        }
+    }
 
     {
         if (test_class.isEmpty() || test_class == "TestFiles")
