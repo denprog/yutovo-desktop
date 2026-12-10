@@ -2778,7 +2778,10 @@ void MainWindow::OnInsertTextBlock()
 void MainWindow::OnFind()
 {
     if (!find_dialog)
+    {
         find_dialog = new FindDialog(this);
+        connect(find_dialog, &QDialog::rejected, this, &MainWindow::OnFindDialogRejected);
+    }
     find_dialog->SetDocumentWindow((DocumentWindow*)ui->editor_tabs->currentWidget());
     find_dialog->SetReplaceMode(false);
     find_dialog->Activate();
@@ -2788,10 +2791,29 @@ void MainWindow::OnFindReplace()
 {
     //an open find dialog turns into the replace dialog - the search state is kept
     if (!find_dialog)
+    {
         find_dialog = new FindDialog(this);
+        connect(find_dialog, &QDialog::rejected, this, &MainWindow::OnFindDialogRejected);
+    }
     find_dialog->SetDocumentWindow((DocumentWindow*)ui->editor_tabs->currentWidget());
     find_dialog->SetReplaceMode(true);
     find_dialog->Activate();
+}
+
+//Deactivate the search in all of the open documents
+void MainWindow::OnFindDialogRejected()
+{
+    for (int i = 0; i < ui->editor_tabs->count(); ++i)
+    {
+        DocumentWindow* w = (DocumentWindow*)ui->editor_tabs->widget(i);
+        if (w && w->GetDocument())
+            w->GetDocument()->Search(std::u32string(), false);
+    }
+    //closing the dialog returns the focus to the current document
+    activateWindow();
+    DocumentWindow* current = (DocumentWindow*)ui->editor_tabs->currentWidget();
+    if (current)
+        current->SetFocus();
 }
 
 void MainWindow::OnUnorderedList(QAction* marker_action)

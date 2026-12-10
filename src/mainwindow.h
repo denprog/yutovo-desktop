@@ -167,6 +167,7 @@ private slots:
 
     void OnFind();
     void OnFindReplace();
+    void OnFindDialogRejected();
 
     void OnUnorderedList(QAction* marker_action);
     void OnNumberedList(QAction* variant_action);

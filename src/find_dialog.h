@@ -34,7 +34,6 @@ public:
     bool IsReplaceMode() const { return replace_mode; }
 
 protected:
-    virtual void reject();
     virtual bool eventFilter(QObject* obj, QEvent* event);
 
 private slots:

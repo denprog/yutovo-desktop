@@ -29,6 +29,7 @@ private slots:
     void testFindTabSwitch();
     void testFindMatchCase();
     void testFindClose();
+    void testFindCloseAllTabs();
     void testReplace();
 
 private:

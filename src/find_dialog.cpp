@@ -71,7 +71,7 @@ void FindDialog::SetDocumentWindow(DocumentWindow* wnd)
     }
     //the search must run in the current document - the counter and highlights belong to its tab;
     //an empty field deactivates the search and would clear the selection Activate prefills from
-    if (document_window && !ui->search_edit->text().isEmpty())
+    if (isVisible() && document_window && !ui->search_edit->text().isEmpty())
         OnSearchTextChanged();
 }
 
@@ -85,17 +85,16 @@ void FindDialog::SetReplaceMode(bool replace)
 void FindDialog::Activate()
 {
     //a selected string prefills the search - like the browsers do;
-    //without a selection the field starts empty
+    //without a selection the field keeps the previous search
     std::u32string selected;
     if (document_window && document_window->GetDocument() && document_window->GetDocument()->GetSelectedText(selected))
         ui->search_edit->setText(QString::fromStdU32String(selected));
-    else
-        ui->search_edit->clear();
     show();
     raise();
     activateWindow();
     ui->search_edit->setFocus();
     ui->search_edit->selectAll();
+    OnSearchTextChanged();
 }
 
 bool FindDialog::eventFilter(QObject* obj, QEvent* event)
@@ -110,14 +109,6 @@ bool FindDialog::eventFilter(QObject* obj, QEvent* event)
         }
     }
     return QDialog::eventFilter(obj, event);
-}
-
-void FindDialog::reject()
-{
-    //closing the dialog deactivates the search
-    if (document_window && document_window->GetDocument())
-        document_window->GetDocument()->Search(std::u32string(), false);
-    QDialog::reject();
 }
 
 void FindDialog::OnSearchTextChanged()

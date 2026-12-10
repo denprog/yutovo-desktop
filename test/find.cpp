@@ -78,7 +78,12 @@ void TestFind::testFindDialog()
     QTest::keyClick(dialog, Qt::Key_Escape);
     QVERIFY(!dialog->isVisible());
     uint found = 1, current = 1;
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return found == 0 && current == 0; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return found == 0 && current == 0;
+        }));
 }
 
 //The standard toolbar carries the find and replace buttons next to undo/redo
@@ -159,7 +164,11 @@ void TestFind::testFindReplaceMode()
     QVERIFY(window->findChildren<FindDialog*>().size() == 1);
 
     //the replace mode grows the dialog by its row only - the minimal height is kept
-    QVERIFY(QTest::qWaitFor([&]() { return dialog->height() > find_height; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return dialog->height() > find_height;
+        }));
 
     //the search keeps running while the dialog is in the replace mode
     dialog->findChild<QLineEdit*>("search_edit")->setText("ab");
@@ -169,7 +178,11 @@ void TestFind::testFindReplaceMode()
     find_action->trigger();
     QVERIFY(!dialog->IsReplaceMode());
     QVERIFY(!dialog->findChild<QLineEdit*>("replace_edit")->isVisible());
-    QVERIFY(QTest::qWaitFor([&]() { return dialog->height() == find_height; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return dialog->height() == find_height;
+        }));
 }
 
 //The whole word checkbox skips matches surrounded by word characters
@@ -244,27 +257,57 @@ void TestFind::testFindNavigation()
 
     uint found = 0, current = 0;
     document->GetSearchState(found, current);
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return found == 2; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return found == 2;
+        }));
 
     //the search itself has selected the first match, so the first click goes to the second one
     dialog->findChild<QPushButton*>("find_next_button")->click();
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return current == 1; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return current == 1;
+        }));
 
     //the second click wraps around to the first match
     dialog->findChild<QPushButton*>("find_next_button")->click();
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return current == 0; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return current == 0;
+        }));
 
     //backward from the first match wraps around to the last one
     dialog->findChild<QPushButton*>("find_prev_button")->click();
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return current == 1; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return current == 1;
+        }));
 
     //Enter and Shift+Enter in the search edit navigate from the keyboard
     auto search_edit = dialog->findChild<QLineEdit*>("search_edit");
     search_edit->setFocus();
     QTest::keyClick(search_edit, Qt::Key_Return);
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return current == 0; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return current == 0;
+        }));
     QTest::keyClick(search_edit, Qt::Key_Return, Qt::ShiftModifier);
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return current == 1; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return current == 1;
+        }));
 }
 
 //The match case checkbox switches between case-insensitive and case-sensitive search
@@ -317,7 +360,77 @@ void TestFind::testFindClose()
     QVERIFY(!dialog->isVisible());
 
     uint found = 1, current = 1;
-    QVERIFY(QTest::qWaitFor([&]() { document->GetSearchState(found, current); return found == 0 && current == 0; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return found == 0 && current == 0;
+        }));
+
+    //closing the dialog returns the focus to the document
+    DocumentWindow* wnd = (DocumentWindow*)window->ui->editor_tabs->currentWidget();
+    QVERIFY(wnd);
+    QTRY_VERIFY(wnd->document_widget->hasFocus());
+}
+
+//Closing the dialog clears the search in every open document, and the typed string must not
+//reappear in tabs the user switches to or in documents opened afterwards
+void TestFind::testFindCloseAllTabs()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    document->WaitTask(document->InsertString("ab", true));
+
+    auto find_action = window->findChild<QAction*>("find_action");
+    QVERIFY(find_action);
+    find_action->trigger();
+
+    auto dialog = window->findChild<FindDialog*>();
+    QVERIFY(dialog);
+    dialog->findChild<QLineEdit*>("search_edit")->setText("ab");
+    auto count = dialog->findChild<QLabel*>("search_count");
+    QVERIFY(count);
+    QTRY_COMPARE(count->text(), QString("1/1"));
+
+    //the open dialog carries the search into a second tab
+    window->AddEditorTab("test", "test");
+    QTest::qWait(300);
+    auto second_document = window->GetCurrentDocument();
+    QVERIFY(second_document && second_document != document);
+    second_document->WaitTask(second_document->InsertString("abab", true));
+    QTRY_COMPARE(count->text(), QString("1/2"));
+
+    //closing the dialog clears the search in both documents
+    dialog->close();
+    QVERIFY(!dialog->isVisible());
+    uint found = 1, current = 1;
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            document->GetSearchState(found, current);
+            return found == 0 && current == 0;
+        }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            second_document->GetSearchState(found, current);
+            return found == 0 && current == 0;
+        }));
+
+    //switching back to the first tab must not resurrect the search string
+    window->ui->editor_tabs->setCurrentIndex(0);
+    QTest::qWait(300);
+    document->GetSearchState(found, current);
+    QCOMPARE(found, 0u);
+
+    //a document opened after the close starts without the old highlights
+    window->AddEditorTab("test2", "test2");
+    QTest::qWait(300);
+    auto third_document = window->GetCurrentDocument();
+    QVERIFY(third_document && third_document != document && third_document != second_document);
+    third_document->WaitTask(third_document->InsertString("abab", true));
+    third_document->GetSearchState(found, current);
+    QCOMPARE(found, 0u);
 }
 
 //Replace substitutes the current match, replace all covers the whole document; undo restores it in one step
@@ -356,7 +469,11 @@ void TestFind::testReplace()
     QTRY_VERIFY(QString::fromStdU32String(document->ToText()) == "xyxy");
 
     document->Undo();
-    QVERIFY(QTest::qWaitFor([&]() { return QString::fromStdU32String(document->ToText()) == "xyab"; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return QString::fromStdU32String(document->ToText()) == "xyab";
+        }));
 
     //replace the remaining match
     dialog->findChild<QPushButton*>("replace_all_button")->click();
@@ -365,9 +482,17 @@ void TestFind::testReplace()
 
     //each replace operation is one undo step: undo reverts replace all, the second undo the single replace
     document->Undo();
-    QVERIFY(QTest::qWaitFor([&]() { return QString::fromStdU32String(document->ToText()) == "xyab"; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return QString::fromStdU32String(document->ToText()) == "xyab";
+        }));
     document->Undo();
-    QVERIFY(QTest::qWaitFor([&]() { return QString::fromStdU32String(document->ToText()) == "abab"; }));
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return QString::fromStdU32String(document->ToText()) == "abab";
+        }));
 }
 
 //A selected string prefills the search field when the dialog is activated
@@ -411,10 +536,17 @@ void TestFind::testFindSelectionPrefill()
     QVERIFY(count);
     QTRY_COMPARE(count->text(), QString("1/1"));
 
-    //activating again without a selection starts with an empty field
+    //activating again without a selection keeps the previous search, selected to retype over
     document->SetEditorState(caret_state);
     find_action->trigger();
-    QVERIFY(edit->text().isEmpty());
+    QCOMPARE(edit->text(), QString("world"));
+    QCOMPARE(edit->selectedText(), QString("world"));
+
+    //the previous search survives closing the dialog
+    dialog->close();
+    find_action->trigger();
+    QCOMPARE(edit->text(), QString("world"));
+    QCOMPARE(edit->selectedText(), QString("world"));
 
     dialog->close();
 }
