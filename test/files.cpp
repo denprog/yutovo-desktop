@@ -1557,6 +1557,92 @@ void TestFiles::testCopyWrongParagraph()
     QVERIFY(copy_spy.wait(5000));
 }
 
+//An include document referenced by its full path (e.g. /home/.../test.yut) must be loaded
+//as is; only paths that do not exist are builtin library documents
+void TestFiles::testIncludeDocumentByFullPath()
+{
+    QString path = QFileInfo(__FILE__).dir().filePath("tests/include_full_path.yut"); //a document with t:=123
+    QVERIFY(QFile::exists(path));
+#ifndef _WIN32
+    QVERIFY2(path.startsWith('/'), "the fixture path must be a full path for this test");
+#endif
+
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    QVERIFY(document->ToText() == U"");
+
+    //a failed include opens a modal error box; close it from a timer so the test reports
+    //the failure instead of hanging inside the box's event loop
+    bool error_box_seen = false;
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, &closer,
+        [&]()
+        {
+            QMessageBox* box = FindMessageBox();
+            if (box)
+            {
+                error_box_seen = true;
+                ClickMessageBoxButton(QMessageBox::Ok);
+            }
+        });
+    closer.start(50);
+
+    document->WaitTask(document->SetIncludeDocuments(std::vector{path.toUtf8().toStdString()}), 5000);
+    QTest::qWait(2000); //the include document loads asynchronously
+    QVERIFY2(!error_box_seen, "loading of the include document failed (an error message box appeared)");
+
+    //the identifier t:=123 of the included document must be usable (the included rows stay invisible)
+    document->WaitTask(document->InsertCode(false, true), 5000);
+    document->WaitTask(document->InsertString("t", true), 5000);
+    document->WaitTask(document->InsertEquation(ResultType::AUTO, true), 5000);
+    document->WaitSolver();
+    QTRY_VERIFY_WITH_TIMEOUT(document->ToText().find(U"t=123") != std::u32string::npos, 10000);
+    closer.stop();
+}
+
+//A path starting with '/' that does not exist is a builtin library document: it must be
+//resolved inside the library dir for the current language
+void TestFiles::testIncludeLibraryDocument()
+{
+    //the tests run in the build dir; MainWindow::GetLibraryDir picks up ./library/ from there
+    QDir library_dir(QDir::current().filePath("library/en"));
+    QVERIFY(library_dir.mkpath("."));
+    QString library_path = library_dir.filePath("include_library_test.yut");
+    QFile::remove(library_path);
+    QVERIFY(QFile::copy(QFileInfo(__FILE__).dir().filePath("tests/include_full_path.yut"), library_path));
+
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    QVERIFY(document->ToText() == U"");
+
+    bool error_box_seen = false;
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, &closer,
+        [&]()
+        {
+            QMessageBox* box = FindMessageBox();
+            if (box)
+            {
+                error_box_seen = true;
+                ClickMessageBoxButton(QMessageBox::Ok);
+            }
+        });
+    closer.start(50);
+
+    document->WaitTask(document->SetIncludeDocuments(std::vector{std::string("/include_library_test.yut")}), 5000);
+    QTest::qWait(2000); //the include document loads asynchronously
+    QVERIFY2(!error_box_seen, "loading of the library include document failed (an error message box appeared)");
+
+    //the identifier t:=123 of the included document must be usable (the included rows stay invisible)
+    document->WaitTask(document->InsertCode(false, true), 5000);
+    document->WaitTask(document->InsertString("t", true), 5000);
+    document->WaitTask(document->InsertEquation(ResultType::AUTO, true), 5000);
+    document->WaitSolver();
+    QTRY_VERIFY_WITH_TIMEOUT(document->ToText().find(U"t=123") != std::u32string::npos, 10000);
+    closer.stop();
+    QFile::remove(library_path);
+}
+
 void TestFiles::testUserInterfaceParagraphFormats()
 {
     LanguageSettingGuard guard((int)yutovo_calculator::Language::English);

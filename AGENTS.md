@@ -38,6 +38,7 @@ ctest -R <pattern>                       # run via CTest
 - Tests are **GUI tests** — they create real `MainWindow` instances with `show()`. Requires a running display server (X11/Wayland). Headless CI will fail without xvfb.
 - Test binary defines `TEST_APP` and compiles in most `src/*.cpp` files directly.
 - Uses Qt5::Test; fixtures in `test/files.cpp`.
+- **Test `.yut` fixtures in `test/tests/` are always stored uncompressed** — plain pretty-printed json (indent 4, UTF-8, `ensure_ascii=false`), readable and diffable, never gzip-compressed and never single-line compacted. The loader accepts gzip too, but a new fixture must be unrolled: `gunzip -c doc.yut | jq '.' > test/tests/name.yut` (or `python3 -m json.tool`); a `.yut` saved by a debug editor build is already plain pretty json. Same rule as in yutovo-editor/AGENTS.md.
 
 ## Dependencies (must be pre-built)
 Internal libs from the yutovo monorepo — build these first:

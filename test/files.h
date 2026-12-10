@@ -54,6 +54,8 @@ private slots:
     void testRightClickMovesCaretToResult();
     void testRightClickKeepsSelection();
     void testCopyWrongParagraph();
+    void testIncludeDocumentByFullPath();
+    void testIncludeLibraryDocument();
     void testUserInterfaceParagraphFormats();
     void testGermanInterfaceTranslation();
     void testGermanHelpMenu();
