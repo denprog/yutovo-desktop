@@ -3905,6 +3905,8 @@ void MainWindow::OnLoadResult(const uint task_id, IOResult result)
     }
     UpdateRecentFiles(w->path);
     UpdateCaption(tab, ui->editor_tabs->currentIndex() == tab);
+    if (ui->editor_tabs->currentIndex() == tab)
+        UpdateLocaleMessage();
     FillParagraphFormats();
     FillScales();
 }
