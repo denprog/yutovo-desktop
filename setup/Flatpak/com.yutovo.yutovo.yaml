@@ -219,7 +219,7 @@ modules:
       - type: git
         url: https://github.com/denprog/yutovo-library.git
         tag: v1.3.1
-        commit: 694a66e2d72431d70abf296228fa6b1431ed7e33
+        commit: dde41d8d7bc8ca7592bc6d5ad0d60d0cdf968b02
     build-commands:
       - cd $FLATPAK_BUILDER_BUILDDIR
       - ./make_library.sh /app/bin ZIP
@@ -234,7 +234,7 @@ modules:
       - type: git
         url: https://github.com/denprog/yutovo-desktop.git
         tag: v2.0.1
-        commit: b378987a7b47cec73383528f80e0e19b05471bf9
+        commit: f60b6efd9cb64d04b0ae61598f068d39cbb36de4
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
