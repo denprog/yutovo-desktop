@@ -1,7 +1,7 @@
 name: yutovo
 title: Yutovo
 base: core24
-version: '1.8.1'
+version: '2.0.1'
 summary: Visual math notebook
 description: |
   Yutovo is an application for solving various mathematical problems. 
@@ -166,7 +166,7 @@ parts:
   yutovo-calculator:
     plugin: cmake
     source: https://github.com/denprog/yutovo-calculator.git
-    source-tag: v1.7.1
+    source-tag: v2.0.1
     override-pull: |
       craftctl default
       cd $CRAFT_PART_SRC
@@ -230,7 +230,7 @@ parts:
   yutovo-editor:
     plugin: cmake
     source: https://github.com/denprog/yutovo-editor.git
-    source-tag: v1.8.1
+    source-tag: v2.0.1
     override-build: |
       set -e
       mkdir -p $CRAFT_PART_INSTALL/app/lib
@@ -296,7 +296,7 @@ parts:
   yutovo-desktop:
     plugin: cmake
     source: https://github.com/denprog/yutovo-desktop.git
-    source-tag: v1.8.1
+    source-tag: v2.0.1
     build-packages:
       - rsync
       - qttools5-dev-tools

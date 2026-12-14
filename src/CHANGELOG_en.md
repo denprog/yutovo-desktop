@@ -1,3 +1,65 @@
+# 2.0.1
+- Added matrices, including new functions for working with them.
+- Added vectors and vector element access by index.
+- Added declaring a vector with round brackets.
+- Added the angle measure to the vector menu.
+- Added calculation of limits, including two-sided ones.
+- Added comparison operators.
+- Added a conditional expression and a for loop.
+- Added highlighting of control statements.
+- Added module brackets.
+- Added the sign function.
+- Added find and replace dialogs; the search is performed only in the current document.
+- Added a hidden result of an expression.
+- Added numbered lists.
+- Added showing shortcuts in tooltips.
+- Added a shortcut for a text block.
+- Added a Select all menu item.
+- Include documents can be specified by a full path.
+- log with one argument is calculated as the natural logarithm (except for the Russian locale).
+- Added documentation on matrices, vectors, limits, derivatives and the if and for statements.
+- Updated translations.
+- Fixed division of vectors.
+- Fixed derivatives of additional functions and the logarithm.
+- Fixed solving logarithms in symbolic form.
+- Inner variable declarations are not registered as global variables.
+- Fixed recalculation of the enclosing expression.
+- Fixed caret movement through a vector.
+- Fixed an infinite loop when selecting with the mouse.
+- Fixed loading of incorrect documents.
+- Fixed background colors.
+- Fixed the result position.
+- Fixed the height of elements in inner unclosed brackets.
+- A paragraph keeps its attributes when a paragraph above is deleted.
+- Fixed the position of the paragraph marker.
+- Inserting a paragraph is allowed when the caret is inside a read-only element.
+- Subscript and superscript are not applied after turning them off.
+- Fixed selection of matrices.
+- Fixed the font size in matrix elements.
+- Fixed deletion after a matrix.
+- Fixed inserting a limit in a text block.
+- Fixed inserting an element after selecting a part of a code string.
+- A picture is copied when it is alone in a paragraph.
+- Brackets are not removed at functions.
+- Elements on the right side of a row are moved to the right part of an assignment.
+- Only really used string formats are saved.
+- A string format is applied to a paragraph with a partial format.
+- Code paragraphs are checked after loading.
+- Translated error messages in graphs.
+- Export to HTML uses semantic markup.
+- The locale message is updated after loading a document.
+- A right click also moves the caret.
+- A right click with an existing selection keeps it.
+- Fixed the cursor appearance over a result.
+- Fixed icons for a dark theme.
+- Returned the rupee and ruble symbols.
+- Improved graphs with gaps.
+- The equality sign no longer takes part in writing numbers.
+- Function names unknown to giac are translated.
+- Optimized the search for a parent element.
+- Fixed forking of a multithreaded solver process.
+- Fixed exceeding the open file limit in the log.
+
 # 1.8.1
 - Added surface graphs.
 - Added histograms.

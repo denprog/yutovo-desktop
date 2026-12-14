@@ -1,5 +1,5 @@
 Name: yutovo
-Version: 1.8.1
+Version: 2.0.1
 Release: alt1
 Summary: Visual math notebook with graphical representation of mathematical formulas
 Group: Sciences/Mathematics
@@ -10,10 +10,10 @@ Source0: https://github.com/denprog/yutovo-desktop/archive/refs/tags/v%{version}
 
 # Yutovo submodules
 Source1: https://github.com/denprog/yutovo-logger/archive/refs/tags/v1.0.8.tar.gz#/yutovo-logger-1.0.8.tar.gz
-Source2: https://github.com/denprog/yutovo-calculator/archive/refs/tags/v1.7.1.tar.gz#/yutovo-calculator-1.7.1.tar.gz
+Source2: https://github.com/denprog/yutovo-calculator/archive/refs/tags/v2.0.1.tar.gz#/yutovo-calculator-2.0.1.tar.gz
 Source3: https://github.com/denprog/yutovo-solver/archive/refs/tags/v1.4.1.tar.gz#/yutovo-solver-1.4.1.tar.gz
 Source4: https://github.com/denprog/yutovo-editor/archive/refs/tags/v%{version}.tar.gz#/yutovo-editor-%{version}.tar.gz
-Source5: https://github.com/denprog/yutovo-library/archive/refs/tags/v1.1.1.tar.gz#/yutovo-library-1.1.1.tar.gz
+Source5: https://github.com/denprog/yutovo-library/archive/refs/tags/v1.3.1.tar.gz#/yutovo-library-1.3.1.tar.gz
 Source6: https://github.com/libharu/libharu/archive/refs/tags/v2.4.4.tar.gz#/libharu-2.4.4.tar.gz
 # giac 2.0.0, sha256 3e7fa1c281a21ab74ed66ef247faffe5a105bc11be1f7715f31b4368ce8dcbc8
 Source7: https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac/giac_stable.tgz#/giac-2.0.0.tar.gz
@@ -100,8 +100,8 @@ export LIBRARY_PATH=${YUTOVO_DEPLOY}/lib
 export CPATH=${YUTOVO_DEPLOY}/include${CPATH:+:${CPATH}}
 
 # Build yutovo-logger
-mkdir -p %{_builddir}/submodules/yutovo-logger-1.0.6/build
-cd %{_builddir}/submodules/yutovo-logger-1.0.6/build
+mkdir -p %{_builddir}/submodules/yutovo-logger-1.0.8/build
+cd %{_builddir}/submodules/yutovo-logger-1.0.8/build
 cmake .. -DCMAKE_INSTALL_PREFIX=${YUTOVO_DEPLOY} -DCMAKE_BUILD_TYPE=Release
 make %{?_smp_mflags}
 make install
@@ -117,8 +117,8 @@ FLATPAK_DEST=${YUTOVO_DEPLOY} FLATPAK_BUILDER_MAX_JOBS=4 bash build_giac.sh
 cp -f ${YUTOVO_DEPLOY}/lib/libgiac.a ${YUTOVO_DEPLOY}/lib/libgiacd.a
 
 # Build yutovo-calculator
-mkdir -p %{_builddir}/submodules/yutovo-calculator-1.6.1/build
-cd %{_builddir}/submodules/yutovo-calculator-1.6.1/build
+mkdir -p %{_builddir}/submodules/yutovo-calculator-2.0.1/build
+cd %{_builddir}/submodules/yutovo-calculator-2.0.1/build
 cmake .. -DCMAKE_INSTALL_PREFIX=${YUTOVO_DEPLOY} -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_COMPILER=gcc
 make %{?_smp_mflags}
 make install
@@ -126,8 +126,8 @@ make install
 # Build yutovo-solver
 # boost 1.83 headers go first via CPATH: the solver needs the boost::process
 # v1 API (boost/process.hpp + boost/asio), absent from system boost-devel
-mkdir -p %{_builddir}/submodules/yutovo-solver-1.3.1/build
-cd %{_builddir}/submodules/yutovo-solver-1.3.1/build
+mkdir -p %{_builddir}/submodules/yutovo-solver-1.4.1/build
+cd %{_builddir}/submodules/yutovo-solver-1.4.1/build
 CPATH="%{_builddir}/third_party/boost_1_83_0${CPATH:+:${CPATH}}" \
     cmake .. -DCMAKE_INSTALL_PREFIX=${YUTOVO_DEPLOY} -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_C_COMPILER=gcc
 CPATH="%{_builddir}/third_party/boost_1_83_0${CPATH:+:${CPATH}}" make %{?_smp_mflags}
@@ -174,7 +174,7 @@ make install
 
 # Build yutovo-library (help pages; .yut.in templates go through cpp, ZIP
 # gzips the resulting .yut files)
-cd %{_builddir}/submodules/yutovo-library-1.1.1
+cd %{_builddir}/submodules/yutovo-library-1.3.1
 mkdir -p ${YUTOVO_DEPLOY}/bin
 ./make_library.sh ${YUTOVO_DEPLOY}/bin ZIP
 
@@ -284,6 +284,12 @@ update-mime-database %{_datadir}/mime &> /dev/null || :
 %{_datadir}/%{name}/
 
 %changelog
+* Sun Dec 14 2026 Denis Gordenin <denis@yutovo.com> - 2.0.1-alt1
+- Update to 2.0.1: new yutovo-calculator 2.0.1, yutovo-editor 2.0.1,
+  yutovo-library 1.3.1, yutovo-solver 1.4.1, yutovo-logger 1.0.8
+- Matrices, vectors and vector element access, limits, if and for statements,
+  comparison operators, find and replace dialogs, hidden result,
+  numbered lists, module brackets
 * Sun Oct 19 2026 Denis Gordenin <denis@yutovo.com> - 1.8.1-alt1
 - Update to 1.8.1: new yutovo-calculator 1.7.1, yutovo-solver 1.4.1, yutovo-logger 1.0.8
 - Surface graphs and histograms, graph parameters, unordered lists,
