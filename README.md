@@ -1,5 +1,5 @@
 # Yutovo project
-Yutovo is a powerful calculator with graphical representation of mathematics operations inside a text editor.
+Yutovo is a visual math notebook.
 
 Yutovo desktop is an application for Linux and Windows that implements computing and text editing. It is based on Qt and written in C++, as well as other libraries in the project.
 

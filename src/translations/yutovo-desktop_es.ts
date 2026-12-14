@@ -17,7 +17,7 @@
     </message>
     <message>
         <source>about_text</source>
-        <translation>Yutovo es una poderosa calculadora con representación gráfica de cálculos junto con un editor de texto.</translation>
+        <translation>Yutovo es un cuaderno matemático visual.</translation>
     </message>
     <message>
         <source>libraries_text</source>

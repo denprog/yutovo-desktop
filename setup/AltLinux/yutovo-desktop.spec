@@ -1,7 +1,7 @@
 Name: yutovo
 Version: 1.8.1
 Release: alt1
-Summary: Multifunctional visual calculator with graphical representation of mathematical formulas
+Summary: Visual math notebook with graphical representation of mathematical formulas
 Group: Sciences/Mathematics
 
 License: GPL-3.0-only
@@ -50,8 +50,7 @@ Requires: qt5-qtbase-gui
 Requires: hicolor-icon-theme
 
 %description
-Yutovo is a multifunctional calculator with graphical representation of mathematics
-operations inside a text editor. Based on Qt and written in C++.
+Yutovo is a visual math notebook. Based on Qt and written in C++.
 
 Features:
 - Graphical representation of mathematical formulas

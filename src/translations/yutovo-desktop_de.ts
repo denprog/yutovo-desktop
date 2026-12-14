@@ -17,7 +17,7 @@
     </message>
     <message>
         <source>about_text</source>
-        <translation>Yutovo ist ein leistungsstarker Rechner mit grafischer Darstellung der Berechnungen in einem Texteditor.</translation>
+        <translation>Yutovo ist ein anschauliches mathematisches Notizbuch.</translation>
     </message>
     <message>
         <source>libraries_text</source>
