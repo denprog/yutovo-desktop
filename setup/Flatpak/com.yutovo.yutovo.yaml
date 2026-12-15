@@ -103,6 +103,9 @@ modules:
         url: https://github.com/denprog/yutovo-calculator.git
         tag: v2.0.1
         commit: b366054dc09e7a37b65302022e099dd91c4b5f23
+    cxxflags: -g0
+    make-args:
+        - -j2
     config-opts:
       - -DCMAKE_INSTALL_PREFIX=/app
       - -DCMAKE_BUILD_TYPE=Release
