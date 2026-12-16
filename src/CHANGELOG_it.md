@@ -1,3 +1,99 @@
+# 2.0.1
+- Aggiunte le matrici, incluse nuove funzioni per lavorare con esse.
+- Aggiunti i vettori e l'accesso agli elementi di un vettore tramite indice.
+- Aggiunta la dichiarazione di un vettore con parentesi tonde.
+- Aggiunta la misura dell'angolo al menu del vettore.
+- Aggiunto il calcolo dei limiti, inclusi quelli bilaterali.
+- Aggiunti gli operatori di confronto.
+- Aggiunte un'espressione condizionale e un ciclo for.
+- Aggiunta l'evidenziazione delle istruzioni di controllo.
+- Aggiunte le barre di modulo.
+- Aggiunta la funzione sign.
+- Aggiunte le finestre di dialogo di ricerca e sostituzione; la ricerca viene eseguita solo nel documento corrente.
+- Aggiunto un risultato nascosto di un'espressione.
+- Aggiunti gli elenchi numerati.
+- Aggiunta la visualizzazione delle scorciatoie nei suggerimenti.
+- Aggiunta una scorciatoia per il blocco di testo.
+- Aggiunta la voce di menu «Seleziona tutto».
+- I documenti inclusi possono essere specificati tramite il percorso completo.
+- log con un argomento viene calcolato come logaritmo naturale (tranne nella localizzazione russa).
+- Aggiunta la documentazione su matrici, vettori, limiti, derivate e le istruzioni if e for.
+- Aggiornate le traduzioni.
+- Corretta la divisione dei vettori.
+- Corrette le derivate di funzioni aggiuntive e del logaritmo.
+- Corretta la risoluzione dei logaritmi in forma simbolica.
+- Le dichiarazioni interne di variabili non vengono registrate come variabili globali.
+- Corretto il ricalcolo dell'espressione contenitore.
+- Corretto lo spostamento del cursore attraverso un vettore.
+- Corretto un ciclo infinito durante la selezione con il mouse.
+- Corretto il caricamento di documenti non validi.
+- Corretti i colori di sfondo.
+- Corretta la posizione del risultato.
+- Corretta l'altezza degli elementi in parentesi interne non chiuse.
+- Un paragrafo mantiene i suoi attributi quando si elimina un paragrafo sopra.
+- Corretta la posizione del marcatore di paragrafo.
+- Consentito l'inserimento di un paragrafo quando il cursore si trova dentro un elemento di sola lettura.
+- Pedici e apici non vengono applicati dopo la loro disattivazione.
+- Corretta la selezione delle matrici.
+- Corretta la dimensione del carattere negli elementi di una matrice.
+- Corretta l'eliminazione dopo una matrice.
+- Corretto l'inserimento di un limite in un blocco di testo.
+- Corretto l'inserimento di un elemento dopo la selezione di una parte di una riga di codice.
+- Un'immagine viene copiata quando è da sola in un paragrafo.
+- Le parentesi non vengono rimosse nelle funzioni.
+- Gli elementi a destra di una riga vengono spostati nella parte destra di un'assegnazione.
+- Vengono salvati solo i formati di stringa realmente utilizzati.
+- Un formato di stringa viene applicato a un paragrafo con formato parziale.
+- I paragrafi di codice vengono controllati dopo il caricamento.
+- Tradotti i messaggi di errore nei grafici.
+- L'esportazione in HTML utilizza un markup semantico.
+- Il messaggio della localizzazione viene aggiornato dopo il caricamento di un documento.
+- Il clic destro sposta anche il cursore.
+- Il clic destro con una selezione esistente la mantiene.
+- Corretto l'aspetto del cursore su un risultato.
+- Corrette le icone per il tema scuro.
+- Riportati i simboli della rupia e del rublo.
+- Migliorati i grafici con interruzioni.
+- Il segno di uguaglianza non partecipa più alla scrittura dei numeri.
+- Vengono tradotti i nomi di funzione sconosciuti a giac.
+- Ottimizzata la ricerca dell'elemento padre.
+- Corretta la biforcazione (fork) di un processo multithread del risolutore.
+- Corretto il superamento del limite di file aperti nel registro.
+
+# 1.8.1
+- Aggiunti i grafici di superficie.
+- Aggiunti gli istogrammi.
+- Aggiunti i parametri per i grafici.
+- Aggiunto il ridimensionamento di un grafico rispetto al cursore del mouse.
+- Aggiunti gli elenchi non ordinati.
+- Aggiunti i blocchi di testo di formule senza calcolo.
+- Aggiunto l'inserimento di una definizione di funzione con un solo comando.
+- Aggiunto il calcolo di una funzione in un punto.
+- Aggiunto l'accesso agli elementi di un array tramite indice.
+- Aggiunto il ricalcolo dopo la modifica di una variabile array.
+- Aggiunti i flag di attivazione per gli elementi di risultati automatici.
+- Aggiunte le traduzioni in italiano, francese e tedesco.
+- Aggiunta l'analisi di gradi, primi e secondi in una sola riga.
+- Aggiunta la funzione abs.
+- Aggiunta la copia di un'immagine negli appunti di sistema.
+- Il bordo di ridimensionamento è sempre visibile.
+- Corretta una perdita sul socket.
+- Corrette le impostazioni dell'applicazione.
+- Corretta la finestra di dialogo «Salva come» e il percorso predefinito per i PDF.
+- Corretto il caricamento dei documenti inclusi.
+- Corretti i valori esatti del seno e del coseno.
+- Corretto il calcolo di ln(0).
+- Corretta la precisione delle derivate, dell'operazione percentuale e dei calcoli in gradi centesimali.
+- Corretti i calcoli con i numeri complessi e la negazione logica.
+- Corretti i valori delle unità di misura (vedro, angstrom, costante gravitazionale).
+- Corretti gli integrali con limiti con unità di misura.
+- Corretto il ricalcolo delle equazioni dipendenti.
+- Corretta la continuazione dei calcoli dopo un errore di variabile.
+- Corretta l'analisi degli identificatori multilingue.
+- Corrette le condizioni di competizione nei calcoli paralleli.
+- Aggiunta la protezione dal trabocco dello stack in caso di ricorsione profonda.
+- Migliorati i controlli durante il caricamento dei documenti.
+
 # 1.7.1
 - Aggiunto il calcolo di integrali definiti e indefiniti.
 - Aggiunto il calcolo delle derivate.

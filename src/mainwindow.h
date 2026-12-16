@@ -16,11 +16,13 @@
 #include <QSettings>
 #include <QTranslator>
 #include <QProcess>
+#include <QPointer>
 #include <QPrinter>
 #include <QSortFilterProxyModel>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QTimer>
+#include <QColor>
 #include <yutovo-editor/document.h>
 #include <yutovo-logger/logger.h>
 #include "ui_mainwindow.h"
@@ -31,6 +33,7 @@
 class QMenu;
 class QPushButton;
 class DocumentWindow;
+class FindDialog;
 
 QT_BEGIN_NAMESPACE
 namespace Ui
@@ -81,9 +84,12 @@ private:
     void CreateGreekToolbar();
     void CreateCurrenciesToolbar();
     void CreateGraphsToolbar();
+    void CreateMatrixToolbar();
     void CreateLogicalToolbar();
     void CreateCalculusToolbar();
     void CreateStatusBar();
+
+    void UpdateActionToolTips();
 
     void SetFocus();
 
@@ -108,6 +114,7 @@ private:
     void Copy();
     void Paste();
     void Cut();
+    void SelectAll();
 
     void Link();
 
@@ -135,6 +142,7 @@ private:
     void GreekToolbar();
     void CurrencyToolbar();
     void GraphToolbar();
+    void MatrixToolbar();
     void LogicalToolbar();
     void CalculusToolbar();
 
@@ -157,7 +165,12 @@ private slots:
 
     void OnInsertTextBlock();
 
+    void OnFind();
+    void OnFindReplace();
+    void OnFindDialogRejected();
+
     void OnUnorderedList(QAction* marker_action);
+    void OnNumberedList(QAction* variant_action);
 
     void OnCurrentScaleChanged(int index);
     void OnCurrentScaleEditingFinished();
@@ -193,6 +206,7 @@ private slots:
     void OnProduct();
     void OnRoundBrackets();
     void OnSquareBrackets();
+    void OnModuleBrackets();
     void OnRadian();
     void OnDegree();
     void OnMinute();
@@ -201,6 +215,12 @@ private slots:
     void OnAssignment();
     void OnUnit();
     void OnEquation();
+    void OnEqual();
+    void OnGreater();
+    void OnLess();
+    void OnGreaterEqual();
+    void OnLessEqual();
+    void OnNotEqual();
     void OnInfinity();
 
     void OnSin();
@@ -252,12 +272,17 @@ private slots:
     
     void OnDefiniteIntegral();
     void OnIndefiniteIntegral();
+    void OnLimit();
     void OnDerivative();
     void OnSecondDerivative();
     void OnPartialDerivative();
     void OnDerivativeAtPoint();
     void OnFunctionAtPoint();
     void OnEvaluationBar();
+    void OnMatrix();
+    void OnDeterminant();
+    void OnVector();
+    void OnVectorElement();
     void OnFunctionX();
     void OnFunctionXY();
 
@@ -305,6 +330,8 @@ private:
     QString LanguageToString(yutovo_calculator::Language lang);
     QString GetUpdateSystemString();
 
+    static QIcon LoadIcon(const QString& path);
+
 #ifdef REMOTE_SOLVER
     void RestartService();
 #endif
@@ -319,6 +346,7 @@ public:
 private:
 #endif
     friend class DocumentWindow;
+    friend class PromptForm;
 
     Ui::MainWindow *ui;
 
@@ -326,6 +354,8 @@ private:
     QSettings settings;
 
     std::unique_ptr<QtPdfWindow> pdf_window;
+
+    QPointer<FindDialog> find_dialog;
 
     std::unique_ptr<QProcess> service;
 
@@ -346,12 +376,16 @@ private:
     int recent_files_count = 10;
     QList<QString> recent_files;
 
+    QColor last_icon_color; //window text color the toolbar icons were tinted with
+    bool icon_refresh_pending = false; //a deferred gui rebuild for new icon colors was queued
+
     bool block_scale_slots = false;
     QComboBox* scale_combo = nullptr;
 
     bool block_format_slots = false;
     QComboBox* paragraph_format_combo = nullptr;
     QPushButton* unordered_list_button = nullptr;
+    QPushButton* numbered_list_button = nullptr;
     
     QFontComboBox* family_combo = nullptr;
     QComboBox* size_combo = nullptr;
@@ -376,12 +410,15 @@ private:
     QAction* export_pdf_action = nullptr;
     QAction* print_action = nullptr;
 
+    QAction* find_action = nullptr;
+    QAction* replace_action = nullptr;
     QAction* undo_action = nullptr;
     QAction* redo_action = nullptr;
 
     QAction* copy_action = nullptr;
     QAction* paste_action = nullptr;
     QAction* cut_action = nullptr;
+    QAction* select_all_action = nullptr;
 
     QAction* properties_action = nullptr;
 
@@ -417,6 +454,7 @@ private:
     QAction* currency_toolbar_action = nullptr;
     QAction* status_bar_action = nullptr;
     QAction* graph_toolbar_action = nullptr;
+    QAction* matrix_toolbar_action = nullptr;
     QAction* logical_toolbar_action = nullptr;
     QAction* calculus_toolbar_action = nullptr;
 
@@ -429,6 +467,7 @@ private:
     QToolBar* greek_toolbar = nullptr;
     QToolBar* currency_toolbar = nullptr;
     QToolBar* graph_toolbar = nullptr;
+    QToolBar* matrix_toolbar = nullptr;
     QToolBar* logical_toolbar = nullptr;
     QToolBar* calculus_toolbar = nullptr;
 

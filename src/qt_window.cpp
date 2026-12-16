@@ -12,6 +12,7 @@
 #include <QBuffer>
 #include <QCoreApplication>
 #include <QApplication>
+#include <filesystem>
 #include <yutovo-editor/document.h>
 #include "mainwindow.h"
 
@@ -399,6 +400,11 @@ std::u32string QtWindow::Translate(ElementId id, const std::u32string& str)
     return QCoreApplication::translate("Solver", yutovo::ToBasicString(str).c_str()).toStdU32String();
 }
 
+void QtWindow::OnSearchState(const uint count, const uint current)
+{
+    emit SearchState(count, current);
+}
+
 void QtWindow::OnCaretMoved(const EditorState _editor_state)
 {
     if (!document)
@@ -547,7 +553,8 @@ void QtWindow::OnLoadResult(const uint task_id, IOResult result, const int docum
 uint QtWindow::OnLoadInclude(const std::string& file_name, const int document_id)
 {
     std::string f = file_name;
-    if (file_name.rfind("/", 0) == 0)
+    std::error_code ec;
+    if (file_name.rfind("/", 0) == 0 && !std::filesystem::exists(file_name, ec))
     {
         switch (document->config.language)
         {
@@ -722,7 +729,5 @@ QFont QtWindow::GetFont(const StringFormatPtr format) const
     int size = format->size;
     if ((format->subscript || format->superscript) && size > 2)
         size /= 2;
-    QFont f(format->family.c_str(), size);
-    f.setStyleStrategy(QFont::NoFontMerging);
-    return f;
+    return QFont(format->family.c_str(), size);
 }

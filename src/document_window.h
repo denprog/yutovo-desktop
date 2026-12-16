@@ -29,6 +29,8 @@ public:
 
     void CreateMenus();
 
+    yutovo::DocumentPtr GetDocument() const;
+
 private slots:
     void OnVerticalValueChanged(int value);
     void OnHorizontalValueChanged(int value);
@@ -37,6 +39,7 @@ private slots:
     void OnWheelHorizontal(const int value);
 
     void OnCaretMoved(const EditorState editor_state);
+    void OnSearchState(uint count, uint current);
     void OnSaveResult(const uint task_id, IOResult result);
     void OnLoadResult(const uint task_id, IOResult result);
     void OnLoadInclude(const uint task_id, const QString& file_name);
@@ -54,6 +57,9 @@ private slots:
     void OnPresentAsSymbolicReal();
     void OnPresentAsSymbolicRational();
     void OnPresentAsSymbolicComplex();
+    void OnPresentAsVectorReal();
+    void OnPresentAsVectorRational();
+    void OnPresentAsVectorComplex();
 
     void OnSetPrecision();
     void OnSetExp();
@@ -85,9 +91,12 @@ private slots:
     void OnComplexFormExponential();
 
     void OnCopyImage();
+    void OnMatrixSize();
+    void OnHideResult();
 
 signals:
     void CaretMoved(const EditorState editor_state);
+    void SearchState(uint count, uint current);
     void DocumentChanged(const bool changed);
     void SaveResult(const uint task_id, IOResult result);
     void LoadResult(const uint task_id, IOResult result);
@@ -134,9 +143,13 @@ private:
     QAction* present_as_rational = nullptr;
     QAction* present_as_complex = nullptr;
     QMenu* present_as_symbolic_menu = nullptr;
+    QMenu* present_as_vector_menu = nullptr;
     QAction* present_as_symbolic_real = nullptr;
     QAction* present_as_symbolic_rational = nullptr;
     QAction* present_as_symbolic_complex = nullptr;
+    QAction* present_as_vector_real = nullptr;
+    QAction* present_as_vector_rational = nullptr;
+    QAction* present_as_vector_complex = nullptr;
 
     QAction* set_precision = nullptr;
     QAction* set_exp = nullptr;
@@ -170,7 +183,12 @@ private:
     QAction* graph = nullptr;
     QAction* copy_image = nullptr;
 
+    QAction* matrix_size = nullptr;
+
+    QAction* hide_result = nullptr;
+
     ElementId context_menu_graph_id;
+    ElementId context_menu_matrix_id;
 };
 
 #endif

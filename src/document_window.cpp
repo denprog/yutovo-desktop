@@ -14,6 +14,7 @@
 #include <QContextMenuEvent>
 #include "set_uint_dialog.h"
 #include "set_unit_dialog.h"
+#include "matrix_dialog.h"
 #include "mainwindow.h"
 
 //DocumentWindow
@@ -46,6 +47,7 @@ DocumentWindow::DocumentWindow(yutovo::Config& _config, QSettings& _settings, QW
     connect(document_widget, &DocumentWidget::WheelHorizontal, this, &DocumentWindow::OnWheelHorizontal);
 
     connect(&document_widget->window, &QtWindow::CaretMoved, this, &DocumentWindow::OnCaretMoved);
+    connect(&document_widget->window, &QtWindow::SearchState, this, &DocumentWindow::OnSearchState);
     connect(&document_widget->window, &QtWindow::DocumentChanged, this, &DocumentWindow::OnDocumentChanged);
     connect(&document_widget->window, &QtWindow::SaveResult, this, &DocumentWindow::OnSaveResult);
     connect(&document_widget->window, &QtWindow::LoadResult, this, &DocumentWindow::OnLoadResult);
@@ -126,6 +128,10 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
             present_as_symbolic_menu->addAction(present_as_symbolic_rational);
             present_as_symbolic_menu->addAction(present_as_symbolic_complex);
             present_as_menu->addMenu(present_as_symbolic_menu);
+            present_as_vector_menu->addAction(present_as_vector_real);
+            present_as_vector_menu->addAction(present_as_vector_rational);
+            present_as_vector_menu->addAction(present_as_vector_complex);
+            present_as_menu->addMenu(present_as_vector_menu);
             present_as_auto->setChecked(false);
             present_as_real->setChecked(false);
             present_as_integer->setChecked(false);
@@ -134,6 +140,9 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
             present_as_symbolic_real->setChecked(false);
             present_as_symbolic_rational->setChecked(false);
             present_as_symbolic_complex->setChecked(false);
+            present_as_vector_real->setChecked(false);
+            present_as_vector_rational->setChecked(false);
+            present_as_vector_complex->setChecked(false);
         };
 
     auto add_real_menu = 
@@ -265,6 +274,37 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
                 menu.addAction(set_exp);
         };
 
+    auto add_vector_menu =
+        [&](ElementId id, ResultType rt)
+        {
+            menu.addSeparator();
+            if (rt != ResultType::VECTOR_RATIONAL)
+                menu.addAction(set_precision);
+            if (rt == ResultType::VECTOR_REAL || rt == ResultType::VECTOR_COMPLEX)
+            {
+                menu.addAction(set_exp);
+
+                AngleMeasure default_angle_measure = document->GetDefaultAngleMeasure(id);
+                AngleMeasure result_angle_measure = document->GetResultAngleMeasure(id);
+
+                QMenu* angle_measure_menu = menu.addMenu(tr("Default angle measure"));
+                angle_measure_menu->addAction(default_radian);
+                angle_measure_menu->addAction(default_degree);
+                angle_measure_menu->addAction(default_grad);
+                default_radian->setChecked(default_angle_measure == AngleMeasure::Radian);
+                default_degree->setChecked(default_angle_measure == AngleMeasure::Degree);
+                default_grad->setChecked(default_angle_measure == AngleMeasure::Grad);
+
+                angle_measure_menu = menu.addMenu(tr("Result angle measure"));
+                angle_measure_menu->addAction(result_radian);
+                angle_measure_menu->addAction(result_degree);
+                angle_measure_menu->addAction(result_grad);
+                result_radian->setChecked(result_angle_measure == AngleMeasure::Radian);
+                result_degree->setChecked(result_angle_measure == AngleMeasure::Degree);
+                result_grad->setChecked(result_angle_measure == AngleMeasure::Grad);
+            }
+        };
+
     auto add_array_real_menu = 
         [&](ElementId id)
         {
@@ -315,11 +355,8 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
                     context_menu_graph_id = el->id;
             }
             if (context_menu_graph_id.empty())
-                context_menu_graph_id = document->FindCurrentParentByType(ElementType::GRAPH_LINE);
-            if (context_menu_graph_id.empty())
-                context_menu_graph_id = document->FindCurrentParentByType(ElementType::GRAPH_SURFACE);
-            if (context_menu_graph_id.empty())
-                context_menu_graph_id = document->FindCurrentParentByType(ElementType::GRAPH_HISTOGRAM);
+                context_menu_graph_id = document->FindCurrentParentByTypes({ElementType::GRAPH_LINE, ElementType::GRAPH_SURFACE,
+                    ElementType::GRAPH_HISTOGRAM});
 
             if (context_menu_graph_id.empty())
                 return;
@@ -330,123 +367,152 @@ void DocumentWindow::MakeContextMenu(QContextMenuEvent* event)
             menu.addAction(copy_image);
         };
 
+    auto add_matrix_menu =
+        [&]()
+        {
+            context_menu_matrix_id = ElementId{};
+            QPoint doc_widget_pos = document_widget->mapFromParent(event->pos());
+            int x = doc_widget_pos.x() + document_widget->window.document_point.x;
+            int y = doc_widget_pos.y() + document_widget->window.document_point.y;
+            ElementId id_at_coords;
+            if (document->GetElementAtCoords(x, y, 0, id_at_coords))
+            {
+                auto el = document->GetElement(id_at_coords);
+                while (el && el->type != ElementType::MATRIX && el->type != ElementType::DETERMINANT)
+                    el = document->GetParent(el->id);
+                if (el)
+                    context_menu_matrix_id = el->id;
+            }
+            if (context_menu_matrix_id.empty())
+                context_menu_matrix_id = document->FindCurrentParentByTypes({ElementType::MATRIX, ElementType::DETERMINANT});
+
+            if (context_menu_matrix_id.empty())
+                return;
+
+            matrix_size->setText(document->GetElementType(context_menu_matrix_id) == ElementType::DETERMINANT ?
+                tr("Determinant size") : tr("Matrix size"));
+            if (!menu.isEmpty())
+                menu.addSeparator();
+            menu.addAction(matrix_size);
+        };
+
     add_copy_paste_menu();
     add_link_menu();
     add_graph_menu();
+    add_matrix_menu();
 
-    ElementId id = document->FindCurrentParentByType(ElementType::AUTO_RESULT);
+    ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::INTEGER_RESULT,
+        ElementType::RATIONAL_RESULT, ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT,
+        ElementType::SYMBOLIC_RATIONAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT, ElementType::VECTOR_REAL_RESULT,
+        ElementType::VECTOR_RATIONAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT, ElementType::ARRAY_REAL_RESULT});
     if (!id.empty())
     {
-        add_present_as_menu();
-        present_as_auto->setChecked(true);
-
-        switch (document->GetResultType(id))
+        switch (document->GetElementType(id))
         {
-        case ResultType::REAL:
-            add_real_menu(id);
+        case ElementType::AUTO_RESULT:
+            add_present_as_menu();
+            present_as_auto->setChecked(true);
+            switch (document->GetResultType(id))
+            {
+            case ResultType::REAL:
+                add_real_menu(id);
+                break;
+            case ResultType::INTEGER:
+                add_integer_menu(id);
+                break;
+            case ResultType::RATIONAL:
+                add_rational_menu(id);
+                break;
+            case ResultType::COMPLEX:
+                add_complex_menu(id);
+                break;
+            case ResultType::ARRAY_REAL:
+                add_array_real_menu(id);
+                break;
+            case ResultType::SYMBOLIC_REAL:
+                add_symbolic_menu(id, ResultType::SYMBOLIC_REAL);
+                break;
+            case ResultType::SYMBOLIC_RATIONAL:
+                add_symbolic_menu(id, ResultType::SYMBOLIC_RATIONAL);
+                break;
+            case ResultType::SYMBOLIC_COMPLEX:
+                add_symbolic_menu(id, ResultType::SYMBOLIC_COMPLEX);
+                break;
+            case ResultType::VECTOR_REAL:
+                add_vector_menu(id, ResultType::VECTOR_REAL);
+                break;
+            case ResultType::VECTOR_RATIONAL:
+                add_vector_menu(id, ResultType::VECTOR_RATIONAL);
+                break;
+            case ResultType::VECTOR_COMPLEX:
+                add_vector_menu(id, ResultType::VECTOR_COMPLEX);
+                break;
+            }
             break;
-        case ResultType::INTEGER:
-            add_integer_menu(id);
-            break;
-        case ResultType::RATIONAL:
-            add_rational_menu(id);
-            break;
-        case ResultType::COMPLEX:
-            add_complex_menu(id);
-            break;
-        case ResultType::ARRAY_REAL:
-            add_array_real_menu(id);
-            break;
-        case ResultType::SYMBOLIC_REAL:
-            add_symbolic_menu(id, ResultType::SYMBOLIC_REAL);
-            break;
-        case ResultType::SYMBOLIC_RATIONAL:
-            add_symbolic_menu(id, ResultType::SYMBOLIC_RATIONAL);
-            break;
-        case ResultType::SYMBOLIC_COMPLEX:
-            add_symbolic_menu(id, ResultType::SYMBOLIC_COMPLEX);
-            break;
-        }
-    }
-    else
-    {
-        id = document->FindCurrentParentByType(ElementType::REAL_RESULT);
-        if (!id.empty())
-        {
+        case ElementType::REAL_RESULT:
             add_present_as_menu();
             present_as_real->setChecked(true);
             add_real_menu(id);
-        }
-        else
-        {
-            id = document->FindCurrentParentByType(ElementType::INTEGER_RESULT);
-            if (!id.empty())
-            {
-                add_present_as_menu();
-                present_as_integer->setChecked(true);
-                add_integer_menu(id);
-            }
-            else
-            {
-                id = document->FindCurrentParentByType(ElementType::RATIONAL_RESULT);
-                if (!id.empty())
-                {
-                    add_present_as_menu();
-                    present_as_rational->setChecked(true);
-                    add_rational_menu(id);
-                }
-                else
-                {
-                    id = document->FindCurrentParentByType(ElementType::COMPLEX_RESULT);
-                    if (!id.empty())
-                    {
-                        add_present_as_menu();
-                        present_as_complex->setChecked(true);
-                        add_complex_menu(id);
-                    }
-                    else
-                    {
-                        id = document->FindCurrentParentByType(ElementType::SYMBOLIC_REAL_RESULT);
-                        if (!id.empty())
-                        {
-                            add_present_as_menu();
-                            present_as_symbolic_real->setChecked(true);
-                            add_symbolic_menu(id, ResultType::SYMBOLIC_REAL);
-                        }
-                        else
-                        {
-                            id = document->FindCurrentParentByType(ElementType::SYMBOLIC_RATIONAL_RESULT);
-                            if (!id.empty())
-                            {
-                                add_present_as_menu();
-                                present_as_symbolic_rational->setChecked(true);
-                                add_symbolic_menu(id, ResultType::SYMBOLIC_RATIONAL);
-                            }
-                            else
-                            {
-                                id = document->FindCurrentParentByType(ElementType::SYMBOLIC_COMPLEX_RESULT);
-                                if (!id.empty())
-                                {
-                                    add_present_as_menu();
-                                    present_as_symbolic_complex->setChecked(true);
-                                    add_symbolic_menu(id, ResultType::SYMBOLIC_COMPLEX);
-                                }
-                                else
-                                {
-                                    id = document->FindCurrentParentByType(ElementType::ARRAY_REAL_RESULT);
-                                    if (!id.empty())
-                                    {
-                                        add_array_real_menu(id);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            break;
+        case ElementType::INTEGER_RESULT:
+            add_present_as_menu();
+            present_as_integer->setChecked(true);
+            add_integer_menu(id);
+            break;
+        case ElementType::RATIONAL_RESULT:
+            add_present_as_menu();
+            present_as_rational->setChecked(true);
+            add_rational_menu(id);
+            break;
+        case ElementType::COMPLEX_RESULT:
+            add_present_as_menu();
+            present_as_complex->setChecked(true);
+            add_complex_menu(id);
+            break;
+        case ElementType::SYMBOLIC_REAL_RESULT:
+            add_present_as_menu();
+            present_as_symbolic_real->setChecked(true);
+            add_symbolic_menu(id, ResultType::SYMBOLIC_REAL);
+            break;
+        case ElementType::SYMBOLIC_RATIONAL_RESULT:
+            add_present_as_menu();
+            present_as_symbolic_rational->setChecked(true);
+            add_symbolic_menu(id, ResultType::SYMBOLIC_RATIONAL);
+            break;
+        case ElementType::SYMBOLIC_COMPLEX_RESULT:
+            add_present_as_menu();
+            present_as_symbolic_complex->setChecked(true);
+            add_symbolic_menu(id, ResultType::SYMBOLIC_COMPLEX);
+            break;
+        case ElementType::VECTOR_REAL_RESULT:
+            add_present_as_menu();
+            present_as_vector_real->setChecked(true);
+            add_vector_menu(id, ResultType::VECTOR_REAL);
+            break;
+        case ElementType::VECTOR_RATIONAL_RESULT:
+            add_present_as_menu();
+            present_as_vector_rational->setChecked(true);
+            add_vector_menu(id, ResultType::VECTOR_RATIONAL);
+            break;
+        case ElementType::VECTOR_COMPLEX_RESULT:
+            add_present_as_menu();
+            present_as_vector_complex->setChecked(true);
+            add_vector_menu(id, ResultType::VECTOR_COMPLEX);
+            break;
+        case ElementType::ARRAY_REAL_RESULT:
+            add_array_real_menu(id);
+            break;
+        default:
+            break;
         }
     }
-    
+
+    if (!id.empty())
+    {
+        menu.addSeparator();
+        menu.addAction(hide_result);
+    }
+
     if (!menu.isEmpty())
         menu.exec(event->globalPos());
 }
@@ -520,6 +586,24 @@ void DocumentWindow::CreateMenus()
     present_as_symbolic_complex = new QAction(tr("Complex"), this);
     present_as_symbolic_complex->setCheckable(true);
     connect(present_as_symbolic_complex, &QAction::triggered, this, &DocumentWindow::OnPresentAsSymbolicComplex);
+    if (present_as_vector_menu)
+        present_as_vector_menu->deleteLater();
+    present_as_vector_menu = new QMenu(tr("Vector"), this);
+    if (present_as_vector_real)
+        present_as_vector_real->deleteLater();
+    present_as_vector_real = new QAction(tr("Real"), this);
+    present_as_vector_real->setCheckable(true);
+    connect(present_as_vector_real, &QAction::triggered, this, &DocumentWindow::OnPresentAsVectorReal);
+    if (present_as_vector_rational)
+        present_as_vector_rational->deleteLater();
+    present_as_vector_rational = new QAction(tr("Rational"), this);
+    present_as_vector_rational->setCheckable(true);
+    connect(present_as_vector_rational, &QAction::triggered, this, &DocumentWindow::OnPresentAsVectorRational);
+    if (present_as_vector_complex)
+        present_as_vector_complex->deleteLater();
+    present_as_vector_complex = new QAction(tr("Complex"), this);
+    present_as_vector_complex->setCheckable(true);
+    connect(present_as_vector_complex, &QAction::triggered, this, &DocumentWindow::OnPresentAsVectorComplex);
 
     if (set_precision)
         set_precision->deleteLater();
@@ -644,6 +728,17 @@ void DocumentWindow::CreateMenus()
         copy_image->deleteLater();
     copy_image = new QAction(tr("Copy image"), this);
     connect(copy_image, &QAction::triggered, this, &DocumentWindow::OnCopyImage);
+
+    if (matrix_size)
+        matrix_size->deleteLater();
+    matrix_size = new QAction(tr("Matrix size"), this);
+    connect(matrix_size, &QAction::triggered, this, &DocumentWindow::OnMatrixSize);
+
+    if (hide_result)
+        hide_result->deleteLater();
+    hide_result = new QAction(tr("Hide result"), this);
+    hide_result->setObjectName("hide_result_action");
+    connect(hide_result, &QAction::triggered, this, &DocumentWindow::OnHideResult);
 }
 
 void DocumentWindow::OnVerticalValueChanged(int value)
@@ -671,6 +766,11 @@ void DocumentWindow::OnWheelHorizontal(const int value)
 void DocumentWindow::OnCaretMoved(const EditorState editor_state)
 {
     emit CaretMoved(editor_state);
+}
+
+void DocumentWindow::OnSearchState(uint count, uint current)
+{
+    emit SearchState(count, current);
 }
 
 void DocumentWindow::OnSaveResult(const uint task_id, IOResult result)
@@ -770,17 +870,26 @@ void DocumentWindow::OnPresentAsSymbolicComplex()
     document->SetResultType(document_widget->current_editor_state.caret_state.id, ResultType::SYMBOLIC_COMPLEX, true);
 }
 
+void DocumentWindow::OnPresentAsVectorReal()
+{
+    document->SetResultType(document_widget->current_editor_state.caret_state.id, ResultType::VECTOR_REAL, true);
+}
+
+void DocumentWindow::OnPresentAsVectorRational()
+{
+    document->SetResultType(document_widget->current_editor_state.caret_state.id, ResultType::VECTOR_RATIONAL, true);
+}
+
+void DocumentWindow::OnPresentAsVectorComplex()
+{
+    document->SetResultType(document_widget->current_editor_state.caret_state.id, ResultType::VECTOR_COMPLEX, true);
+}
+
 void DocumentWindow::OnSetPrecision()
 {
-    ElementId id = document->FindCurrentParentByType(ElementType::AUTO_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::COMPLEX_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::SYMBOLIC_REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::SYMBOLIC_COMPLEX_RESULT);
+    ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT,
+        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
     if (id.empty())
         return;
     
@@ -793,15 +902,9 @@ void DocumentWindow::OnSetPrecision()
 
 void DocumentWindow::OnSetExp()
 {
-    ElementId id = document->FindCurrentParentByType(ElementType::AUTO_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::COMPLEX_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::SYMBOLIC_REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::SYMBOLIC_COMPLEX_RESULT);
+    ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT,
+        ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
     if (id.empty())
         return;
     
@@ -814,11 +917,8 @@ void DocumentWindow::OnSetExp()
 
 void DocumentWindow::OnSetUnit()
 {
-    ElementId id = document->FindCurrentParentByType(ElementType::AUTO_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::RATIONAL_RESULT);
+    ElementId id = document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT,
+        ElementType::RATIONAL_RESULT});
     if (id.empty())
         return;
     if (!document->HasUnit(id))
@@ -987,12 +1087,13 @@ void DocumentWindow::OnComplexFormExponential()
 
 ElementId DocumentWindow::GetResultId()
 {
-    ElementId id = document->FindCurrentParentByType(ElementType::AUTO_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::REAL_RESULT);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::COMPLEX_RESULT);
-    return id;
+    return document->FindCurrentParentByTypes({ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::COMPLEX_RESULT,
+        ElementType::VECTOR_REAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT});
+}
+
+DocumentPtr DocumentWindow::GetDocument() const
+{
+    return document;
 }
 
 void DocumentWindow::OnCopyImage()
@@ -1002,11 +1103,7 @@ void DocumentWindow::OnCopyImage()
 
     ElementId id = context_menu_graph_id;
     if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::GRAPH_LINE);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::GRAPH_SURFACE);
-    if (id.empty())
-        id = document->FindCurrentParentByType(ElementType::GRAPH_HISTOGRAM);
+        id = document->FindCurrentParentByTypes({ElementType::GRAPH_LINE, ElementType::GRAPH_SURFACE, ElementType::GRAPH_HISTOGRAM});
     if (id.empty())
         return;
 
@@ -1024,6 +1121,33 @@ void DocumentWindow::OnCopyImage()
     mime_data->setData("image/png", arr);
     QClipboard* clipboard = QGuiApplication::clipboard();
     clipboard->setMimeData(mime_data);
+}
+
+void DocumentWindow::OnMatrixSize()
+{
+    if (QMenu* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget()))
+        menu->close();
+
+    ElementId id = context_menu_matrix_id;
+    if (id.empty())
+        id = document->FindCurrentParentByTypes({ElementType::MATRIX, ElementType::DETERMINANT});
+    if (id.empty())
+        return;
+
+    uint rows = 2, columns = 2;
+    if (!document->GetMatrixSize(id, rows, columns))
+        return;
+
+    bool determinant = document->GetElementType(id) == ElementType::DETERMINANT;
+    MatrixDialog dialog(determinant ? tr("Determinant size") : tr("Matrix size"), rows, columns);
+    if (!dialog.exec())
+        return;
+    document->SetMatrixSize(id, dialog.rows, dialog.columns, true);
+}
+
+void DocumentWindow::OnHideResult()
+{
+    document->HideResult(true);
 }
 
 #ifdef TEST_APP

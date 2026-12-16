@@ -7,6 +7,9 @@
 #include "toolbar.h"
 #include "result_settings.h"
 #include "settings.h"
+#include "find.h"
+#include "icons.h"
+#include "solver.h"
 
 int main(int argc, char** argv)
 {
@@ -25,28 +28,70 @@ int main(int argc, char** argv)
     settings.setValue("MainWindow/language", (int)yutovo_calculator::Language::English);
     //calculus toolbar must be visible for TestToolbar::testCalculusToolbar
     settings.setValue("MainWindow/calculus_toolbar", true);
+    //matrices toolbar must be visible for TestToolbar::testMatrixToolbar
+    settings.setValue("MainWindow/matrix_toolbar", true);
     settings.sync();
 
     int result = 0;
 
+    //run a single test class with TEST_CLASS=TestToolbar (optionally with a function name argument);
+    //without it QtTest aborts the binary on a function name unknown to the first class
+    const QByteArray test_class = qgetenv("TEST_CLASS");
+
     {
-        TestFiles test_files;
-        result |= QTest::qExec(&test_files, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestSolver")
+        {
+            TestSolver test_solver_angle;
+            result |= QTest::qExec(&test_solver_angle, argc, argv);
+        }
     }
 
     {
-        TestToolbar test_toolbar;
-        result |= QTest::qExec(&test_toolbar, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestFiles")
+        {
+            TestFiles test_files;
+            result |= QTest::qExec(&test_files, argc, argv);
+        }
     }
 
     {
-        TestResultSettings test_result_settings;
-        result |= QTest::qExec(&test_result_settings, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestToolbar")
+        {
+            TestToolbar test_toolbar;
+            result |= QTest::qExec(&test_toolbar, argc, argv);
+        }
     }
 
     {
-        TestSettings test_settings;
-        result |= QTest::qExec(&test_settings, argc, argv);
+        if (test_class.isEmpty() || test_class == "TestResultSettings")
+        {
+            TestResultSettings test_result_settings;
+            result |= QTest::qExec(&test_result_settings, argc, argv);
+        }
+    }
+
+    {
+        if (test_class.isEmpty() || test_class == "TestSettings")
+        {
+            TestSettings test_settings;
+            result |= QTest::qExec(&test_settings, argc, argv);
+        }
+    }
+
+    {
+        if (test_class.isEmpty() || test_class == "TestFind")
+        {
+            TestFind test_find;
+            result |= QTest::qExec(&test_find, argc, argv);
+        }
+    }
+
+    {
+        if (test_class.isEmpty() || test_class == "TestIcons")
+        {
+            TestIcons test_icons;
+            result |= QTest::qExec(&test_icons, argc, argv);
+        }
     }
 
     return result;

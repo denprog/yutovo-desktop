@@ -1411,6 +1411,113 @@ void TestFiles::testCopyPasteGraph()
     QVERIFY(image.height() > 0);
 }
 
+//A right click moves the caret to the clicked place: the result context menu works without a preceding left click
+void TestFiles::testRightClickMovesCaretToResult()
+{
+    auto editor = window->findChild<DocumentWidget*>();
+    QVERIFY(editor);
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto document_window = window->findChild<DocumentWindow*>();
+    QVERIFY(document_window);
+
+    //type an equation in the code block of a new document - the result element stays hidden behind the ~ placeholder
+    document->WaitTask(document->InsertString(U"2", true));
+    document->WaitTask(document->InsertPlus(true));
+    document->WaitTask(document->InsertString(U"2", true));
+    document->WaitTask(document->InsertEquation(yutovo_solver::ResultType::AUTO, true));
+    QTest::qWait(200);
+
+    //find the result element and click it - a left click reveals the hidden result, the solve then fills it in
+    auto find_result_id =
+        [document]() -> ElementId
+        {
+            for (auto type : {ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::INTEGER_RESULT,
+                ElementType::RATIONAL_RESULT, ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT,
+                ElementType::SYMBOLIC_RATIONAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT, ElementType::VECTOR_REAL_RESULT,
+                ElementType::VECTOR_RATIONAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT, ElementType::ARRAY_REAL_RESULT})
+            {
+                auto el = document->FindByType(ElementId{0}, type);
+                if (el)
+                    return el->id;
+            }
+            return ElementId{};
+        };
+    ElementId result_id = find_result_id();
+    QVERIFY(!result_id.empty());
+
+    Rect r;
+    QVERIFY(document->GetElementRect(result_id, r));
+    QPoint doc_point = document_window->GetDocumentPoint();
+    QTest::mouseClick(editor, Qt::LeftButton, Qt::NoModifier,
+        QPoint(r.left + r.width / 2 - doc_point.x(), r.top + r.height / 2 - doc_point.y()));
+    //the revealed result shows the solved value - the auto result of 2+2 is a real number with a trailing dot
+    QTRY_COMPARE(document->ToText(), U"2+2=4.");
+
+    //the current result is looked up from the caret position - the same lookup the context menu uses
+    auto current_result_id =
+        [document]() -> ElementId
+        {
+            for (auto type : { ElementType::AUTO_RESULT, ElementType::REAL_RESULT, ElementType::INTEGER_RESULT,
+                ElementType::RATIONAL_RESULT, ElementType::COMPLEX_RESULT, ElementType::SYMBOLIC_REAL_RESULT,
+                ElementType::SYMBOLIC_RATIONAL_RESULT, ElementType::SYMBOLIC_COMPLEX_RESULT, ElementType::VECTOR_REAL_RESULT,
+                ElementType::VECTOR_RATIONAL_RESULT, ElementType::VECTOR_COMPLEX_RESULT, ElementType::ARRAY_REAL_RESULT })
+            {
+                ElementId id = document->FindCurrentParentByType(type);
+                if (!id.empty())
+                    return id;
+            }
+            return ElementId{};
+        };
+
+    //the caret is moved away from the equation - no result is current
+    document->WaitTask(document->MoveCaretToDocumentBegin(false));
+    QVERIFY(current_result_id().empty());
+
+    //a right click on the result must move the caret there
+    QVERIFY(document->GetElementRect(result_id, r));
+    QTest::mouseClick(editor, Qt::RightButton, Qt::NoModifier,
+        QPoint(r.left + r.width / 2 - doc_point.x(), r.top + r.height / 2 - doc_point.y()));
+    QTRY_VERIFY(current_result_id() == result_id);
+}
+
+//A right click on a selection keeps the selection - the context menu works on it
+void TestFiles::testRightClickKeepsSelection()
+{
+    auto editor = window->findChild<DocumentWidget*>();
+    QVERIFY(editor);
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto document_window = window->findChild<DocumentWindow*>();
+    QVERIFY(document_window);
+
+    document->InsertString(U"TextString", true);
+    document->MoveCaretHome(false);
+    document->MoveCaretRight(false);
+    document->MoveCaretRight(true);
+    document->MoveCaretRight(true);
+    document->WaitTask(document->MoveCaretRight(true));
+    QVERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    auto el = document->FindByString(ElementId{0}, U"TextString");
+    QVERIFY(el);
+    Rect r;
+    QVERIFY(document->GetElementRect(el->id, r));
+    QPoint doc_point = document_window->GetDocumentPoint();
+
+    //a right click inside the selection - the selection stays
+    QTest::mouseClick(editor, Qt::RightButton, Qt::NoModifier, QPoint(r.left + 20 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    //a right click away from the selection keeps it too - the caret does not move while a selection exists, same as the web version
+    QTest::mouseClick(editor, Qt::RightButton, Qt::NoModifier, QPoint(r.left - 10 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(!document->GetEditorState().selection_state.IsEmpty());
+
+    //a left click collapses the selection as before
+    QTest::mouseClick(editor, Qt::LeftButton, Qt::NoModifier, QPoint(r.left + 20 - doc_point.x(), r.top + 5 - doc_point.y()));
+    QTRY_VERIFY(document->GetEditorState().selection_state.IsEmpty());
+}
+
 void TestFiles::testCopyWrongParagraph()
 {
     auto editor = window->findChild<DocumentWidget*>();
@@ -1448,6 +1555,92 @@ void TestFiles::testCopyWrongParagraph()
     QSignalSpy copy_spy(document_window, &DocumentWindow::ClipboardCopyResult);
     window->Copy();
     QVERIFY(copy_spy.wait(5000));
+}
+
+//An include document referenced by its full path (e.g. /home/.../test.yut) must be loaded
+//as is; only paths that do not exist are builtin library documents
+void TestFiles::testIncludeDocumentByFullPath()
+{
+    QString path = QFileInfo(__FILE__).dir().filePath("tests/include_full_path.yut"); //a document with t:=123
+    QVERIFY(QFile::exists(path));
+#ifndef _WIN32
+    QVERIFY2(path.startsWith('/'), "the fixture path must be a full path for this test");
+#endif
+
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    QVERIFY(document->ToText() == U"");
+
+    //a failed include opens a modal error box; close it from a timer so the test reports
+    //the failure instead of hanging inside the box's event loop
+    bool error_box_seen = false;
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, &closer,
+        [&]()
+        {
+            QMessageBox* box = FindMessageBox();
+            if (box)
+            {
+                error_box_seen = true;
+                ClickMessageBoxButton(QMessageBox::Ok);
+            }
+        });
+    closer.start(50);
+
+    document->WaitTask(document->SetIncludeDocuments(std::vector{path.toUtf8().toStdString()}), 5000);
+    QTest::qWait(2000); //the include document loads asynchronously
+    QVERIFY2(!error_box_seen, "loading of the include document failed (an error message box appeared)");
+
+    //the identifier t:=123 of the included document must be usable (the included rows stay invisible)
+    document->WaitTask(document->InsertCode(false, true), 5000);
+    document->WaitTask(document->InsertString("t", true), 5000);
+    document->WaitTask(document->InsertEquation(ResultType::AUTO, true), 5000);
+    document->WaitSolver();
+    QTRY_VERIFY_WITH_TIMEOUT(document->ToText().find(U"t=123") != std::u32string::npos, 10000);
+    closer.stop();
+}
+
+//A path starting with '/' that does not exist is a builtin library document: it must be
+//resolved inside the library dir for the current language
+void TestFiles::testIncludeLibraryDocument()
+{
+    //the tests run in the build dir; MainWindow::GetLibraryDir picks up ./library/ from there
+    QDir library_dir(QDir::current().filePath("library/en"));
+    QVERIFY(library_dir.mkpath("."));
+    QString library_path = library_dir.filePath("include_library_test.yut");
+    QFile::remove(library_path);
+    QVERIFY(QFile::copy(QFileInfo(__FILE__).dir().filePath("tests/include_full_path.yut"), library_path));
+
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    QVERIFY(document->ToText() == U"");
+
+    bool error_box_seen = false;
+    QTimer closer;
+    QObject::connect(&closer, &QTimer::timeout, &closer,
+        [&]()
+        {
+            QMessageBox* box = FindMessageBox();
+            if (box)
+            {
+                error_box_seen = true;
+                ClickMessageBoxButton(QMessageBox::Ok);
+            }
+        });
+    closer.start(50);
+
+    document->WaitTask(document->SetIncludeDocuments(std::vector{std::string("/include_library_test.yut")}), 5000);
+    QTest::qWait(2000); //the include document loads asynchronously
+    QVERIFY2(!error_box_seen, "loading of the library include document failed (an error message box appeared)");
+
+    //the identifier t:=123 of the included document must be usable (the included rows stay invisible)
+    document->WaitTask(document->InsertCode(false, true), 5000);
+    document->WaitTask(document->InsertString("t", true), 5000);
+    document->WaitTask(document->InsertEquation(ResultType::AUTO, true), 5000);
+    document->WaitSolver();
+    QTRY_VERIFY_WITH_TIMEOUT(document->ToText().find(U"t=123") != std::u32string::npos, 10000);
+    closer.stop();
+    QFile::remove(library_path);
 }
 
 void TestFiles::testUserInterfaceParagraphFormats()

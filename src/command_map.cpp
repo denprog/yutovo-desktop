@@ -13,6 +13,8 @@ namespace yutovo
 
 //ShortcutsMap
 
+std::map<std::string, QKeySequence> ShortcutsMap::command_shortcuts;
+
 void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
 {
     document = _document;
@@ -69,21 +71,48 @@ void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
     Add(QKeySequence("Ctrl+Y"), "", std::function<void ()>(std::bind(&Document::Redo, document.get())));
 
     //edit code
+    Add(QKeySequence("Ctrl+="), "\\cmp_equal", std::function<void ()>(std::bind(&Document::InsertEqual, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+="), "\\cmp_not_equal", std::function<void ()>(std::bind(&Document::InsertNotEqual, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+>"), "\\cmp_greater_equal", std::function<void ()>(std::bind(&Document::InsertGreaterEqual, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+."), "\\cmp_greater_equal", std::function<void ()>(std::bind(&Document::InsertGreaterEqual, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+<"), "\\cmp_less_equal", std::function<void ()>(std::bind(&Document::InsertLessEqual, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+,"), "\\cmp_less_equal", std::function<void ()>(std::bind(&Document::InsertLessEqual, document.get(), true)), 
+        CommandContext::Formula);
     Add(QKeySequence("Ctrl+Shift+C"), "\\code", std::function<void ()>(std::bind(&Document::InsertCode, document.get(), false, true)));
+    Add(QKeySequence("Ctrl+Shift+X"), "\\text_block", std::function<void ()>(std::bind(&Document::InsertTextBlock, document.get(), true)));
     Add(QKeySequence("Ctrl+Shift+D"), "\\div", std::function<void ()>(std::bind(&Document::InsertDivision, document.get(), true, false)));
-    Add(QKeySequence(""), '+', "\\plus", std::function<void ()>(std::bind(&Document::InsertPlus, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence(""), '-', "\\minus", std::function<void ()>(std::bind(&Document::InsertMinus, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence(""), '*', "\\times", std::function<void ()>(std::bind(&Document::InsertMultiply, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence(""), '!', "\\excl", std::function<void ()>(std::bind(&Document::InsertExclamation, document.get(), true)), CommandContext::Formula);
-    Add(QKeySequence(""), '%', "\\percent", std::function<void ()>(std::bind(&Document::InsertPercent, document.get(), true)), CommandContext::Formula);
-    Add(QKeySequence(""), ',', "\\comma", std::function<void ()>(std::bind(&Document::InsertComma, document.get(), true)), CommandContext::Formula);
-    Add(QKeySequence("/"), "\\div", std::function<void ()>(std::bind(&Document::InsertDivision, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence("Ctrl+Shift+P"), "\\pow", std::function<void()>(std::bind(&Document::InsertPower, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence(""), '^', "\\pow", std::function<void()>(std::bind(&Document::InsertPower, document.get(), true, false)), CommandContext::Formula);
-    Add(QKeySequence("Ctrl+Shift+S"), "\\sub", std::function<void ()>(std::bind(&Document::InsertSubscript, document.get(), true, false)), CommandContext::Formula);
+    Add(QKeySequence(""), '+', "\\plus", std::function<void ()>(std::bind(&Document::InsertPlus, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '-', "\\minus", std::function<void ()>(std::bind(&Document::InsertMinus, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '*', "\\times", std::function<void ()>(std::bind(&Document::InsertMultiply, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '!', "\\excl", std::function<void ()>(std::bind(&Document::InsertExclamation, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '%', "\\percent", std::function<void ()>(std::bind(&Document::InsertPercent, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), ',', "\\comma", std::function<void ()>(std::bind(&Document::InsertComma, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence("/"), "\\div", std::function<void ()>(std::bind(&Document::InsertDivision, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+P"), "\\pow", std::function<void()>(std::bind(&Document::InsertPower, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '^', "\\pow", std::function<void()>(std::bind(&Document::InsertPower, document.get(), true, false)), 
+        CommandContext::Formula);
+    Add(QKeySequence("Ctrl+Shift+S"), "\\sub", std::function<void ()>(std::bind(&Document::InsertSubscript, document.get(), true, false)), 
+        CommandContext::Formula);
     Add(QKeySequence("Ctrl+Shift+R"), "\\nth", std::function<void ()>(std::bind(&Document::InsertNthRoot, document.get(), true, false)));
     Add(QKeySequence("Ctrl+Shift+Q"), "\\sqrt", std::function<void ()>(std::bind(&Document::InsertSquareRoot, document.get(), true, false)));
     Add(QKeySequence(""), '=', "\\equal", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::AUTO, true)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '>', "\\cmp_greater", std::function<void ()>(std::bind(&Document::InsertGreater, document.get(), true)), 
+        CommandContext::Formula);
+    Add(QKeySequence(""), '<', "\\cmp_less", std::function<void ()>(std::bind(&Document::InsertLess, document.get(), true)), 
         CommandContext::Formula);
     Add(QKeySequence(""), "\\eq_real", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::REAL, true)), 
         CommandContext::Formula);
@@ -93,12 +122,18 @@ void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
         CommandContext::Formula);
     Add(QKeySequence(""), "\\eq_comp", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::COMPLEX, true)),
         CommandContext::Formula);
-    Add(QKeySequence(""), "\\eq_sym_real", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_REAL, true)),
-        CommandContext::Formula);
-    Add(QKeySequence(""), "\\eq_sym_rat", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_RATIONAL, true)),
-        CommandContext::Formula);
-    Add(QKeySequence(""), "\\eq_sym_comp", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_COMPLEX, true)),
-        CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_sym_real", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_REAL, 
+        true)), CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_sym_rat", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_RATIONAL, 
+        true)), CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_sym_comp", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::SYMBOLIC_COMPLEX, 
+        true)), CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_vec_real", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::VECTOR_REAL, 
+        true)), CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_vec_rat", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::VECTOR_RATIONAL, 
+        true)), CommandContext::Formula);
+    Add(QKeySequence(""), "\\eq_vec_comp", std::function<void ()>(std::bind(&Document::InsertEquation, document.get(), ResultType::VECTOR_COMPLEX, 
+        true)), CommandContext::Formula);
     Add(QKeySequence(""), '(', "\\open_round_bracket", std::function<void ()>(std::bind(&Document::InsertOpenRoundBracket, document.get(), true)), 
         CommandContext::Formula);
     Add(QKeySequence(""), ')', "\\close_round_bracket", std::function<void ()>(std::bind(&Document::InsertCloseRoundBracket, document.get(), true)), 
@@ -107,7 +142,8 @@ void ShortcutsMap::Init(DocumentPtr _document, QWidget* document_widget)
         CommandContext::Formula);
     Add(QKeySequence(""), ']', "\\close_square_bracket", std::function<void ()>(std::bind(&Document::InsertCloseSquareBracket, document.get(), true)), 
         CommandContext::Formula);
-    Add(QKeySequence(""), ':', "\\assign", std::function<void ()>(std::bind(&Document::InsertAssignment, document.get(), true)), CommandContext::Formula);
+    Add(QKeySequence(""), ':', "\\assign", std::function<void ()>(std::bind(&Document::InsertAssignment, document.get(), true)), 
+        CommandContext::Formula);
     Add(QKeySequence(""), '~', "\\unit", std::function<void ()>(std::bind(static_cast<uint(Document::*)(bool)>(&Document::InsertUnit), 
         document.get(), true)), CommandContext::Formula);
 
@@ -176,23 +212,42 @@ bool ShortcutsMap::Call(const QKeySequence& shortcut, QChar symbol, const Editor
     return false;
 }
 
+QKeySequence ShortcutsMap::GetShortcut(const std::string& command)
+{
+    auto it = command_shortcuts.find(command);
+    if (it == command_shortcuts.end())
+        return QKeySequence();
+    return it->second;
+}
+
+void ShortcutsMap::RegisterShortcut(const QKeySequence& shortcut, const std::string& command)
+{
+    //keep the first shortcut of a command so alternative key sequences do not override the primary one
+    if (!shortcut.isEmpty() && !command.empty() && command_shortcuts.find(command) == command_shortcuts.end())
+        command_shortcuts[command] = shortcut;
+}
+
 void ShortcutsMap::Add(QKeySequence shortcut, std::string command, std::function<void (void)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapVoid{shortcut, QChar(), command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, QChar symbol, std::string command, std::function<void (void)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapVoid{shortcut, symbol, command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, std::string command, std::function<void (const std::string&)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapString{shortcut, QChar(), command, context, func});
 }
 
 void ShortcutsMap::Add(QKeySequence shortcut, QChar symbol, std::string command, std::function<void (const std::string&)> func, CommandContext context)
 {
+    RegisterShortcut(shortcut, command);
     command_maps.push_back(CommandMapString{shortcut, symbol, command, context, func});
 }
 

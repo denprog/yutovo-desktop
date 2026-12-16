@@ -17,7 +17,7 @@
     </message>
     <message>
         <source>about_text</source>
-        <translation>Ютово - это мощный калькулятор с графическим представлением вычислений совместно с текстовым редактором.</translation>
+        <translation>Ютово - это наглядный математический блокнот.</translation>
     </message>
     <message>
         <source>libraries_text</source>
@@ -107,6 +107,10 @@
         <source>Functions</source>
         <translation>Функции</translation>
     </message>
+        <message>
+            <source>Statements</source>
+            <translation>Инструкции</translation>
+        </message>
     <message>
         <source>Units</source>
         <translation>Размерности</translation>
@@ -162,6 +166,10 @@
 <context>
     <name>DocumentWindow</name>
     <message>
+        <source>Hide result</source>
+        <translation>Спрятать результат</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Копировать</translation>
     </message>
@@ -192,6 +200,10 @@
     <message>
         <source>Complex</source>
         <translation>Комплексные</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Вектор</translation>
     </message>
     <message>
         <source>Symbolic</source>
@@ -304,6 +316,14 @@
     <message>
         <source>Link</source>
         <translation>Ссылка</translation>
+    </message>
+    <message>
+        <source>Matrix size</source>
+        <translation>Размер матрицы</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Размер определителя</translation>
     </message>
 </context>
 <context>
@@ -467,7 +487,94 @@
     </message>
 </context>
 <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Заменить</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Найти:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Заменить на:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Учитывать регистр</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Только целое слово</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Предыдущее совпадение (Shift+Enter)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Следующее совпадение (Enter)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Закрыть диалог (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Заменить все</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Заменить текущее совпадение и найти следующее</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Заменить все совпадения в документе</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Не найдено</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Найти</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Заменить</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Найти...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Найти подстроку в документе</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Заменить...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Заменить подстроки в документе</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Подсветка поиска</translation>
+    </message>
     <message>
         <source>This document online</source>
         <translation>Этот документ онлайн</translation>
@@ -629,6 +736,14 @@
         <translation>Вставить содержимое буфера обмена в документ</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Вы&amp;делить всё</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Выделить весь документ</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>Свойства</translation>
     </message>
@@ -695,6 +810,18 @@
         <message>
             <source>Square list marker</source>
             <translation>Маркер списка: квадрат</translation>
+        </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Нумерованный список</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Нумерованный список с точками</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Нумерованный список со скобками</translation>
         </message>
     <message>
         <source>Bold</source>
@@ -973,6 +1100,46 @@
         <translation>Квадратные скобки</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Прямые скобки</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Матрицы</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Матрица</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Вставить матрицу</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Определитель</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Вставить определитель</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Вектор</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Вставить вектор</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Вектор со стрелкой</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Вставить вектор со стрелкой</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Радиан</translation>
     </message>
@@ -1003,6 +1170,30 @@
     <message>
         <source>Equation</source>
         <translation>Равенство</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Равно</translation>
+    </message>
+    <message>
+        <source>Greater</source>
+        <translation>Больше</translation>
+    </message>
+    <message>
+        <source>Less</source>
+        <translation>Меньше</translation>
+    </message>
+    <message>
+        <source>Greater or equal</source>
+        <translation>Больше или равно</translation>
+    </message>
+    <message>
+        <source>Less or equal</source>
+        <translation>Меньше или равно</translation>
+    </message>
+    <message>
+        <source>Not equal</source>
+        <translation>Не равно</translation>
     </message>
     <message>
         <source>Sine</source>
@@ -1445,6 +1636,10 @@
         <translation>Неопределённый интеграл</translation>
     </message>
     <message>
+        <source>Limit</source>
+        <translation>Предел</translation>
+    </message>
+    <message>
         <source>Derivative</source>
         <translation>Производная</translation>
     </message>
@@ -1475,6 +1670,21 @@
     <message>
         <source>Evaluate at point</source>
         <translation>Вычислить в точке</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Вставить матрицу</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Строки</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Столбцы</translation>
     </message>
 </context>
 <context>
@@ -1553,6 +1763,10 @@
     <message>
         <source>Real</source>
         <translation>Вещественные</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Вектор</translation>
     </message>
     <message>
         <source>Symbolic</source>
@@ -1657,6 +1871,18 @@
     <message>
         <source>Symbolic rational</source>
         <translation>Символьные дробные</translation>
+    </message>
+    <message>
+        <source>Vector of real</source>
+        <translation>Вектор вещественных</translation>
+    </message>
+    <message>
+        <source>Vector of rational</source>
+        <translation>Вектор дробных</translation>
+    </message>
+    <message>
+        <source>Vector of complex</source>
+        <translation>Вектор комплексных</translation>
     </message>
     <message>
         <source>Symbolic complex</source>

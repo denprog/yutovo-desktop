@@ -17,7 +17,7 @@
     </message>
     <message>
         <source>about_text</source>
-        <translation>Yutovo é uma poderosa calculadora com representação gráfica de cálculos junto com um editor de texto.</translation>
+        <translation>Yutovo é um caderno matemático visual.</translation>
     </message>
     <message>
         <source>libraries_text</source>
@@ -107,6 +107,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <source>Functions</source>
         <translation>Funções</translation>
     </message>
+        <message>
+            <source>Statements</source>
+            <translation>Instruções</translation>
+        </message>
     <message>
         <source>Units</source>
         <translation>Unidades</translation>
@@ -217,6 +221,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
 <context>
     <name>DocumentWindow</name>
     <message>
+        <source>Hide result</source>
+        <translation>Ocultar resultado</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Copiar</translation>
     </message>
@@ -247,6 +255,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     <message>
         <source>Complex</source>
         <translation>Complexos</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vetor</translation>
     </message>
     <message>
         <source>Symbolic</source>
@@ -360,6 +372,14 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <source>Link</source>
         <translation>Link</translation>
     </message>
+    <message>
+        <source>Matrix size</source>
+        <translation>Tamanho da matriz</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Tamanho do determinante</translation>
+    </message>
 </context>
 <context>
     <name>DocumentsSettingsForm</name>
@@ -467,7 +487,94 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     </message>
 </context>
 <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Localizar</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Substituir</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Localizar:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Substituir por:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Diferenciar maiúsculas</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Palavra inteira</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Ocorrência anterior (Shift+Enter)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Próxima ocorrência (Enter)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Fechar o diálogo (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Substituir tudo</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Substitui a ocorrência atual e encontra a próxima</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Substitui todas as ocorrências do documento</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Não encontrado</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Localizar</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Substituir</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Localizar...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Localizar uma subsequência no documento</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Substituir...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Substituir subsequências no documento</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Realce de pesquisa</translation>
+    </message>
     <message>
         <source>This document online</source>
         <translation>Este documento online</translation>
@@ -629,6 +736,14 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Colar o conteúdo da área de transferência no documento</translation>
     </message>
     <message>
+        <source>Select &amp;All</source>
+        <translation>Selecionar tudo</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Selecionar todo o documento</translation>
+    </message>
+    <message>
         <source>&amp;Properties</source>
         <translation>Propriedades</translation>
     </message>
@@ -695,6 +810,18 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <message>
             <source>Square list marker</source>
             <translation>Marcador de lista: quadrado</translation>
+        </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Lista numerada</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Lista numerada com pontos</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Lista numerada com parênteses</translation>
         </message>
     <message>
         <source>Bold</source>
@@ -969,6 +1096,46 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Colchetes</translation>
     </message>
     <message>
+        <source>Module brackets</source>
+        <translation>Barras de módulo</translation>
+    </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrizes</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matriz</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Inserir matriz</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinante</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Inserir determinante</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vetor</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Inserir vetor</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vetor com seta</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Inserir vetor com seta</translation>
+    </message>
+    <message>
         <source>Radian</source>
         <translation>Radiano</translation>
     </message>
@@ -1000,6 +1167,30 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <source>Equation</source>
         <translation>Igualdade</translation>
     </message>
+<message>
+    <source>Equal</source>
+    <translation>Igual</translation>
+</message>
+<message>
+    <source>Greater</source>
+    <translation>Maior</translation>
+</message>
+<message>
+    <source>Less</source>
+    <translation>Menor</translation>
+</message>
+<message>
+    <source>Greater or equal</source>
+    <translation>Maior ou igual</translation>
+</message>
+<message>
+    <source>Less or equal</source>
+    <translation>Menor ou igual</translation>
+</message>
+<message>
+    <source>Not equal</source>
+    <translation>Diferente</translation>
+</message>
     <message>
         <source>Sine</source>
         <translation>Seno</translation>
@@ -1441,6 +1632,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Integral indefinida</translation>
     </message>
     <message>
+        <source>Limit</source>
+        <translation>Limite</translation>
+    </message>
+    <message>
         <source>Derivative</source>
         <translation>Derivada</translation>
     </message>
@@ -1471,6 +1666,21 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     <message>
         <source>Evaluate at point</source>
         <translation>Avaliar no ponto</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Inserir matriz</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Linhas</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Colunas</translation>
     </message>
 </context>
 <context>
@@ -1549,6 +1759,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     <message>
         <source>Real</source>
         <translation>Reais</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vetor</translation>
     </message>
     <message>
         <source>Symbolic</source>
@@ -1653,6 +1867,18 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
     <message>
         <source>Symbolic rational</source>
         <translation>Racionais simbólicos</translation>
+    </message>
+    <message>
+        <source>Vector of real</source>
+        <translation>Vetor de reais</translation>
+    </message>
+    <message>
+        <source>Vector of rational</source>
+        <translation>Vetor de racionais</translation>
+    </message>
+    <message>
+        <source>Vector of complex</source>
+        <translation>Vetor de complexos</translation>
     </message>
     <message>
         <source>Symbolic complex</source>

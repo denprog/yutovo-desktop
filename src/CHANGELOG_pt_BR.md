@@ -1,3 +1,99 @@
+# 2.0.1
+- Adicionadas matrizes, incluindo novas funções para trabalhar com elas.
+- Adicionados vetores e o acesso a elementos de vetor por índice.
+- Adicionada a declaração de um vetor com parênteses redondos.
+- Adicionada a medida de ângulo ao menu de vetor.
+- Adicionado o cálculo de limites, incluindo os bilaterais.
+- Adicionados operadores de comparação.
+- Adicionados uma expressão condicional e um laço for.
+- Adicionado o destaque das instruções de controle.
+- Adicionadas barras de módulo.
+- Adicionada a função sign.
+- Adicionados diálogos de busca e substituição; a busca é realizada apenas no documento atual.
+- Adicionado um resultado oculto de uma expressão.
+- Adicionadas listas numeradas.
+- Adicionada a exibição de atalhos nas dicas.
+- Adicionado um atalho para o bloco de texto.
+- Adicionado o item de menu «Selecionar tudo».
+- Os documentos incluídos podem ser especificados pelo caminho completo.
+- log com um argumento é calculado como logaritmo natural (exceto na localidade russa).
+- Adicionada documentação sobre matrizes, vetores, limites, derivadas e as instruções if e for.
+- Atualizadas as traduções.
+- Corrigida a divisão de vetores.
+- Corrigidas as derivadas de funções adicionais e do logaritmo.
+- Corrigida a resolução de logaritmos na forma simbólica.
+- As declarações internas de variáveis não são registradas como variáveis globais.
+- Corrigido o recálculo da expressão delimitadora.
+- Corrigido o movimento do cursor através de um vetor.
+- Corrigido um loop infinito ao selecionar com o mouse.
+- Corrigido o carregamento de documentos incorretos.
+- Corrigidas as cores de fundo.
+- Corrigida a posição do resultado.
+- Corrigida a altura dos elementos em parênteses internos não fechados.
+- Um parágrafo mantém seus atributos ao excluir um parágrafo acima.
+- Corrigida a posição do marcador de parágrafo.
+- Permitida a inserção de um parágrafo quando o cursor está dentro de um elemento somente leitura.
+- Subscrito e sobrescrito não são aplicados depois de desativados.
+- Corrigida a seleção de matrizes.
+- Corrigido o tamanho da fonte nos elementos de uma matriz.
+- Corrigida a exclusão depois de uma matriz.
+- Corrigida a inserção de um limite em um bloco de texto.
+- Corrigida a inserção de um elemento após selecionar uma parte de uma linha de código.
+- Uma imagem é copiada quando está sozinha em um parágrafo.
+- Os parênteses não são removidos nas funções.
+- Os elementos à direita de uma linha são movidos para a parte direita de uma atribuição.
+- São salvos apenas os formatos de linha realmente utilizados.
+- Um formato de linha é aplicado a um parágrafo com um formato parcial.
+- Os parágrafos de código são verificados após o carregamento.
+- Traduzidas as mensagens de erro nos gráficos.
+- A exportação para HTML usa marcação semântica.
+- A mensagem de localidade é atualizada após carregar um documento.
+- Um clique com o botão direito também move o cursor.
+- Um clique com o botão direito com uma seleção existente a mantém.
+- Corrigido o aspecto do cursor sobre um resultado.
+- Corrigidos os ícones para o tema escuro.
+- Devolvidos os símbolos da rupia e do rublo.
+- Melhorados os gráficos com descontinuidades.
+- O sinal de igualdade não participa mais da escrita de números.
+- São traduzidos os nomes de funções desconhecidos para o giac.
+- Otimizada a busca do elemento pai.
+- Corrigida a bifurcação (fork) de um processo multithread do solucionador.
+- Corrigido o excesso do limite de arquivos abertos no log.
+
+# 1.8.1
+- Adicionados gráficos de superfície.
+- Adicionados histogramas.
+- Adicionados parâmetros para os gráficos.
+- Adicionado o escalonamento de um gráfico em relação ao cursor do mouse.
+- Adicionadas listas não ordenadas.
+- Adicionados blocos de texto de fórmulas sem resolução.
+- Adicionada a inserção de uma definição de função com um único comando.
+- Adicionada a resolução de uma função em um ponto.
+- Adicionado o acesso a elementos de matriz por índice.
+- Adicionado o recálculo ao alterar uma variável de matriz.
+- Adicionados sinalizadores de ativação para os itens de resultados automáticos.
+- Adicionadas traduções para italiano, francês e alemão.
+- Adicionada a análise de graus, minutos e segundos em uma só linha.
+- Adicionada a função abs.
+- Adicionada a cópia de uma imagem para a área de transferência do sistema.
+- A borda de redimensionamento é sempre exibida.
+- Corrigido um vazamento no socket.
+- Corrigidas as configurações do aplicativo.
+- Corrigido o diálogo «Salvar como» e o caminho padrão para PDF.
+- Corrigido o carregamento de documentos incluídos.
+- Corrigidos os valores exatos do seno e do cosseno.
+- Corrigido o cálculo de ln(0).
+- Corrigida a precisão das derivadas, da operação de porcentagem e dos cálculos em grados.
+- Corrigidos os cálculos com números complexos e a negação lógica.
+- Corrigidos os valores das unidades (vedro, angstrom, constante gravitacional).
+- Corrigidas as integrais com limites com unidades.
+- Corrigido o recálculo de equações dependentes.
+- Corrigida a continuação dos cálculos após um erro de variável.
+- Corrigida a análise de identificadores multilíngues.
+- Corrigidas as condições de corrida em cálculos paralelos.
+- Adicionada proteção contra estouro de pilha em recursão profunda.
+- Melhoradas as verificações ao carregar documentos.
+
 # 1.7.1
 - Adicionado cálculo de integrais definidas e indefinidas.
 - Adicionado cálculo de derivadas.

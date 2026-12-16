@@ -1,3 +1,99 @@
+# 2.0.1
+- Ajout des matrices, y compris de nouvelles fonctions pour travailler avec elles.
+- Ajout des vecteurs et de l'accès aux éléments d'un vecteur par indice.
+- Ajout de la déclaration d'un vecteur avec des parenthèses rondes.
+- Ajout de la mesure d'angle au menu du vecteur.
+- Ajout du calcul de limites, y compris bilatérales.
+- Ajout des opérateurs de comparaison.
+- Ajout d'une expression conditionnelle et d'une boucle for.
+- Ajout de la coloration des instructions de contrôle.
+- Ajout des barres de module.
+- Ajout de la fonction sign.
+- Ajout des boîtes de dialogue de recherche et remplacement ; la recherche est effectuée uniquement dans le document courant.
+- Ajout d'un résultat masqué d'une expression.
+- Ajout des listes numérotées.
+- Ajout de l'affichage des raccourcis dans les infobulles.
+- Ajout d'un raccourci clavier pour le bloc de texte.
+- Ajout de l'élément de menu « Tout sélectionner ».
+- Les documents inclus peuvent être spécifiés par le chemin complet.
+- log avec un argument est calculé comme le logarithme népérien (sauf dans les paramètres régionaux russes).
+- Ajout de la documentation sur les matrices, les vecteurs, les limites, les dérivées et les instructions if et for.
+- Traductions mises à jour.
+- Correction de la division des vecteurs.
+- Correction des dérivées de fonctions supplémentaires et du logarithme.
+- Correction de la résolution des logarithmes sous forme symbolique.
+- Les déclarations internes de variables ne sont pas enregistrées comme variables globales.
+- Correction du recalcul de l'expression englobante.
+- Correction du déplacement du curseur dans un vecteur.
+- Correction d'une boucle infinie lors de la sélection à la souris.
+- Correction du chargement de documents incorrects.
+- Correction des couleurs d'arrière-plan.
+- Correction de la position du résultat.
+- Correction de la hauteur des éléments dans des crochets internes non fermés.
+- Un paragraphe conserve ses attributs lors de la suppression d'un paragraphe au-dessus.
+- Correction de la position du marqueur de paragraphe.
+- L'insertion d'un paragraphe est permise lorsque le curseur est à l'intérieur d'un élément en lecture seule.
+- Les indices et exposants ne sont pas appliqués après leur désactivation.
+- Correction de la sélection des matrices.
+- Correction de la taille de police dans les éléments d'une matrice.
+- Correction de la suppression après une matrice.
+- Correction de l'insertion d'une limite dans un bloc de texte.
+- Correction de l'insertion d'un élément après la sélection d'une partie d'une chaîne de code.
+- Une image est copiée lorsqu'elle est seule dans un paragraphe.
+- Les crochets ne sont pas supprimés aux fonctions.
+- Les éléments à droite d'une ligne sont déplacés dans la partie droite d'une affectation.
+- Seuls les formats de chaîne réellement utilisés sont enregistrés.
+- Un format de chaîne est appliqué à un paragraphe au format partiel.
+- Les paragraphes de code sont vérifiés après le chargement.
+- Traduction des messages d'erreur dans les graphiques.
+- L'exportation en HTML utilise un balisage sémantique.
+- Le message des paramètres régionaux est mis à jour après le chargement d'un document.
+- Un clic droit déplace également le curseur.
+- Un clic droit avec une sélection existante la conserve.
+- Correction de l'apparence du curseur sur un résultat.
+- Correction des icônes pour le thème sombre.
+- Rétablissement des symboles de la roupie et du rouble.
+- Amélioration des graphiques avec discontinuités.
+- Le signe d'égalité ne participe plus à l'écriture des nombres.
+- Les noms de fonctions inconnus de giac sont traduits.
+- Optimisation de la recherche de l'élément parent.
+- Correction du clonage (fork) d'un processus multithread du solveur.
+- Correction du dépassement de la limite de fichiers ouverts dans le journal.
+
+# 1.8.1
+- Ajout des graphiques de surface.
+- Ajout des histogrammes.
+- Ajout de paramètres pour les graphiques.
+- Ajout du zoom d'un graphique par rapport au curseur de la souris.
+- Ajout des listes non ordonnées.
+- Ajout de blocs de texte de formules sans calcul.
+- Ajout de l'insertion d'une définition de fonction en une seule commande.
+- Ajout du calcul d'une fonction en un point.
+- Ajout de l'accès aux éléments d'un tableau par indice.
+- Ajout du recalcul après modification d'une variable tableau.
+- Ajout des indicateurs d'activation pour les éléments de résultats automatiques.
+- Ajout des traductions en italien, en français et en allemand.
+- Ajout de l'analyse des degrés, minutes et secondes sur une seule ligne.
+- Ajout de la fonction abs.
+- Ajout de la copie d'une image dans le presse-papiers du système.
+- La bordure de redimensionnement est toujours affichée.
+- Correction d'une fuite sur le socket.
+- Correction des paramètres de l'application.
+- Correction de la boîte de dialogue « Enregistrer sous » et du chemin par défaut pour les PDF.
+- Correction du chargement des documents inclus.
+- Correction des valeurs exactes du sinus et du cosinus.
+- Correction du calcul de ln(0).
+- Correction de la précision des dérivées, de l'opération de pourcentage et des calculs en grades.
+- Correction des calculs avec les nombres complexes et de la négation logique.
+- Correction des valeurs des unités (vedro, angström, constante gravitationnelle).
+- Correction des intégrales avec limites avec unités.
+- Correction du recalcul des équations dépendantes.
+- Correction de la poursuite des calculs après une erreur de variable.
+- Correction de l'analyse des identifiants multilingues.
+- Correction des conditions de course dans les calculs parallèles.
+- Ajout d'une protection contre le débordement de pile en cas de récursion profonde.
+- Amélioration des vérifications lors du chargement des documents.
+
 # 1.7.1
 - Ajout du calcul d'intégrales définies et indéfinies.
 - Ajout du calcul de dérivées.

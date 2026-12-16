@@ -38,6 +38,7 @@ ctest -R <pattern>                       # run via CTest
 - Tests are **GUI tests** — they create real `MainWindow` instances with `show()`. Requires a running display server (X11/Wayland). Headless CI will fail without xvfb.
 - Test binary defines `TEST_APP` and compiles in most `src/*.cpp` files directly.
 - Uses Qt5::Test; fixtures in `test/files.cpp`.
+- **Test `.yut` fixtures in `test/tests/` are always stored uncompressed** — plain pretty-printed json (indent 4, UTF-8, `ensure_ascii=false`), readable and diffable, never gzip-compressed and never single-line compacted. The loader accepts gzip too, but a new fixture must be unrolled: `gunzip -c doc.yut | jq '.' > test/tests/name.yut` (or `python3 -m json.tool`); a `.yut` saved by a debug editor build is already plain pretty json. Same rule as in yutovo-editor/AGENTS.md.
 
 ## Dependencies (must be pre-built)
 Internal libs from the yutovo monorepo — build these first:
@@ -65,6 +66,8 @@ External (Windows): via vcpkg — Boost, BZip2, RapidJSON, libharu, mpfr.
 - **Never commit without explicit user permission.** Do not run `git commit`, `git push`, `git reset`, `git rebase`, or any other git mutations unless explicitly asked to do so. Ask for confirmation each time when git mutations are needed.
 - **Never delete existing tests.** When fixing regressions or refactoring, update test expectations to match the new correct behavior, but do not remove tests. If `git checkout` or similar commands are used to revert a file, verify that no user-added tests were lost.
 - **Never change test logic without explicit user permission.** Do not modify test sequences, assertions, fixtures, helpers, or expected values. When making tests pass, fix application code or test environment setup only. If a test itself must be changed, ask the user first.
+- **Run the full editor test suite (`yutovo-editor_tests`) only on explicit user request.** Running all editor tests takes a long time; do not launch the whole suite on your own initiative.
+- **On "Network connection failed for the provider request." errors, reconnect automatically.** Retry the connection/request on your own (with reasonable backoff between attempts) instead of stopping or asking the user. Only report the failure if repeated retries over a meaningful period do not restore the connection.
 
 ## Key conventions
 - `REMOTE_SOLVER` define (commented out in root CMakeLists.txt) switches from local yutovo-solver to remote
@@ -73,6 +76,13 @@ External (Windows): via vcpkg — Boost, BZip2, RapidJSON, libharu, mpfr.
 - No CI, no pre-commit, no linting/formatting config in repo
 
 ## Code style
+
+### Definition order
+Function definitions in a .cpp file must follow exactly the same order as their declarations in the corresponding header.
+
+### Naming
+Follow the naming rules of the yutovo-editor sources. Local variables, class data members, and lambdas use `snake_case` (`caret_moving_task_id`, `is_ident_start`, `count_list_items`); methods and free functions use `PascalCase` (`MoveCaret`, `FindCurrentParentByType`). Test slots in `test/` keep the existing `testCamelCase` form (`testCopyPasteGraph`).
+
 - Opening braces always on a new line (`K&R/Allman` style):
   ```cpp
   if (condition)
@@ -90,7 +100,11 @@ External (Windows): via vcpkg — Boost, BZip2, RapidJSON, libharu, mpfr.
 Always place braces on their own line for control structures.
 
 ### Parenthesized expressions
-Keep the contents of parentheses (function argument lists, conditions, initializers, etc.) on a single line when it fits. Only wrap to a new line if the expression would exceed **140 columns**.
+Never leave two blank lines in a row — use at most one blank line between definitions or statements. This rule only collapses runs of two or more blank lines: do not remove blank lines down to zero where the code separates definitions or statement blocks with a single blank line — that blank line stays.
+
+Comments that precede a function, method, or class (header/descriptive comments above the definition) start with a capital letter; comments inside a function body start with a lowercase letter.
+
+Keep the contents of parentheses (function argument lists, conditions, initializers, etc.) on a single line when it fits. Only wrap to a new line if the expression would exceed **150 columns**.
 When a parenthesized expression is wrapped, each continuation line uses the normal **4-space indent**; do not align arguments with the opening parenthesis.
 ```cpp
 // CORRECT

@@ -16,7 +16,7 @@
         </message>
         <message>
             <source>about_text</source>
-            <translation>Yutovo è una calcolatrice potente con rappresentazione grafica dei calcoli in un editor di testo.</translation>
+            <translation>Yutovo è un quaderno matematico visuale.</translation>
         </message>
         <message>
             <source>libraries_text</source>
@@ -105,6 +105,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Funzioni</translation>
         </message>
         <message>
+            <source>Statements</source>
+            <translation>Istruzioni</translation>
+        </message>
+        <message>
             <source>Units</source>
             <translation>Unità</translation>
         </message>
@@ -158,6 +162,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
     </context>
     <context>
         <name>DocumentWindow</name>
+    <message>
+        <source>Hide result</source>
+        <translation>Nascondi risultato</translation>
+    </message>
         <message>
             <source>Copy</source>
             <translation>Copia</translation>
@@ -189,6 +197,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Complex</source>
             <translation>Complesso</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vettore</translation>
         </message>
         <message>
             <source>Symbolic</source>
@@ -301,6 +313,14 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Link</source>
             <translation>Collegamento</translation>
+        </message>
+        <message>
+            <source>Matrix size</source>
+            <translation>Dimensione della matrice</translation>
+        </message>
+        <message>
+            <source>Determinant size</source>
+            <translation>Dimensione del determinante</translation>
         </message>
     </context>
     <context>
@@ -464,7 +484,94 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         </message>
     </context>
     <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Trova</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Sostituisci</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Trova:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Sostituisci con:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Rispetta maiuscole/minuscole</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Parola intera</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Corrispondenza precedente (Maiusc+Invio)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Corrispondenza successiva (Invio)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Chiudi</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Chiudi la finestra (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Sostituisci tutto</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Sostituisce la corrispondenza corrente e trova la successiva</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Sostituisce tutte le corrispondenze nel documento</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Non trovato</translation>
+    </message>
+</context>
+<context>
         <name>MainWindow</name>
+    <message>
+        <source>Find</source>
+        <translation>Trova</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Sostituisci</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Trova...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Trova una sottostringa nel documento</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Sostituisci...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Sostituisci sottostringhe nel documento</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Evidenziazione ricerca</translation>
+    </message>
         <message>
             <source>This document online</source>
             <translation>Questo documento online</translation>
@@ -626,6 +733,14 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Incolla il contenuto degli appunti nella selezione corrente</translation>
         </message>
         <message>
+            <source>Select &amp;All</source>
+            <translation>Seleziona tutto</translation>
+        </message>
+        <message>
+            <source>Select the whole document</source>
+            <translation>Seleziona l'intero documento</translation>
+        </message>
+        <message>
             <source>&amp;Properties</source>
             <translation>&amp;Proprietà</translation>
         </message>
@@ -692,6 +807,18 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <message>
                 <source>Square list marker</source>
                 <translation>Punto elenco: quadrato</translation>
+            </message>
+            <message>
+                <source>Numbered list</source>
+                <translation>Elenco numerato</translation>
+            </message>
+            <message>
+                <source>Numbered list with dots</source>
+                <translation>Elenco numerato con punti</translation>
+            </message>
+            <message>
+                <source>Numbered list with brackets</source>
+                <translation>Elenco numerato con parentesi</translation>
             </message>
         <message>
             <source>Bold</source>
@@ -970,6 +1097,46 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Parentesi quadre</translation>
         </message>
         <message>
+            <source>Module brackets</source>
+            <translation>Barre di modulo</translation>
+        </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrici</translation>
+        </message>
+        <message>
+            <source>Matrix</source>
+            <translation>Matrice</translation>
+        </message>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Inserisci matrice</translation>
+        </message>
+        <message>
+            <source>Determinant</source>
+            <translation>Determinante</translation>
+        </message>
+        <message>
+            <source>Insert determinant</source>
+            <translation>Inserisci determinante</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vettore</translation>
+        </message>
+        <message>
+            <source>Insert vector</source>
+            <translation>Inserisci vettore</translation>
+        </message>
+        <message>
+            <source>Vector with arrow</source>
+            <translation>Vettore con freccia</translation>
+        </message>
+        <message>
+            <source>Insert vector with arrow</source>
+            <translation>Inserisci vettore con freccia</translation>
+        </message>
+        <message>
             <source>Radian</source>
             <translation>Radiante</translation>
         </message>
@@ -1001,6 +1168,30 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Equation</source>
             <translation>Equazione</translation>
         </message>
+<message>
+    <source>Equal</source>
+    <translation>Uguale</translation>
+</message>
+<message>
+    <source>Greater</source>
+    <translation>Maggiore</translation>
+</message>
+<message>
+    <source>Less</source>
+    <translation>Minore</translation>
+</message>
+<message>
+    <source>Greater or equal</source>
+    <translation>Maggiore o uguale</translation>
+</message>
+<message>
+    <source>Less or equal</source>
+    <translation>Minore o uguale</translation>
+</message>
+<message>
+    <source>Not equal</source>
+    <translation>Diverso</translation>
+</message>
         <message>
             <source>Sine</source>
             <translation>Seno</translation>
@@ -1442,6 +1633,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Integrale indefinito</translation>
         </message>
         <message>
+            <source>Limit</source>
+            <translation>Limite</translation>
+        </message>
+        <message>
             <source>Derivative</source>
             <translation>Derivata</translation>
         </message>
@@ -1472,6 +1667,21 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Evaluate at point</source>
             <translation>Valuta in un punto</translation>
+        </message>
+    </context>
+    <context>
+        <name>MatrixDialog</name>
+        <message>
+            <source>Insert matrix</source>
+            <translation>Inserisci matrice</translation>
+        </message>
+        <message>
+            <source>Rows</source>
+            <translation>Righe</translation>
+        </message>
+        <message>
+            <source>Columns</source>
+            <translation>Colonne</translation>
         </message>
     </context>
     <context>
@@ -1550,6 +1760,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Real</source>
             <translation>Reale</translation>
+        </message>
+        <message>
+            <source>Vector</source>
+            <translation>Vettore</translation>
         </message>
         <message>
             <source>Symbolic</source>
@@ -1654,6 +1868,18 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         <message>
             <source>Symbolic rational</source>
             <translation>Razionale simbolico</translation>
+        </message>
+        <message>
+            <source>Vector of real</source>
+            <translation>Vettore di reali</translation>
+        </message>
+        <message>
+            <source>Vector of rational</source>
+            <translation>Vettore di razionali</translation>
+        </message>
+        <message>
+            <source>Vector of complex</source>
+            <translation>Vettore di complessi</translation>
         </message>
         <message>
             <source>Symbolic complex</source>

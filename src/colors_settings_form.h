@@ -29,6 +29,7 @@ private slots:
     void OnCodeBlockBorderColorClicked();
     void OnNumbersColorClicked();
     void OnFunctionsColorClicked();
+    void OnStatementsColorClicked();
     void OnVariablesColorClicked();
     void OnUnitsColorClicked();
     void OnShapesColorClicked();
@@ -41,6 +42,7 @@ private slots:
     void OnPageBorderColorClicked();
     void OnTextBlockBackgroundColorClicked();
     void OnTextBlockFrameColorClicked();
+    void OnSearchHighlightColorClicked();
 
 private:
     Ui::ColorsSettingsForm *form;

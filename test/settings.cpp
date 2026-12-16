@@ -13,6 +13,7 @@
 #include <QTimer>
 #include <QTreeWidget>
 #include "../src/settings_dialog.h"
+#include "../src/colors_settings_form.h"
 
 //TestSettings
 
@@ -158,4 +159,17 @@ void TestSettings::testResultSettingsKeptWhenNotChanged()
     document->GetConfig(nc);
     QCOMPARE(nc.real_result.precision, own_precision);
     QCOMPARE(nc.auto_result.real_result.precision, own_precision);
+}
+
+//The colors settings form contains the search highlight color button preset with the config default
+void TestSettings::testSearchHighlightColorButton()
+{
+    yutovo::Config config;
+    ColorsSettingsForm form(config);
+    auto button = form.findChild<QPushButton*>("search_highlight_color");
+    QVERIFY(button);
+    QVERIFY(button->styleSheet().contains(config.search_highlight_color.ToHex().c_str()));
+
+    //the default is the light orange one
+    QVERIFY(config.search_highlight_color == yutovo::Color::FromHex("#ffb84d"));
 }

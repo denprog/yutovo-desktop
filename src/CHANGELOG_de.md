@@ -1,3 +1,99 @@
+# 2.0.1
+- Matrizen hinzugefügt, einschließlich neuer Funktionen für die Arbeit mit ihnen.
+- Vektoren und der Zugriff auf Vektorelemente über den Index hinzugefügt.
+- Die Deklaration eines Vektors mit runden Klammern hinzugefügt.
+- Die Winkelmessung zum Vektormenü hinzugefügt.
+- Die Berechnung von Grenzwerten, einschließlich zweiseitiger, hinzugefügt.
+- Vergleichsoperatoren hinzugefügt.
+- Einen bedingten Ausdruck und eine for-Schleife hinzugefügt.
+- Die Hervorhebung von Kontrollanweisungen hinzugefügt.
+- Betragsstriche hinzugefügt.
+- Die Funktion sign hinzugefügt.
+- Dialoge für Suchen und Ersetzen hinzugefügt; die Suche wird nur im aktuellen Dokument durchgeführt.
+- Ein verborgenes Ergebnis eines Ausdrucks hinzugefügt.
+- Nummerierte Listen hinzugefügt.
+- Die Anzeige von Tastenkürzeln in QuickInfos hinzugefügt.
+- Ein Tastenkürzel für den Textblock hinzugefügt.
+- Den Menüeintrag „Alles auswählen“ hinzugefügt.
+- Eingebundene Dokumente können über den vollständigen Pfad angegeben werden.
+- log mit einem Argument wird als natürlicher Logarithmus berechnet (außer im russischen Gebietsschema).
+- Dokumentation zu Matrizen, Vektoren, Grenzwerten, Ableitungen sowie den if- und for-Anweisungen hinzugefügt.
+- Übersetzungen aktualisiert.
+- Die Division von Vektoren korrigiert.
+- Ableitungen zusätzlicher Funktionen und des Logarithmus korrigiert.
+- Das Lösen von Logarithmen in symbolischer Form korrigiert.
+- Innere Variablendeklarationen werden nicht als globale Variablen registriert.
+- Die Neuberechnung des umschließenden Ausdrucks korrigiert.
+- Die Bewegung des Cursors durch einen Vektor korrigiert.
+- Eine Endlosschleife bei der Auswahl mit der Maus korrigiert.
+- Das Laden fehlerhafter Dokumente korrigiert.
+- Hintergrundfarben korrigiert.
+- Die Position des Ergebnisses korrigiert.
+- Die Höhe von Elementen in inneren nicht geschlossenen Klammern korrigiert.
+- Ein Absatz behält seine Attribute, wenn ein Absatz darüber gelöscht wird.
+- Die Position des Absatzmarkers korrigiert.
+- Das Einfügen eines Absatzes ist erlaubt, wenn der Cursor innerhalb eines schreibgeschützten Elements steht.
+- Tief- und hochgestellte Zeichen werden nach dem Deaktivieren nicht mehr angewendet.
+- Die Auswahl von Matrizen korrigiert.
+- Die Schriftgröße in Matrixelementen korrigiert.
+- Das Löschen nach einer Matrix korrigiert.
+- Das Einfügen eines Grenzwerts in einen Textblock korrigiert.
+- Das Einfügen eines Elements nach der Auswahl eines Teils einer Codezeile korrigiert.
+- Ein Bild wird kopiert, wenn es allein in einem Absatz steht.
+- Klammern bei Funktionen werden nicht entfernt.
+- Elemente auf der rechten Seite einer Zeile werden in den rechten Teil einer Zuweisung verschoben.
+- Es werden nur tatsächlich verwendete Stringformate gespeichert.
+- Ein Stringformat wird auf einen Absatz mit teilweise vorhandenem Format angewendet.
+- Codeabsätze werden nach dem Laden geprüft.
+- Fehlermeldungen in Diagrammen übersetzt.
+- Der Export nach HTML verwendet semantisches Markup.
+- Die Gebietsschema-Meldung wird nach dem Laden eines Dokuments aktualisiert.
+- Ein Rechtsklick verschiebt jetzt auch den Cursor.
+- Ein Rechtsklick mit einer vorhandenen Auswahl behält diese.
+- Das Erscheinungsbild des Cursors über einem Ergebnis korrigiert.
+- Symbole für das dunkle Design korrigiert.
+- Die Symbole von Rupie und Rubel zurückgebracht.
+- Diagramme mit Lücken verbessert.
+- Das Gleichheitszeichen ist an der Schreibweise von Zahlen nicht mehr beteiligt.
+- Funktionsnamen, die giac nicht kennt, werden übersetzt.
+- Die Suche nach dem übergeordneten Element optimiert.
+- Das Forken eines multithreaded Löserprozesses korrigiert.
+- Das Überschreiten des Limits offener Dateien im Protokoll korrigiert.
+
+# 1.8.1
+- Oberflächendiagramme hinzugefügt.
+- Histogramme hinzugefügt.
+- Parameter für Diagramme hinzugefügt.
+- Skalierung eines Diagramms relativ zum Mauszeiger hinzugefügt.
+- Unsortierte Listen hinzugefügt.
+- Textblöcke mit Formeln ohne Berechnung hinzugefügt.
+- Einfügen einer Funktionsdefinition mit einem Befehl hinzugefügt.
+- Berechnung einer Funktion an einem Punkt hinzugefügt.
+- Zugriff auf Array-Elemente über den Index hinzugefügt.
+- Neuberechnung nach Änderung einer Array-Variable hinzugefügt.
+- Aktivierungsflags für automatische Ergebniselemente hinzugefügt.
+- Übersetzungen ins Italienische, Französische und Deutsche hinzugefügt.
+- Analyse von Grad, Minuten und Sekunden in einer Zeile hinzugefügt.
+- abs-Funktion hinzugefügt.
+- Kopieren eines Bildes in die System-Zwischenablage hinzugefügt.
+- Der Rahmen zur Größenänderung wird immer angezeigt.
+- Ein Leck im Socket korrigiert.
+- Anwendungseinstellungen korrigiert.
+- Dialog „Speichern unter“ und Standardpfad für PDF korrigiert.
+- Laden von eingebundenen Dokumenten korrigiert.
+- Exakte Werte von Sinus und Kosinus korrigiert.
+- Berechnung von ln(0) korrigiert.
+- Genauigkeit von Ableitungen, Prozentoperation und Berechnungen in Gon korrigiert.
+- Berechnungen mit komplexen Zahlen und logische Verneinung korrigiert.
+- Einheitenwerte (Wedro, Angström, Gravitationskonstante) korrigiert.
+- Integrale mit Grenzen mit Einheiten korrigiert.
+- Neuberechnung abhängiger Gleichungen korrigiert.
+- Fortsetzung der Berechnungen nach einem Variablenfehler korrigiert.
+- Analyse mehrsprachiger Bezeichner korrigiert.
+- Race Conditions bei parallelen Berechnungen korrigiert.
+- Schutz vor Stapelüberlauf bei tiefer Rekursion hinzugefügt.
+- Verbesserte Prüfungen beim Laden von Dokumenten.
+
 # 1.7.1
 - Berechnung bestimmter und unbestimmter Integrale hinzugefügt.
 - Berechnung von Ableitungen hinzugefügt.

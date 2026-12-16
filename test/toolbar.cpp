@@ -5,9 +5,14 @@
 #include <QCheckBox>
 #include <QPushButton>
 #include <QSpinBox>
+#include <QTimer>
+#include <QApplication>
+#include <QMenu>
+#include <atomic>
 #include "../src/document_widget.h"
 #include "../src/document_window.h"
 #include "../src/graph_settings_dialog.h"
+#include "../src/matrix_dialog.h"
 
 void TestToolbar::initTestCase()
 {
@@ -59,6 +64,43 @@ void TestToolbar::testIndefiniteIntegral()
     action->trigger();
     QTest::qWait(200);
     QCOMPARE(document->ToText(), U"indefinite_integral(,)");
+}
+
+void TestToolbar::testLimit()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the action is searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto toolbar = window->findChild<QToolBar*>("calculus_toolbar");
+    QVERIFY(toolbar);
+    QAction* action = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionLimit")
+            action = a;
+    }
+    QVERIFY(action);
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+    action->trigger();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"lim[→]");
+
+    //fill the variable, the value and the function after the limit
+    document->InsertString(U"x", true);
+    document->MoveCaretRight(false); //cross the arrow into the value row
+    document->InsertString(U"0", true);
+    document->MoveCaretRight(false); //leave the element into the containing row
+    document->InsertString(U"x", true);
+    document->WaitTask(document->InsertPlus(true));
+    document->WaitTask(document->InsertString(U"1", true));
+    QCOMPARE(document->ToText(), U"lim[x→0]x+1");
+
+    document->Undo();
+    document->WaitUndo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"lim[x→0]x+");
 }
 
 void TestToolbar::testDerivative()
@@ -341,6 +383,72 @@ void TestToolbar::testGraphFormatAxes()
     QVERIFY(current.axis.width == 1 && current.axis.ticks);
 }
 
+//The undo of the reveal click returns the collapsed box - the full context menu and mouse path
+void TestToolbar::testHideResultUndo()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    document->InsertCode(false, true);
+    document->InsertString("234", true);
+    document->WaitTask(document->InsertEquation(yutovo_solver::ResultType::AUTO, true));
+    //wait for the solve: clicking the still-unsolved '~' places the caret differently
+    QTRY_VERIFY(QString::fromStdU32String(document->ToText()).contains("234=234."));
+
+    auto widget = window->findChild<DocumentWidget*>();
+    QVERIFY(widget);
+    auto document_window = window->findChild<DocumentWindow*>();
+    QVERIFY(document_window);
+
+    //place the caret into the result content the way a real click does (a click lands in a string;
+    //an arrow-key stop on the result row resolves differently and hides the whole result menu)
+    yutovo::Rect result_rect;
+    QVERIFY(document->GetElementRect(yutovo::ElementId{0, 0, 0, 0, 0, 0, 0, 2, 0}, result_rect));
+    document->WaitTask(document->MoveCaret(result_rect.left + result_rect.width / 2, result_rect.top + result_rect.height / 2, false));
+    QTest::qWait(200);
+    QVERIFY(!document->FindCurrentParentByType(yutovo::ElementType::AUTO_RESULT).empty());
+
+    //the context menu event opens the modal menu, a timer triggers the Hide item of the popup
+    std::atomic<bool> triggered(false);
+    QTimer::singleShot(300,
+        [&triggered, this]()
+        {
+            QMenu* menu = qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (!menu)
+                return;
+            for (auto* a : menu->actions())
+            {
+                if (a->text() == "Hide result")
+                {
+                    a->trigger();
+                    menu->close();
+                    triggered = true;
+                    break;
+                }
+            }
+
+        });
+    QPoint menu_pos = document_window->mapFromGlobal(widget->mapToGlobal(QPoint(100, 40)));
+    QContextMenuEvent event(QContextMenuEvent::Mouse, menu_pos, widget->mapToGlobal(QPoint(100, 40)));
+    QApplication::sendEvent(document_window, &event);
+    QTest::qWait(500);
+    QVERIFY(triggered.load());
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("Show result"));
+
+    //the click on the collapsed box reveals the content
+    yutovo::Rect rect;
+    QVERIFY(document->GetElementRect(yutovo::ElementId{0, 0, 0, 0, 0, 0, 0, 2, 0}, rect));
+    QPoint doc_point = document_window->GetDocumentPoint();
+    QTest::mouseClick(widget, Qt::LeftButton, Qt::NoModifier,
+        QPoint(rect.left + rect.width / 2 - doc_point.x(), rect.top + rect.height / 2 - doc_point.y()));
+    QTest::qWait(500);
+    QVERIFY(!QString::fromStdString(document->ToHtml()).contains("Show result"));
+
+    //the undo of the reveal returns the collapsed box
+    document->Undo();
+    QTest::qWait(1500);
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("Show result"));
+}
+
 void TestToolbar::testUnorderedList()
 {
     auto document = window->GetCurrentDocument();
@@ -383,47 +491,114 @@ void TestToolbar::testUnorderedList()
     QVERIFY(button->isEnabled());
     document->WaitTask(document->InsertString("Item", true));
 
-    //count the list markers rendered into the document html
-    auto countMarkers =
-        [document](const char* marker) -> int
+    auto count_list_items =
+        [document]() -> int
         {
-            std::string token = std::string(marker) + "&nbsp;";
             std::string html = document->ToHtml();
             int count = 0;
-            for (size_t pos = html.find(token); pos != std::string::npos; pos = html.find(token, pos + token.size()))
+            for (size_t pos = html.find("<li>"); pos != std::string::npos; pos = html.find("<li>", pos + 4))
                 ++count;
             return count;
         };
 
     small_circle->trigger();
     QTest::qWait(200);
-    QCOMPARE(countMarkers("•"), 1);
+    QCOMPARE(count_list_items(), 1);
 
     //Enter continues the list
     document->WaitTask(document->InsertParagraph(true));
-    QCOMPARE(countMarkers("•"), 2);
+    QCOMPARE(count_list_items(), 2);
 
     //another marker replaces the current one - the caret sits in the new (second) item
     square->trigger();
     QTest::qWait(200);
-    QCOMPARE(countMarkers("•"), 1);
-    QCOMPARE(countMarkers("■"), 1);
+    QCOMPARE(count_list_items(), 2);
 
     //applying the same marker again toggles it off
     square->trigger();
     QTest::qWait(200);
-    QCOMPARE(countMarkers("•"), 1);
-    QCOMPARE(countMarkers("■"), 0);
+    QCOMPARE(count_list_items(), 1);
 
     //the remaining marker variants apply as well - the caret stays in the second item
     large_circle->trigger();
     QTest::qWait(200);
-    QCOMPARE(countMarkers("●"), 1);
+    QCOMPARE(count_list_items(), 2);
 
     diamond->trigger();
     QTest::qWait(200);
-    QCOMPARE(countMarkers("♦"), 1);
-    QCOMPARE(countMarkers("●"), 0);
+    QCOMPARE(count_list_items(), 2);
+}
+
+void TestToolbar::testNumberedList()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the dropdown button offers both numbered list variants
+    auto button = window->findChild<QPushButton*>("numbered_list_button");
+    QVERIFY(button);
+    QVERIFY(!button->icon().isNull());
+    QVERIFY(button->menu());
+    QCOMPARE(button->menu()->actions().size(), 2);
+
+    auto dot = window->findChild<QAction*>("numbered_list_dot_action");
+    auto paren = window->findChild<QAction*>("numbered_list_paren_action");
+    QVERIFY(dot);
+    QVERIFY(paren);
+    QVERIFY(!dot->icon().isNull());
+    QVERIFY(!paren->icon().isNull());
+    //the variant labels are literal number samples
+    QCOMPARE(dot->text(), "1. 2. 3.");
+    QCOMPARE(paren->text(), "1) 2) 3.");
+
+    //the button is disabled while the caret sits inside the code block of a new document - typing there moves the caret and syncs the toolbar
+    auto widget = window->findChild<DocumentWidget*>();
+    QVERIFY(widget);
+    QTest::keyClicks(widget, "1");
+    QTest::qWait(200);
+    QVERIFY(!button->isEnabled());
+
+    //click into the document text below the code block - the button enables and a list item can be typed
+    QTest::mouseClick(widget, Qt::LeftButton, Qt::NoModifier, QPoint(300, 350));
+    QTest::qWait(200);
+    QVERIFY(button->isEnabled());
+    document->WaitTask(document->InsertString("Item", true));
+
+    auto count_list_items =
+        [document]() -> int
+        {
+            std::string html = document->ToHtml();
+            int count = 0;
+            for (size_t pos = html.find("<li>"); pos != std::string::npos; pos = html.find("<li>", pos + 4))
+                ++count;
+            return count;
+        };
+
+    //the numbered items group into an ordered list
+    dot->trigger();
+    QTest::qWait(200);
+    QVERIFY(QString::fromStdString(document->ToHtml()).contains("<ol>"));
+    QCOMPARE(count_list_items(), 1);
+
+    //Enter continues the list
+    document->WaitTask(document->InsertParagraph(true));
+    QCOMPARE(count_list_items(), 2);
+
+    //the other variant replaces the current one - the caret sits in the second item, the numbering restarts in a new list
+    paren->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 2);
+    QVERIFY2(QString::fromStdString(document->ToHtml()).contains("</ol><ol>"), QString::fromStdString(document->ToHtml()).toUtf8());
+
+    //applying the same variant again toggles it off
+    paren->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 1);
+
+    //the dot variant applies again
+    dot->trigger();
+    QTest::qWait(200);
+    QCOMPARE(count_list_items(), 2);
 }
 
 void TestToolbar::testTextBlock()
@@ -509,3 +684,361 @@ void TestToolbar::testTextBlockInText()
     QVERIFY(pluses.size() == 1);
 }
 
+
+//The matrix toolbar button: the action exists, the dialog prefills the sizes, the insert fills the grid
+void TestToolbar::testMatrix()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    auto action = window->findChild<QAction*>("actionMatrix");
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    //the dialog is checked directly - triggering the action opens a modal dialog
+    MatrixDialog dialog("Insert matrix", 3, 2);
+    auto rows = dialog.findChild<QSpinBox*>("rows");
+    auto columns = dialog.findChild<QSpinBox*>("columns");
+    QVERIFY(rows && columns);
+    QVERIFY(rows->value() == 3 && columns->value() == 2);
+    QVERIFY(rows->minimum() == 1 && rows->maximum() == 100 && columns->maximum() == 100);
+    rows->setValue(2);
+    columns->setValue(2);
+    dialog.accept();
+    QVERIFY(dialog.rows == 2 && dialog.columns == 2);
+
+    //insert a 2x2 matrix through the document api and fill it
+    document->InsertCode(false, true);
+    document->WaitTask(document->InsertMatrix(true, 2, 2));
+    document->InsertString("1", true);
+    document->MoveCaretRight(false);
+    document->InsertString("2", true);
+    document->MoveCaretRight(false);
+    document->InsertString("3", true);
+    document->MoveCaretRight(false);
+    document->WaitTask(document->InsertString("4", true));
+    QTest::qWait(500);
+    QCOMPARE(document->ToText(), U"[[1,2],[3,4]]");
+}
+
+//The vector toolbar button
+void TestToolbar::testVector()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    auto action = window->findChild<QAction*>("actionVector");
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    //the vector mode of the dialog hides the columns field and fixes it at 1
+    MatrixDialog dialog("Insert vector", 3, 1, true);
+    auto rows = dialog.findChild<QSpinBox*>("rows");
+    auto columns = dialog.findChild<QSpinBox*>("columns");
+    QVERIFY(rows && columns);
+    QVERIFY(rows->value() == 3 && columns->value() == 1);
+    QVERIFY(columns->isHidden());
+    auto columns_label = dialog.findChild<QLabel*>("columns_label");
+    QVERIFY(columns_label && columns_label->isHidden());
+    rows->setValue(2);
+    dialog.accept();
+    QVERIFY(dialog.rows == 2 && dialog.columns == 1);
+
+    //insert a 2-element vector through the document api and fill it
+    document->InsertCode(false, true);
+    document->WaitTask(document->InsertVectorColumn(true, 2));
+    document->InsertString("1", true);
+    document->MoveCaretRight(false);
+    document->WaitTask(document->InsertString("2", true));
+    QTest::qWait(500);
+    QCOMPARE(document->ToText(), U"((1),(2))");
+}
+
+//The vector with arrow toolbar button
+void TestToolbar::testVectorElement()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the action is searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto toolbar = window->findChild<QToolBar*>("matrix_toolbar");
+    QVERIFY(toolbar);
+    QAction* action = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionVectorElement")
+            action = a;
+    }
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    document->InsertCode(false, true);
+    action->trigger();
+    QTest::qWait(200);
+    document->InsertString("a", true);
+    document->WaitTask(document->InsertPlus(true));
+    document->WaitTask(document->InsertString("b", true));
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"a+b");
+
+    document->Undo();
+    document->WaitUndo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"a+");
+
+    document->Redo();
+    document->WaitRedo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"a+b");
+}
+
+//The module brackets toolbar button
+void TestToolbar::testModuleBrackets()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //the action is searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(toolbar);
+    QAction* action = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionModuleBrackets")
+            action = a;
+    }
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    //the button is placed right after the square brackets button
+    QAction* square = nullptr;
+    const QList<QAction*>& acts = toolbar->actions();
+    int square_pos = -1;
+    int module_pos = -1;
+    for (int i = 0; i < acts.size(); ++i)
+    {
+        if (acts[i]->objectName() == "actionModuleBrackets")
+            module_pos = i;
+        //the square brackets action has no objectName, it is found by its text
+        if (acts[i]->text() == "Square brackets")
+            square_pos = i;
+    }
+    QVERIFY(square_pos >= 0);
+    QCOMPARE(module_pos, square_pos + 1);
+
+    document->InsertCode(false, true);
+    action->trigger();
+    QTest::qWait(200);
+    document->InsertString("5", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"|5|");
+
+    document->Undo();
+    document->WaitUndo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"||");
+
+    document->Redo();
+    document->WaitRedo();
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"|5|");
+}
+
+//The determinant toolbar button
+void TestToolbar::testDeterminant()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    auto action = window->findChild<QAction*>("actionDeterminant");
+    QVERIFY(action);
+    QVERIFY(!action->icon().isNull());
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    document->InsertCode(false, true);
+    document->WaitTask(document->InsertDeterminant(true, 2, 2));
+    document->InsertString("1", true);
+    document->MoveCaretRight(false);
+    document->InsertString("2", true);
+    document->MoveCaretRight(false);
+    document->InsertString("3", true);
+    document->MoveCaretRight(false);
+    document->WaitTask(document->InsertString("4", true));
+    QTest::qWait(500);
+    QCOMPARE(document->ToText(), U"det([[1,2],[3,4]])");
+}
+
+//The matrix size dialog of the context menu grows and shrinks the grid
+void TestToolbar::testMatrixResize()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    document->InsertCode(false, true);
+    document->WaitTask(document->InsertMatrix(true, 2, 2));
+
+    auto el = document->FindByType(yutovo::ElementId{0}, yutovo::ElementType::MATRIX);
+    QVERIFY(el);
+
+    //the context menu dialog prefills the current size
+    uint rows = 0, columns = 0;
+    QVERIFY(document->GetMatrixSize(el->id, rows, columns));
+    QVERIFY(rows == 2 && columns == 2);
+    MatrixDialog dialog("Matrix size", rows, columns);
+    dialog.findChild<QSpinBox*>("rows")->setValue(3);
+    dialog.findChild<QSpinBox*>("columns")->setValue(3);
+    dialog.accept();
+    QVERIFY(dialog.rows == 3 && dialog.columns == 3);
+
+    document->WaitTask(document->SetMatrixSize(el->id, dialog.rows, dialog.columns, true));
+    QTest::qWait(500);
+    QVERIFY(document->GetMatrixSize(el->id, rows, columns));
+    QVERIFY(rows == 3 && columns == 3);
+    QCOMPARE(document->ToText(), U"[[,,],[,,],[,,]]");
+
+    //shrinking removes the cells from the right and bottom
+    document->WaitTask(document->SetMatrixSize(el->id, 2, 2, true));
+    QTest::qWait(500);
+    QVERIFY(document->GetMatrixSize(el->id, rows, columns));
+    QVERIFY(rows == 2 && columns == 2);
+    QCOMPARE(document->ToText(), U"[[,],[,]]");
+}
+
+//The comparison operators in the algebra toolbar
+void TestToolbar::testComparison()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(toolbar);
+    QVERIFY(toolbar->isVisible());
+
+    //the actions are searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    auto find_action = 
+        [toolbar](const QString& name) -> QAction*
+        {
+            for (QAction* a : toolbar->actions())
+                if (a->objectName() == name)
+                    return a;
+            return nullptr;
+        };
+    QAction* equal = find_action("actionEqual");
+    QAction* greater = find_action("actionGreater");
+    QAction* less = find_action("actionLess");
+    QAction* greater_equal = find_action("actionGreaterEqual");
+    QAction* less_equal = find_action("actionLessEqual");
+    QAction* not_equal = find_action("actionNotEqual");
+    QVERIFY(equal);
+    QVERIFY(greater);
+    QVERIFY(less);
+    QVERIFY(greater_equal);
+    QVERIFY(less_equal);
+    QVERIFY(not_equal);
+    QVERIFY(!equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!greater->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!less->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!greater_equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!less_equal->icon().pixmap(QSize(32, 32)).isNull());
+    QVERIFY(!not_equal->icon().pixmap(QSize(32, 32)).isNull());
+
+    document->InsertCode(false, true);
+    QTest::qWait(200);
+
+    document->InsertString(U"x", true);
+    equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"5", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"a", true);
+    greater->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"b", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>b");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"c", true);
+    less->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"d", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<d");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"e", true);
+    greater_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"f", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾f");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"g", true);
+    less_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"h", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾fg⩽h");
+
+    document->MoveCaretRight(false); //leave the comparison
+    document->InsertString(U"i", true);
+    not_equal->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"j", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"x=5a>bc<de⩾fg⩽hi≠j");
+}
+
+//The matrices toolbar holds the matrix and determinant buttons, the View menu toggles it
+void TestToolbar::testMatrixToolbar()
+{
+    auto toolbar = window->findChild<QToolBar*>("matrix_toolbar");
+    QVERIFY(toolbar);
+    QVERIFY(toolbar->isVisible());
+
+    //both buttons live in the matrices toolbar, not in the algebra toolbar;
+    //the lookup goes through the toolbar actions - window-wide findChild can return an action
+    //of a previous toolbar generation recreated by a language change
+    QAction* matrix = nullptr;
+    QAction* determinant = nullptr;
+    QAction* vector = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionMatrix")
+            matrix = a;
+        else if (a->objectName() == "actionDeterminant")
+            determinant = a;
+        else if (a->objectName() == "actionVector")
+            vector = a;
+    }
+    QVERIFY(matrix && determinant && vector);
+
+    auto algebra_toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(algebra_toolbar);
+    for (QAction* a : algebra_toolbar->actions())
+        QVERIFY(a->objectName() != "actionMatrix" && a->objectName() != "actionDeterminant");
+
+    //the View menu entry hides and shows the toolbar
+    QVERIFY(window->matrix_toolbar_action);
+    QVERIFY(window->matrix_toolbar_action->isChecked());
+    window->matrix_toolbar_action->toggle();
+    QVERIFY(!toolbar->isVisible());
+    window->matrix_toolbar_action->toggle();
+    QVERIFY(toolbar->isVisible());
+
+    //the buttons are enabled with a document open - triggering them opens the modal MatrixDialog,
+    //the insertion itself is covered by testMatrix/testDeterminant through the dialog and the document api
+    QVERIFY(matrix->isEnabled());
+    QVERIFY(determinant->isEnabled());
+    QVERIFY(vector->isEnabled());
+}

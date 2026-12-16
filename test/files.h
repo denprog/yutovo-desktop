@@ -51,7 +51,11 @@ private slots:
     void testExportToPdfDefaultPath();
     void testMenuRebuildDoesNotLeak();
     void testCopyPasteGraph();
+    void testRightClickMovesCaretToResult();
+    void testRightClickKeepsSelection();
     void testCopyWrongParagraph();
+    void testIncludeDocumentByFullPath();
+    void testIncludeLibraryDocument();
     void testUserInterfaceParagraphFormats();
     void testGermanInterfaceTranslation();
     void testGermanHelpMenu();

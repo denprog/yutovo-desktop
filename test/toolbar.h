@@ -17,6 +17,7 @@ private slots:
 
     void testCalculusToolbar();
     void testIndefiniteIntegral();
+    void testLimit();
     void testDerivative();
     void testSecondDerivative();
     void testPartialDerivative();
@@ -28,7 +29,18 @@ private slots:
     void testGraphHistogram();
     void testGraphFormatAxes();
 
+    void testComparison();
+    void testMatrix();
+    void testVector();
+    void testVectorElement();
+    void testModuleBrackets();
+    void testDeterminant();
+    void testMatrixResize();
+    void testMatrixToolbar();
+    void testHideResultUndo();
+
     void testUnorderedList();
+    void testNumberedList();
 
     void testTextBlock();
     void testTextBlockNoCodeBlock();

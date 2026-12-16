@@ -41,6 +41,17 @@ DocumentWidget::DocumentWidget(QWidget *parent, yutovo::Config& _config, QSettin
     setMouseTracking(true);
 }
 
+DocumentWidget::~DocumentWidget()
+{
+    //the document can be kept alive by external references past this widget, its threads must not touch this widget's window after it is destroyed, stop them before that
+    if (document)
+    {
+        document->Stop();
+        document->StopSolver();
+        document.reset();
+    }
+}
+
 DocumentPtr DocumentWidget::CreateDocument(Config& config)
 {
     document.reset(new Document(&window, config));
@@ -165,6 +176,7 @@ void DocumentWidget::OnPromptActivated(const IdentifierType id_type, const std::
             { "prod", &Document::InsertProduct },
             { "definite_integral", &Document::InsertDefiniteIntegral },
             { "indefinite_integral", &Document::InsertIndefiniteIntegral },
+            { "limit", &Document::InsertLimit },
             { "derivative", &Document::InsertDerivative },
             { "evaluation_bar", &Document::InsertEvaluationBarSubscript },
             { "derivative_at_point", &Document::InsertDerivativeAtPoint }
@@ -319,6 +331,9 @@ void DocumentWidget::mousePressEvent(QMouseEvent *event)
                     document->SetPlotFormat(hold_id, f, true);
                 }
                 return;
+            case MouseHoldType::SHOW_HIDDEN_RESULT:
+                document->ShowHiddenResult(hold_id, true);
+                return;
             default:
                 return;
             }
@@ -328,6 +343,12 @@ void DocumentWidget::mousePressEvent(QMouseEvent *event)
         caret_moving_task_id = document->MoveCaret(x, y, ((event->modifiers() == Qt::ControlModifier && c == 1) || 
             (event->modifiers() == 0 && c == 0)));
         left_click_pos = QPoint{x, y};
+    }
+    else if (event->buttons() == Qt::RightButton)
+    {
+        //a right click with an existing selection keeps it - the context menu works on the selection
+        if (s.selection_state.IsEmpty())
+            caret_moving_task_id = document->MoveCaret(x, y, false);
     }
 }
 
@@ -394,10 +415,10 @@ void DocumentWidget::mouseMoveEvent(QMouseEvent *event)
     if (document->MouseMove(x, y, (event->modifiers() & Qt::ShiftModifier) != 0))
         return;
     
-    if (document->IsString(id))
+    if (document->IsString(id) && (document->IsEditable(id) || document->IsInsideResult(id)))
     {
         int c = settings.value("Documents/click_link", 0).toInt();
-        if (document->GetElementType(id) == ElementType::LINK && ((event->modifiers() == Qt::ControlModifier && c == 1) || 
+        if (document->GetElementType(id) == ElementType::LINK && ((event->modifiers() == Qt::ControlModifier && c == 1) ||
             (event->modifiers() == 0 && c == 0)))
         {
             setCursor(Qt::PointingHandCursor);

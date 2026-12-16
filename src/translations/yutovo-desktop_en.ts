@@ -5,7 +5,7 @@
     <name>AboutDialog</name>
     <message>
         <source>about_text</source>
-        <translation>Yutovo is a powerful calculator with graphical representaion of solvings inside a text editor.</translation>
+        <translation>Yutovo is a visual math notebook.</translation>
     </message>
     <message>
         <source>libraries_text</source>
@@ -93,7 +93,138 @@ You assume all responsibility and risk in relation to your use of this applicati
     </message>
 </context>
 <context>
+    <name>FindDialog</name>
+    <message>
+        <source>Find</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Replace</translation>
+    </message>
+    <message>
+        <source>Find:</source>
+        <translation>Find:</translation>
+    </message>
+    <message>
+        <source>Replace with:</source>
+        <translation>Replace with:</translation>
+    </message>
+    <message>
+        <source>Match case</source>
+        <translation>Match case</translation>
+    </message>
+    <message>
+        <source>Match whole word</source>
+        <translation>Match whole word</translation>
+    </message>
+    <message>
+        <source>Previous match (Shift+Enter)</source>
+        <translation>Previous match (Shift+Enter)</translation>
+    </message>
+    <message>
+        <source>Next match (Enter)</source>
+        <translation>Next match (Enter)</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Close the dialog (Esc)</source>
+        <translation>Close the dialog (Esc)</translation>
+    </message>
+    <message>
+        <source>Replace all</source>
+        <translation>Replace all</translation>
+    </message>
+    <message>
+        <source>Replace the current match and find the next one</source>
+        <translation>Replace the current match and find the next one</translation>
+    </message>
+    <message>
+        <source>Replace every match in the document</source>
+        <translation>Replace every match in the document</translation>
+    </message>
+    <message>
+        <source>Not found</source>
+        <translation>Not found</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrices</translation>
+    </message>
+    <message>
+        <source>Matrix</source>
+        <translation>Matrix</translation>
+    </message>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insert matrix</translation>
+    </message>
+    <message>
+        <source>Determinant</source>
+        <translation>Determinant</translation>
+    </message>
+    <message>
+        <source>Insert determinant</source>
+        <translation>Insert determinant</translation>
+    </message>
+    <message>
+        <source>Vector</source>
+        <translation>Vector</translation>
+    </message>
+    <message>
+        <source>Insert vector</source>
+        <translation>Insert vector</translation>
+    </message>
+    <message>
+        <source>Vector with arrow</source>
+        <translation>Vector with arrow</translation>
+    </message>
+    <message>
+        <source>Insert vector with arrow</source>
+        <translation>Insert vector with arrow</translation>
+    </message>
+    <message>
+        <source>Find</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>Replace</source>
+        <translation>Replace</translation>
+    </message>
+    <message>
+        <source>&amp;Find...</source>
+        <translation>&amp;Find...</translation>
+    </message>
+    <message>
+        <source>Find a substring in the document</source>
+        <translation>Find a substring in the document</translation>
+    </message>
+    <message>
+        <source>&amp;Replace...</source>
+        <translation>&amp;Replace...</translation>
+    </message>
+    <message>
+        <source>Replace substrings in the document</source>
+        <translation>Replace substrings in the document</translation>
+    </message>
+    <message>
+        <source>Select &amp;All</source>
+        <translation>Select &amp;All</translation>
+    </message>
+    <message>
+        <source>Select the whole document</source>
+        <translation>Select the whole document</translation>
+    </message>
+    <message>
+        <source>Search highlight</source>
+        <translation>Search highlight</translation>
+    </message>
     <message>
         <source>This document online</source>
         <translation>This document online</translation>
@@ -355,6 +486,10 @@ You assume all responsibility and risk in relation to your use of this applicati
         <translation>Indefinite integral</translation>
     </message>
     <message>
+        <source>Limit</source>
+        <translation>Limit</translation>
+    </message>
+    <message>
         <source>Derivative</source>
         <translation>Derivative</translation>
     </message>
@@ -377,6 +512,21 @@ You assume all responsibility and risk in relation to your use of this applicati
     <message>
         <source>Evaluate at point</source>
         <translation>Evaluate at point</translation>
+    </message>
+</context>
+<context>
+    <name>MatrixDialog</name>
+    <message>
+        <source>Insert matrix</source>
+        <translation>Insert matrix</translation>
+    </message>
+    <message>
+        <source>Rows</source>
+        <translation>Rows</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Columns</translation>
     </message>
 </context>
 <context>
@@ -512,6 +662,17 @@ You assume all responsibility and risk in relation to your use of this applicati
     <message>
         <source>Download: &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;</source>
         <translation>Download: &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>DocumentWindow</name>
+    <message>
+        <source>Matrix size</source>
+        <translation>Matrix size</translation>
+    </message>
+    <message>
+        <source>Determinant size</source>
+        <translation>Determinant size</translation>
     </message>
 </context>
 </TS>
