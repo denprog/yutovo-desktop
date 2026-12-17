@@ -61,13 +61,28 @@ External (Windows): via vcpkg — Boost, BZip2, RapidJSON, libharu, mpfr.
 
 ## Agent Rules
 
-- **Never delete files without explicit user permission.** Do not remove source files, test files, core dumps, logs, build artifacts, or any other files unless the user explicitly asks for it. When in doubt, leave the file in place and ask.
+- **Never delete files without explicit user permission.** Do not remove source files, test files, core dumps, logs, build artifacts, or any other files unless the user explicitly asks for it. When in doubt, leave the file in place and ask. This also applies to Docker objects: never run `docker rm`, `docker ps -aq | xargs docker rm`, `docker system prune`, or similar cleanup — do not pass `--rm` to `docker run`; containers must stay visible in `docker ps -a`.
 - **Never create separate namespaces (such as `namespace detail` or anonymous namespaces) without explicit user permission.** Helper functions should be placed in the common `yutovo_calculator` namespace, for example in `utils.h/utils.cpp` or `giac_utils.h/giac_utils.cpp`, or as `static` methods of the appropriate class.
 - **Never commit without explicit user permission.** Do not run `git commit`, `git push`, `git reset`, `git rebase`, or any other git mutations unless explicitly asked to do so. Ask for confirmation each time when git mutations are needed.
 - **Never delete existing tests.** When fixing regressions or refactoring, update test expectations to match the new correct behavior, but do not remove tests. If `git checkout` or similar commands are used to revert a file, verify that no user-added tests were lost.
 - **Never change test logic without explicit user permission.** Do not modify test sequences, assertions, fixtures, helpers, or expected values. When making tests pass, fix application code or test environment setup only. If a test itself must be changed, ask the user first.
 - **Run the full editor test suite (`yutovo-editor_tests`) only on explicit user request.** Running all editor tests takes a long time; do not launch the whole suite on your own initiative.
 - **On "Network connection failed for the provider request." errors, reconnect automatically.** Retry the connection/request on your own (with reasonable backoff between attempts) instead of stopping or asking the user. Only report the failure if repeated retries over a meaningful period do not restore the connection.
+
+## ALT Linux packaging (branch `alt`)
+
+The `alt` branch is a **gear repository** carrying only the desktop sources plus the packaging specs. Dependency sources are not vendored: the spec `Source` tags pin the exact release tags (URLs) and rpmbuild downloads the tarballs at build time. `modules/` and `third-party/` on disk are local working copies of those sources and are ignored by git — never `git add` them. Specs: `setup/AltLinux/yutovo-desktop-sisyphus.spec` (Sisyphus via gear, system giac/boost) and `setup/AltLinux/yutovo-desktop-p11.spec` (plain rpmbuild for p11; bundles giac 2.0 + boost 1.92 from source, static yutovo libraries). `setup/AltLinux/mathgl.spec` is for a separate Sisyphus gear repo in `~/programs/yutovo/mathgl-sisyphus/`.
+
+- The `Source` tags must match the upstream release set: take the exact component tags from `setup/Flatpak/com.yutovo.yutovo.yaml` of the desktop release tag (not the newest release-* branches), then update the spec Source URLs and the module directory names in `%build` together on each release.
+- `gear --commit` resets the git index to HEAD after every run — on failure and even when the process is killed mid-run (an orphaned gear restores the index later). Commit the spec/`.gear-rules` changes (or re-stage them) before every gear build, and verify `git status` afterwards.
+- Build commands (max 4 jobs, per user preference; builds need network access to fetch the pinned source tarballs):
+  - Sisyphus gear build: `gear --commit --rpmbuild -- rpmbuild -bb --define "_smp_mflags -j4"` (needs `--commit` so gear sees uncommitted spec/rules — it makes a temporary commit, not a permanent one);
+  - p11 build: `rpmbuild -bb setup/AltLinux/yutovo-desktop-p11.spec --define "_smp_mflags -j4"` (sources land in `~/RPM/SOURCES`);
+  - hasher build (Sisyphus): `gear --commit --hasher -- hsh --packager="Name <email>" --lazy-cleanup --apt-config=... --img-apt-config=... <workdir>`;
+  - in Docker: `registry.altlinux.org/alt/alt:sisyphus`, flags `--privileged` (hasher needs cgroups) and `--cpus=4`; run without `--rm` (see Agent Rules).
+- Sisyphus specifics: boost is split into per-component packages (`boost-asio-devel`, `boost-locale-devel`, `boost-process-devel`, `boost-context-devel`, `boost-filesystem-devel`); ALT rpm has no `Recommends:` tag; changelog line format is `* Day Mon DD YYYY Name <email> version-release` (no dash before version); hasher injects "Automated package hasher" unless `--packager` is passed; verify-elf and lib.req require every NEEDED soname to be installed on the build host — build against Sisyphus userspace (Docker image or hasher chroot), not against the local p11 host.
+- Release-import config quirk: yutovo-logger/calculator/solver/editor hand-generate `*-release.cmake` with a hardcoded `lib<name>.a` path; for shared builds the spec seds them to `.so`. The solver POST_BUILD copies `keys/` files that are absent in release snapshots — the spec creates empty placeholders.
+- hasher on the local host: `hasher-useradd <user>` (satellite users + `hashman` group), the daemon `hasher-privd` must be running; the workdir must exist and be owned by the user; `/etc/hasher-priv/user.d/` configs are named by UID.
 
 ## Key conventions
 - `REMOTE_SOLVER` define (commented out in root CMakeLists.txt) switches from local yutovo-solver to remote
