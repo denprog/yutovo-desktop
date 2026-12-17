@@ -1130,6 +1130,12 @@ void MainWindow::CreateAlgebraToolbar()
     connect(action, &QAction::triggered, this, &MainWindow::OnEquation);
     algebra_toolbar->addAction(action);
 
+    action = new QAction(LoadIcon(":/icons/images/algebra/system.png"), tr("System of equations"), this);
+    action->setObjectName("actionSystem");
+    action->setToolTip(tr("System of equations"));
+    connect(action, &QAction::triggered, this, &MainWindow::OnSystem);
+    algebra_toolbar->addAction(action);
+
     action = new QAction(LoadIcon(":/icons/images/algebra/equal.png"), tr("Equal"), this);
     action->setObjectName("actionEqual");
     action->setProperty("command", "\\cmp_equal");
@@ -3261,6 +3267,13 @@ void MainWindow::OnEquation()
     auto document = GetCurrentDocument();
     if (document)
         document->InsertEquation(ResultType::AUTO, true);
+}
+
+void MainWindow::OnSystem()
+{
+    auto document = GetCurrentDocument();
+    if (document)
+        document->InsertSystem(true);
 }
 
 void MainWindow::OnEqual()

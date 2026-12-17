@@ -215,6 +215,7 @@ private slots:
     void OnAssignment();
     void OnUnit();
     void OnEquation();
+    void OnSystem();
     void OnEqual();
     void OnGreater();
     void OnLess();

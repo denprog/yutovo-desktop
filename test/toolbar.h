@@ -30,6 +30,7 @@ private slots:
     void testGraphFormatAxes();
 
     void testComparison();
+    void testSystem();
     void testMatrix();
     void testVector();
     void testVectorElement();

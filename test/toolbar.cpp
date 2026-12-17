@@ -999,6 +999,37 @@ void TestToolbar::testComparison()
     QCOMPARE(document->ToText(), U"x=5a>bc<de⩾fg⩽hi≠j");
 }
 
+//The system of equations toolbar button
+void TestToolbar::testSystem()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+    auto toolbar = window->findChild<QToolBar*>("algebra_toolbar");
+    QVERIFY(toolbar);
+
+    //the actions are searched through the toolbar actions - a language change recreates the toolbars
+    //and leaves stale duplicate actions parented to the window
+    QAction* action = nullptr;
+    for (QAction* a : toolbar->actions())
+    {
+        if (a->objectName() == "actionSystem")
+            action = a;
+    }
+    QVERIFY(action);
+    QVERIFY(!action->icon().pixmap(QSize(32, 32)).isNull());
+
+    //the button inserts the brace without any dialog, the system starts with one empty row
+    document->InsertCode(false, true);
+    QTest::qWait(200);
+    action->trigger();
+    QTest::qWait(200);
+    document->InsertString(U"x", true);
+    document->InsertPlus(true);
+    document->InsertString(U"y", true);
+    QTest::qWait(200);
+    QCOMPARE(document->ToText(), U"{x+y}");
+}
+
 //The matrices toolbar holds the matrix and determinant buttons, the View menu toggles it
 void TestToolbar::testMatrixToolbar()
 {
@@ -1006,9 +1037,8 @@ void TestToolbar::testMatrixToolbar()
     QVERIFY(toolbar);
     QVERIFY(toolbar->isVisible());
 
-    //both buttons live in the matrices toolbar, not in the algebra toolbar;
-    //the lookup goes through the toolbar actions - window-wide findChild can return an action
-    //of a previous toolbar generation recreated by a language change
+    //both buttons live in the matrices toolbar, not in the algebra toolbar; the lookup goes through the toolbar actions - 
+    //window-wide findChild can return an action of a previous toolbar generation recreated by a language change
     QAction* matrix = nullptr;
     QAction* determinant = nullptr;
     QAction* vector = nullptr;
