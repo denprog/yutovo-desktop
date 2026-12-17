@@ -6,7 +6,7 @@ Group: Sciences/Mathematics
 
 License: GPLv3
 URL: http://mathgl.sourceforge.net
-Source0: mathgl-%{version}.tar
+Source0: mathgl-%{version}.tar.gz
 
 BuildRequires: cmake >= 3.12
 BuildRequires: gcc-c++
