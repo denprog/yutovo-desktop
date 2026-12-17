@@ -10,6 +10,7 @@ Source0: mathgl-%{version}.tar
 
 BuildRequires: cmake >= 3.12
 BuildRequires: gcc-c++
+BuildRequires: gettext
 BuildRequires: libpng-devel
 BuildRequires: zlib-devel
 
@@ -59,6 +60,7 @@ Korean text rendering (about 0.5 GB installed).
 cmake -B build \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DMathGL_INSTALL_LIB_DIR=%{_libdir} \
+    -DMathGL_INSTALL_CMAKE_DIR=%{_libdir}/cmake/mathgl2 \
     -DCMAKE_BUILD_TYPE=Release \
     -Denable-opengl=False \
     -Denable-openmp=False \
@@ -71,10 +73,14 @@ cmake --build build --parallel
 %install
 make -C build install DESTDIR=%{buildroot}
 
-# The web CGI demo is not meant for /usr/bin
-rm -f %{buildroot}%{_bindir}/mgl.cgi
+# The CGI web demo is not packaged
+rm -f %{buildroot}%{_prefix}/lib/cgi-bin/mgl.cgi
+# Static libraries are not packaged
+rm -f %{buildroot}%{_libdir}/libmgl.a
 
-%files
+%find_lang %name
+
+%files -f %name.lang
 %doc COPYING COPYING_LGPL ChangeLog.txt AUTHORS
 %{_bindir}/mglconv
 %{_bindir}/mgltask
@@ -96,5 +102,5 @@ rm -f %{buildroot}%{_bindir}/mgl.cgi
 %{_libdir}/cmake/mathgl2/
 
 %changelog
-* Thu Oct 16 2026 Denis Gordenin <denprog@altlinux.ru> - 8.0.3-alt1
+* Sat Nov 28 2026 Denis Gordenin <denprog@altlinux.ru> 8.0.3-alt1
 - Initial build for ALT Sisyphus
