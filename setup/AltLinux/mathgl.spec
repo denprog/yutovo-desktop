@@ -6,7 +6,7 @@ Group: Sciences/Mathematics
 
 License: GPLv3
 URL: http://mathgl.sourceforge.net
-Source0: mathgl-%{version}.tar.gz
+Source0: mathgl-%{version}.tar
 
 BuildRequires: cmake >= 3.12
 BuildRequires: gcc-c++
@@ -77,6 +77,15 @@ make -C build install DESTDIR=%{buildroot}
 rm -f %{buildroot}%{_prefix}/lib/cgi-bin/mgl.cgi
 # Static libraries are not packaged
 rm -f %{buildroot}%{_libdir}/libmgl.a
+# Drop the import-existence checks for targets whose files are not shipped:
+# libmgl.a is removed above, mgltask/mglconv live in the mathgl package and
+# the cgi demo is dropped; only the shared mgl target is verified
+sed -i \
+    -e '/list(APPEND _cmake_import_check_targets mgl-static )/d' \
+    -e '/list(APPEND _cmake_import_check_targets mgltask )/d' \
+    -e '/list(APPEND _cmake_import_check_targets mglconv )/d' \
+    -e '/list(APPEND _cmake_import_check_targets mgl.cgi )/d' \
+    %{buildroot}%{_libdir}/cmake/mathgl2/MathGLTargets-release.cmake
 
 %find_lang %name
 
