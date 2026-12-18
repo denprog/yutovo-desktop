@@ -23,25 +23,33 @@ The base features are:
 * Online version with the same features
 
 ## Screenshots
-<img src="https://yutovo.com/screenshots/2025-05-07_20-27.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-12-15_09-11.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-05-07_20-31.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-05-07_20-31.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-07-12_07-17.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-07-12_07-17.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-05-07_20-29_2.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-05-07_20-29_2.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-05-07_20-31_1.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-05-07_20-31_1.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-07-12_07-17_1.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-07-12_07-17_1.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-07-12_07-19.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-07-12_07-19.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-12-23_17-20_1.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-12-23_17-20_1.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2025-12-23_17-20.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-05-31_21-21.png" width="500">
 
-<img src="https://yutovo.com/screenshots/2026-05-31_21-21.png" width="500">
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2025-12-23_17-20.png" width="500">
+
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-12-15_09-14.png" width="500">
+
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-12-15_09-17_1.png" width="500">
+
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-12-15_09-17.png" width="500">
+
+<img src="https://raw.githubusercontent.com/denprog/yutovo-desktop/v2.0.1/setup/screenshots/2026-12-15_09-26.png" width="500">
 
 ## Installing from Flathub
 [![Get it on Flathub](https://flathub.org/api/badge?locale=en)](https://flathub.org/en/apps/com.yutovo.yutovo)
