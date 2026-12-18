@@ -39,6 +39,8 @@ WhatsNewDialog::WhatsNewDialog(const QString& language, QWidget* parent) :
         suffix = "fr";
     else if (language == "it")
         suffix = "it";
+    else if (language == "nl")
+        suffix = "nl";
     else
         suffix = "en";
 

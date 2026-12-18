@@ -206,6 +206,8 @@ void MainWindow::InitializeEditor()
             OpenFile(GetLibraryDir() + "fr/Divers/Première page.yut");
         else if (config.language == yutovo_calculator::Language::Italian)
             OpenFile(GetLibraryDir() + "it/Altro/Prima pagina.yut");
+        else if (config.language == yutovo_calculator::Language::Dutch)
+            OpenFile(GetLibraryDir() + "nl/Overig/Eerste pagina.yut");
         else
             OpenFile(GetLibraryDir() + "en/Others/First page.yut");
     }
@@ -4194,7 +4196,7 @@ void MainWindow::ReadSettings()
 
     std::string lang = QLocale::system().name().toUtf8().data(); //get current system language, it will be default one
     lang = lang.substr(0, lang.find('_'));
-    if (lang != "en" && lang != "ru" && lang != "es" && lang != "pt" && lang != "de" && lang != "fr" && lang != "it")
+    if (lang != "en" && lang != "ru" && lang != "es" && lang != "pt" && lang != "de" && lang != "fr" && lang != "it" && lang != "nl")
         lang = "en";
 
     if (lang == "ru")
@@ -4209,6 +4211,8 @@ void MainWindow::ReadSettings()
         config.language = (yutovo_calculator::Language)settings.value("MainWindow/language", (int)yutovo_calculator::Language::French).toInt();
     else if (lang == "it")
         config.language = (yutovo_calculator::Language)settings.value("MainWindow/language", (int)yutovo_calculator::Language::Italian).toInt();
+    else if (lang == "nl")
+        config.language = (yutovo_calculator::Language)settings.value("MainWindow/language", (int)yutovo_calculator::Language::Dutch).toInt();
     else
         config.language = (yutovo_calculator::Language)settings.value("MainWindow/language", (int)yutovo_calculator::Language::English).toInt();
 
@@ -4639,6 +4643,9 @@ void MainWindow::UpdateLibraryMenu(QMenu* library_menu, const QString start_topi
     case yutovo_calculator::Language::Italian:
         dir = "it";
         break;
+    case yutovo_calculator::Language::Dutch:
+        dir = "nl";
+        break;
     }
 
     auto p = std::string(GetLibraryDir().toUtf8().data()) + dir;
@@ -4669,6 +4676,8 @@ void MainWindow::InstallTranslation(const yutovo_calculator::Language language)
         qt_locale = "fr";
     else if (language == yutovo_calculator::Language::Italian)
         qt_locale = "it";
+    else if (language == yutovo_calculator::Language::Dutch)
+        qt_locale = "nl";
     if (qt_translator.load(QLocale(qt_locale), "qtbase", "_", QLibraryInfo::location(QLibraryInfo::TranslationsPath)))
         qApp->installTranslator(&qt_translator);
     else
@@ -4722,6 +4731,13 @@ void MainWindow::InstallTranslation(const yutovo_calculator::Language language)
             logger->Error("Error loading translation: yutovo-desktop_it");
         if (!editor_translator.load("yutovo-editor_it", GetTranslationDir("yutovo-editor_it.qm")))
             logger->Error("Error loading translation: yutovo-editor_it");
+    }
+    else if (language == yutovo_calculator::Language::Dutch)
+    {
+        if (!desktop_translator.load("yutovo-desktop_nl", GetTranslationDir("yutovo-desktop_nl.qm")))
+            logger->Error("Error loading translation: yutovo-desktop_nl");
+        if (!editor_translator.load("yutovo-editor_nl", GetTranslationDir("yutovo-editor_nl.qm")))
+            logger->Error("Error loading translation: yutovo-editor_nl");
     }
 
     if (!qApp->installTranslator(&desktop_translator))
@@ -4888,6 +4904,8 @@ QString MainWindow::LanguageToString(yutovo_calculator::Language lang)
         return "fr";
     case yutovo_calculator::Language::Italian:
         return "it";
+    case yutovo_calculator::Language::Dutch:
+        return "nl";
     default:
         return "en";
     }

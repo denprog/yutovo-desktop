@@ -202,6 +202,8 @@ set(TS_FILES
     translations/yutovo-desktop_fr.ts
     translations/yutovo-editor_it.ts
     translations/yutovo-desktop_it.ts
+    translations/yutovo-editor_nl.ts
+    translations/yutovo-desktop_nl.ts
 )
 
 find_program(LRELEASE_EXECUTABLE NAMES lrelease lrelease-qt5 lrelease-qt6)
