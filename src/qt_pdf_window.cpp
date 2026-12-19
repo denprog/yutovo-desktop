@@ -18,10 +18,13 @@ extern "C" BOOL WINAPI GetFontResourceInfoW(LPCWSTR lpszFilename, LPDWORD cbBuff
 
 std::map<std::string, QString> QtPdfWindow::font_files =
 {
-    {"Arial", "Arial.ttf"},
-    {"Courier New", "Courier_New.ttf"},
-    {"Courier", "Courier_New.ttf"},
-    {"Times New Roman", "Times_New_Roman.ttf"},
+    {"Arial", "LiberationSans-Regular.ttf"},
+    {"Courier New", "LiberationMono-Regular.ttf"},
+    {"Courier", "LiberationMono-Regular.ttf"},
+    {"Times New Roman", "LiberationSerif-Regular.ttf"},
+    {"Liberation Sans", "LiberationSans-Regular.ttf"},
+    {"Liberation Serif", "LiberationSerif-Regular.ttf"},
+    {"Liberation Mono", "LiberationMono-Regular.ttf"},
     {"FreeMono", "FreeMono.ttf"},
     {"DejaVu Serif", "DejaVuSerif.ttf"}
 };
