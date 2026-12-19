@@ -1,3 +1,65 @@
+# 2.0.1
+- Matrices toegevoegd, inclusief nieuwe functies voor het werken ermee.
+- Vectoren en toegang tot vectorelementen via een index toegevoegd.
+- Het declareren van een vector met ronde haakjes toegevoegd.
+- De hoekmaat aan het vectormenu toegevoegd.
+- Het berekenen van limieten toegevoegd, inclusief tweezijdige.
+- Vergelijkingsoperatoren toegevoegd.
+- Een voorwaardelijke expressie en een for-lus toegevoegd.
+- Het markeren van besturingsinstructies toegevoegd.
+- Modulehaakjes toegevoegd.
+- De functie sign toegevoegd.
+- Dialoogvensters voor zoeken en vervangen toegevoegd; er wordt alleen in het huidige document gezocht.
+- Een verborgen resultaat van een expressie toegevoegd.
+- Genummerde lijsten toegevoegd.
+- Het tonen van sneltoetsen in tooltips toegevoegd.
+- Een sneltoets voor een tekstblok toegevoegd.
+- Een menuopdracht “Alles selecteren” toegevoegd.
+- Ingesloten documenten kunnen met een volledig pad worden opgegeven.
+- log met één argument wordt berekend als de natuurlijke logaritme (behalve voor de Russische locale).
+- Documentatie over matrices, vectoren, limieten, afgeleiden en de instructies if en for toegevoegd.
+- De vertalingen bijgewerkt.
+- De deling van vectoren gecorrigeerd.
+- De afgeleiden van aanvullende functies en de logaritme gecorrigeerd.
+- Het oplossen van logaritmen in symbolische vorm gecorrigeerd.
+- Interne variabeledeclaraties worden niet als globale variabelen geregistreerd.
+- Het opnieuw berekenen van de omvattende expressie gecorrigeerd.
+- Het verplaatsen van de caret door een vector gecorrigeerd.
+- Een oneindige lus bij het selecteren met de muis gecorrigeerd.
+- Het laden van onjuiste documenten gecorrigeerd.
+- De achtergrondkleuren gecorrigeerd.
+- De positie van het resultaat gecorrigeerd.
+- De hoogte van elementen in interne niet-gesloten haakjes gecorrigeerd.
+- Een paragraaf behoudt zijn attributen wanneer een paragraaf erboven wordt verwijderd.
+- De positie van de paragraafmarkering gecorrigeerd.
+- Het invoegen van een paragraaf is toegestaan wanneer de caret zich binnen een alleen-lezen-element bevindt.
+- Subscript en superscript worden niet meer toegepast nadat ze zijn uitgeschakeld.
+- De selectie van matrices gecorrigeerd.
+- De lettergrootte in matrixelementen gecorrigeerd.
+- Het verwijderen na een matrix gecorrigeerd.
+- Het invoegen van een limiet in een tekstblok gecorrigeerd.
+- Het invoegen van een element na het selecteren van een deel van een coderegel gecorrigeerd.
+- Een afbeelding wordt gekopieerd wanneer deze alleen in een paragraaf staat.
+- Haakjes worden bij functies niet meer verwijderd.
+- Elementen aan de rechterzijde van een rij worden naar het rechterdeel van een toewijzing verplaatst.
+- Alleen werkelijk gebruikte tekenreeksformaten worden opgeslagen.
+- Een tekenreeksformaat wordt toegepast op een paragraaf met een gedeeltelijk formaat.
+- Codeparagrafen worden na het laden gecontroleerd.
+- De foutmeldingen in grafieken vertaald.
+- Export naar HTML gebruikt semantische opmaak.
+- Het bericht over de locale wordt na het laden van een document bijgewerkt.
+- Een rechtermuisklik verplaatst ook de caret.
+- Een rechtermuisklik behoudt een bestaande selectie.
+- Het uiterlijk van de cursor boven een resultaat gecorrigeerd.
+- De pictogrammen voor een donker thema gecorrigeerd.
+- De symbolen voor roepie en roebel teruggezet.
+- Grafieken met onderbrekingen verbeterd.
+- Het gelijkteken neemt niet langer deel aan het schrijven van getallen.
+- Functienamen die giac niet kent, worden vertaald.
+- Het zoeken naar een bovenliggend element geoptimaliseerd.
+- Het forken van het multithreaded solver-proces gecorrigeerd.
+- Het overschrijden van de limiet van open bestanden in het log gecorrigeerd.
+
 # 1.8.1
 - Oppervlaktediagrammen toegevoegd.
 - Histogrammen toegevoegd.
