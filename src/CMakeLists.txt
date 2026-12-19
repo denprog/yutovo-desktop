@@ -258,6 +258,11 @@ if(WIN32)
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
     )
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            "${CMAKE_CURRENT_SOURCE_DIR}/../setup/Windows/fonts"
+            "$<TARGET_FILE_DIR:${PROJECT_NAME}>/fonts"
+    )
+    add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             ${QM_FILES}
             "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
