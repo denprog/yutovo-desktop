@@ -19,7 +19,7 @@ FontsSettingsForm::FontsSettingsForm(yutovo::Config& _config, QWidget *parent) :
 
     form->use_numbers_gaps->setChecked(config.use_numbers_gaps);
     form->binary_gap->setValue(config.binary_gap);
-    form->octal_gap->setValue(config.decimal_gap);
+    form->octal_gap->setValue(config.octal_gap);
     form->decimal_gap->setValue(config.decimal_gap);
     form->hexadecimal_gap->setValue(config.hexadecimal_gap);
 }
