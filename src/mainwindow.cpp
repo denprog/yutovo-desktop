@@ -3988,7 +3988,11 @@ void MainWindow::OnPdfExportResult(const std::vector<uint8_t>& pdf, const yutovo
         return;
     }
 
+#ifdef _WIN32
+    std::ofstream file(ToWString(dialog_file_name.toUtf8().data()), std::ios::binary);
+#else
     std::ofstream file(dialog_file_name.toUtf8().data(), std::ios::binary);
+#endif
     if (!file.is_open())
     {
         QMessageBox::critical(this, tr("Yutovo"), tr("Error exporting document") + QString(": ") + dialog_file_name);
