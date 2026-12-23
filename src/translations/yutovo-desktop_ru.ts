@@ -430,6 +430,22 @@
         <source>Logical</source>
         <translation>Логическая</translation>
     </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Матрицы</translation>
+    </message>
+    <message>
+        <source>Greek letters</source>
+        <translation>Греческие буквы</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>Валюты</translation>
+    </message>
+    <message>
+        <source>Status bar</source>
+        <translation>Строка состояния</translation>
+    </message>
 </context>
 <context>
     <name>ExportPdfDialog</name>

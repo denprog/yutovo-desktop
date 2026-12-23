@@ -427,6 +427,22 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Logical</source>
             <translation>Logica</translation>
         </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrici</translation>
+        </message>
+        <message>
+            <source>Greek letters</source>
+            <translation>Lettere greche</translation>
+        </message>
+        <message>
+            <source>Currencies</source>
+            <translation>Valute</translation>
+        </message>
+        <message>
+            <source>Status bar</source>
+            <translation>Barra di stato</translation>
+        </message>
     </context>
     <context>
         <name>ExportPdfDialog</name>

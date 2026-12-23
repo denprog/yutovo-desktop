@@ -427,6 +427,22 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
             <source>Logical</source>
             <translation>Logisch</translation>
         </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrices</translation>
+        </message>
+        <message>
+            <source>Greek letters</source>
+            <translation>Griekse letters</translation>
+        </message>
+        <message>
+            <source>Currencies</source>
+            <translation>Valuta's</translation>
+        </message>
+        <message>
+            <source>Status bar</source>
+            <translation>Statusbalk</translation>
+        </message>
     </context>
     <context>
         <name>ExportPdfDialog</name>

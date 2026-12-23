@@ -427,6 +427,22 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <source>Logical</source>
             <translation>Logique</translation>
         </message>
+        <message>
+            <source>Matrices</source>
+            <translation>Matrices</translation>
+        </message>
+        <message>
+            <source>Greek letters</source>
+            <translation>Lettres grecques</translation>
+        </message>
+        <message>
+            <source>Currencies</source>
+            <translation>Devises</translation>
+        </message>
+        <message>
+            <source>Status bar</source>
+            <translation>Barre d'état</translation>
+        </message>
     </context>
     <context>
         <name>ExportPdfDialog</name>

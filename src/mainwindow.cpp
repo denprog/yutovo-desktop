@@ -2106,10 +2106,12 @@ void MainWindow::Settings()
         hyperbolic_toolbar_action->setChecked(settings.value("MainWindow/hyperbolic_toolbar", false).toBool());
         functions_toolbar_action->setChecked(settings.value("MainWindow/functions_toolbar", false).toBool());
         graph_toolbar_action->setChecked(settings.value("MainWindow/graphs_toolbar", false).toBool());
-        matrix_toolbar_action->setChecked(settings.value("MainWindow/matrix_toolbar", true).toBool());
+        matrix_toolbar_action->setChecked(settings.value("MainWindow/matrix_toolbar", false).toBool());
         greek_toolbar_action->setChecked(settings.value("MainWindow/greek_toolbar", false).toBool());
+        currency_toolbar_action->setChecked(settings.value("MainWindow/currency_toolbar", false).toBool());
         logical_toolbar_action->setChecked(settings.value("MainWindow/logical_toolbar", false).toBool());
         calculus_toolbar_action->setChecked(settings.value("MainWindow/calculus_toolbar", false).toBool());
+        status_bar_action->setChecked(settings.value("MainWindow/status_bar", true).toBool());
 
         if (last_language != config.language)
         {

@@ -485,6 +485,22 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <source>Logical operations</source>
         <translation>Operaciones lógicas</translation>
     </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrices</translation>
+    </message>
+    <message>
+        <source>Greek letters</source>
+        <translation>Letras griegas</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>Monedas</translation>
+    </message>
+    <message>
+        <source>Status bar</source>
+        <translation>Barra de estado</translation>
+    </message>
 </context>
 <context>
     <name>FindDialog</name>

@@ -428,6 +428,22 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <source>Logical</source>
         <translation>Logisch</translation>
     </message>
+    <message>
+        <source>Matrices</source>
+        <translation>Matrizen</translation>
+    </message>
+    <message>
+        <source>Greek letters</source>
+        <translation>Griechische Buchstaben</translation>
+    </message>
+    <message>
+        <source>Currencies</source>
+        <translation>Währungen</translation>
+    </message>
+    <message>
+        <source>Status bar</source>
+        <translation>Statusleiste</translation>
+    </message>
 </context>
 <context>
     <name>ExportPdfDialog</name>
