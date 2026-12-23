@@ -121,7 +121,7 @@ void DocumentWidget::OnFormatingFinished()
     formating = false;
     if (loading || resizing)
         return;
-    if (wait_timer != 0)
+    if (wait_timer > 0)
     {
         killTimer(wait_timer);
         wait_timer = 0;
@@ -144,7 +144,7 @@ void DocumentWidget::OnResizeFinished()
     resizing = false;
     if (loading || formating)
         return;
-    if (wait_timer != 0)
+    if (wait_timer > 0)
     {
         killTimer(wait_timer);
         wait_timer = 0;
