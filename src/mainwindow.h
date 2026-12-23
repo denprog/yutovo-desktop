@@ -29,6 +29,7 @@
 #include "qt_pdf_window.h"
 #include <cstring>
 #include <sstream>
+#include <filesystem>
 
 class QMenu;
 class QPushButton;
@@ -328,6 +329,8 @@ private:
     PrintRenderResult RenderPrintPdf(DocumentWindow* w, Config& print_config, TextFormat& f, const Size& pdf_page_size, const QMarginsF& margins, int first_page, int last_page, bool need_caret_page);
 
     static bool IsSupportedFile(const QUrl& url);
+
+    static QString PathToQString(const std::filesystem::path& p);
 
     static void ClearMenuActions(QMenu* menu);
 

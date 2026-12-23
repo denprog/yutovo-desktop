@@ -4438,6 +4438,15 @@ MainWindow::PrintRenderResult MainWindow::RenderPrintPdf(DocumentWindow* w, Conf
     return out;
 }
 
+QString MainWindow::PathToQString(const std::filesystem::path& p)
+{
+#ifdef _WIN32
+    return QString::fromWCharArray(p.wstring().c_str());
+#else
+    return QString::fromStdString(p.string());
+#endif
+}
+
 bool MainWindow::IsSupportedFile(const QUrl& url)
 {
     const QString suffix = QFileInfo(url.toLocalFile()).suffix().toLower();
@@ -4617,7 +4626,7 @@ void MainWindow::UpdateLibraryMenu(QMenu* library_menu, const QString start_topi
             {
                 if (entry.empty())
                     continue;
-                QMenu* dir = menu->addMenu(QString::fromWCharArray(entry.filename().wstring().c_str()));
+                QMenu* dir = menu->addMenu(PathToQString(entry.filename()));
                 get_files(entry, entry.stem().wstring(), dir);
             }
 
@@ -4625,8 +4634,8 @@ void MainWindow::UpdateLibraryMenu(QMenu* library_menu, const QString start_topi
             {
                 if (entry.empty())
                     continue;
-                QAction* action = new QAction(QString::fromWCharArray(entry.stem().wstring().c_str()), this);
-                action->setData(QString(QString::fromWCharArray(std::filesystem::absolute(entry).wstring().c_str())));
+                QAction* action = new QAction(PathToQString(entry.stem()), this);
+                action->setData(PathToQString(std::filesystem::absolute(entry)));
                 connect(action, &QAction::triggered, this, &MainWindow::OpenLibraryFile);
                 menu->addAction(action);
             }
