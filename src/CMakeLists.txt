@@ -122,10 +122,12 @@ add_executable(${PROJECT_NAME} WIN32
 
 if (NOT WIN32)
     if (CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
-		add_compile_options(-Og -g -fsanitize=undefined -fsanitize=address -fno-omit-frame-pointer)
-        add_definitions(-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE)
-        add_definitions(-D_LIBCPP_ENABLE_ASSERTIONS)
-		target_link_options(${PROJECT_NAME} PRIVATE -fsanitize=undefined -fsanitize=address)
+        if (CMAKE_BUILD_TYPE STREQUAL "Debug" OR CMAKE_BUILD_TYPE STREQUAL "RelWithDebInfo")
+            add_compile_options(-Og -g -fsanitize=undefined -fsanitize=address -fno-omit-frame-pointer)
+            add_definitions(-D_LIBCPP_HARDENING_MODE=_LIBCPP_HARDENING_MODE_EXTENSIVE)
+            add_definitions(-D_LIBCPP_ENABLE_ASSERTIONS)
+            target_link_options(${PROJECT_NAME} PRIVATE -fsanitize=undefined -fsanitize=address)
+        endif()
     endif()
 endif()
 
