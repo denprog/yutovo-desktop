@@ -2748,25 +2748,33 @@ void MainWindow::OnEditorChanged(int index)
 
 void MainWindow::OnLinkClicked(const std::u32string& url)
 {
-    //if this is a file, open it
     DocumentWindow* w = (DocumentWindow*)ui->editor_tabs->currentWidget();
     if (!w)
         return;
-    int p = w->path.lastIndexOf('/');
-    if (p == -1)
+    if (w->path.isEmpty())
         return;
-    QString s = w->path.left(p + 1);
-    s += ToBasicString(url).c_str();
-    if (!s.endsWith(".yut"))
-        s += ".yut";
-    if (QFile::exists(s))
+    QString link = QString::fromStdString(ToBasicString(url));
+    if (link.isEmpty())
+        return;
+    QUrl u(link);
+    if (u.isRelative())
     {
-        OpenFile(s);
+        QDir document_dir = QFileInfo(w->path).absoluteDir();
+        QString s = document_dir.filePath(link);
+        if (!s.endsWith(".yut", Qt::CaseInsensitive))
+            s += ".yut";
+        QString resolved = QDir::cleanPath(QFileInfo(s).absoluteFilePath());
+        if (QFile::exists(resolved))
+        {
+            OpenFile(resolved);
+            return;
+        }
+        QMessageBox::warning(this, tr("Yutovo"), tr("File not found") + QString(": ") + resolved);
         return;
     }
 
-    QUrl u(ToBasicString(url).c_str());
-    QDesktopServices::openUrl(u);
+    if (QMessageBox::question(this, tr("Yutovo"), tr("Open link in the default application?") + QString("\n") + u.toString()) == QMessageBox::Yes)
+        QDesktopServices::openUrl(u);
 }
 
 void MainWindow::OnInsertCode()

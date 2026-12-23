@@ -545,6 +545,10 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
 <context>
         <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Link openen in de standaardtoepassing?</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Zoeken</translation>
     </message>

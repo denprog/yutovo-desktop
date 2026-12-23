@@ -548,6 +548,10 @@
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Открыть ссылку в приложении по умолчанию?</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Найти</translation>
     </message>

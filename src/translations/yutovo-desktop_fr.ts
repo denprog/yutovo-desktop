@@ -545,6 +545,10 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
 <context>
         <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Ouvrir le lien dans l’application par défaut ?</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Rechercher</translation>
     </message>

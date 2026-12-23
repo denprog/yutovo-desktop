@@ -548,6 +548,10 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Abrir o link no aplicativo padrão?</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Localizar</translation>
     </message>

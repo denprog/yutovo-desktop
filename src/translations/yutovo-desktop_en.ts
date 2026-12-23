@@ -154,6 +154,10 @@ You assume all responsibility and risk in relation to your use of this applicati
 <context>
     <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Open link in the default application?</translation>
+    </message>
+    <message>
         <source>Matrices</source>
         <translation>Matrices</translation>
     </message>

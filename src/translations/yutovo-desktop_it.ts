@@ -545,6 +545,10 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
 <context>
         <name>MainWindow</name>
     <message>
+        <source>Open link in the default application?</source>
+        <translation>Aprire il collegamento nell’applicazione predefinita?</translation>
+    </message>
+    <message>
         <source>Find</source>
         <translation>Trova</translation>
     </message>
