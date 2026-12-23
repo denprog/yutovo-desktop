@@ -105,21 +105,24 @@ std::wstring QtPdfWindow::FindFontFile(const std::wstring& family)
     DWORD index = 0;
     WCHAR name[256];
     BYTE data[512];
-    DWORD nameSize, dataSize, type;
+    DWORD name_size, data_size, type;
     std::wstring result;
 
     while (true)
     {
-        nameSize = sizeof(name) / sizeof(WCHAR);
-        dataSize = sizeof(data);
+        name_size = sizeof(name) / sizeof(WCHAR);
+        data_size = sizeof(data);
 
-        if (RegEnumValueW(hKey, index, name, &nameSize, nullptr, &type, data, &dataSize) != ERROR_SUCCESS)
+        if (RegEnumValueW(hKey, index, name, &name_size, nullptr, &type, data, &data_size) != ERROR_SUCCESS)
             break;
 
         std::wstring keyName(name);
-        if (keyName.rfind(family, 0) == 0)
+        if (keyName.rfind(family, 0) == 0 && type == REG_SZ && data_size >= sizeof(WCHAR) && (data_size % sizeof(WCHAR)) == 0)
         {
-            std::wstring fileName(reinterpret_cast<WCHAR*>(data));
+            //the registry value is not guaranteed to be NUL-terminated when it fills the buffer
+            std::wstring fileName(reinterpret_cast<WCHAR*>(data), data_size / sizeof(WCHAR));
+            if (!fileName.empty() && fileName.back() == L'\0')
+                fileName.pop_back();
             result = L"C:\\Windows\\Fonts\\" + fileName;
             break;
         }
