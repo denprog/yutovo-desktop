@@ -327,6 +327,8 @@ private:
 
     PrintRenderResult RenderPrintPdf(DocumentWindow* w, Config& print_config, TextFormat& f, const Size& pdf_page_size, const QMarginsF& margins, int first_page, int last_page, bool need_caret_page);
 
+    static bool IsSupportedFile(const QUrl& url);
+
     static void ClearMenuActions(QMenu* menu);
 
     void InstallTranslation(const yutovo_calculator::Language language);

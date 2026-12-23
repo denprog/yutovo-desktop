@@ -308,13 +308,12 @@ void MainWindow::dragEnterEvent(QDragEnterEvent *event)
     const QList<QUrl> urls = event->mimeData()->urls();
     for (const QUrl &url : urls)
     {
-        auto s = QFileInfo(url.toLocalFile()).suffix();
-        if (s == "yut" || s == "txt")
+        if (IsSupportedFile(url))
         {
             event->acceptProposedAction();
             return;
         }
-    }    
+    }
 }
 
 void MainWindow::dropEvent(QDropEvent *event)
@@ -326,7 +325,7 @@ void MainWindow::dropEvent(QDropEvent *event)
     for (const QUrl& url : urls)
     {
         QString file_name = url.toLocalFile();
-        if (!file_name.isEmpty())
+        if (!file_name.isEmpty() && IsSupportedFile(url))
             OpenFile(file_name);
     }
 
@@ -4432,6 +4431,12 @@ MainWindow::PrintRenderResult MainWindow::RenderPrintPdf(DocumentWindow* w, Conf
         out.caret_page = current_page;
     }
     return out;
+}
+
+bool MainWindow::IsSupportedFile(const QUrl& url)
+{
+    const QString suffix = QFileInfo(url.toLocalFile()).suffix().toLower();
+    return suffix == "yut" || suffix == "txt";
 }
 
 void MainWindow::ClearMenuActions(QMenu* menu)
