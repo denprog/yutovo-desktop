@@ -317,6 +317,16 @@ private:
     void UpdateRecentFiles(const QString add_file_name = "");
     void UpdateLibraryMenu(QMenu* library_menu, const QString start_topic, const QString except_topic);
 
+    struct PrintRenderResult
+    {
+        std::vector<uint8_t> pdf;
+        PdfResult result = PdfResult::Error;
+        int caret_page = 0; //1-based page containing the caret (when requested)
+        bool timed_out = false;
+    };
+
+    PrintRenderResult RenderPrintPdf(DocumentWindow* w, Config& print_config, TextFormat& f, const Size& pdf_page_size, const QMarginsF& margins, int first_page, int last_page, bool need_caret_page);
+
     static void ClearMenuActions(QMenu* menu);
 
     void InstallTranslation(const yutovo_calculator::Language language);

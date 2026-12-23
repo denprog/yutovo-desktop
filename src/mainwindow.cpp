@@ -1960,111 +1960,37 @@ void MainWindow::Print()
     const Size pdf_page_size{(int)page_rect.width(), (int)page_rect.height()};
     QMarginsF margins = layout.margins(QPageLayout::Point);
 
-    auto render_pdf = 
-        [&](int first_page, int last_page)
-        {
-            std::unique_ptr<QtPdfWindow> print_window(new QtPdfWindow(pdf_page_size));
-            if (first_page > 0)
-                print_window->SetPageRange(first_page, last_page);
-
-            std::vector<uint8_t> pdf;
-            PdfResult pdf_result = PdfResult::Error;
-            bool finished = false;
-            QEventLoop loop;
-            QTimer timer;
-            timer.setSingleShot(true);
-            timer.setInterval(60000);
-
-            auto on_result =
-                [&](const std::vector<uint8_t>& p, const PdfResult r)
-                {
-                    pdf = p;
-                    pdf_result = r;
-                    finished = true;
-                    loop.quit();
-                };
-
-            QMetaObject::Connection result_connection = connect(print_window.get(), &QtPdfWindow::PdfExportResult, this, on_result);
-            QMetaObject::Connection timer_connection = connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
-
-            Document pdf_document(print_window.get(), print_config, *w->document.get());
-            f.left_indent = (int)margins.left();
-            f.top_indent = (int)margins.top();
-            f.right_indent = (int)margins.right();
-            f.bottom_indent = (int)margins.bottom();
-            pdf_document.Start(f);
-            timer.start();
-            loop.exec();
-
-            disconnect(result_connection);
-            disconnect(timer_connection);
-
-            if (!finished)
-                return std::make_pair(std::vector<uint8_t>{}, PdfResult::Error);
-            return std::make_pair(pdf, pdf_result);
-        };
-
-    std::vector<uint8_t> pdf;
-    PdfResult pdf_result = PdfResult::Error;
-
+    PrintRenderResult rendered;
     if (printer.printRange() == QPrinter::CurrentPage)
     {
-        std::unique_ptr<QtPdfWindow> print_window(new QtPdfWindow(pdf_page_size));
-
-        bool finished = false;
-        QEventLoop loop;
-        QTimer timer;
-        timer.setSingleShot(true);
-        timer.setInterval(60000);
-
-        auto on_result =
-            [&](const std::vector<uint8_t>&, const PdfResult)
-            {
-                finished = true;
-                loop.quit();
-            };
-
-        QMetaObject::Connection result_connection = connect(print_window.get(), &QtPdfWindow::PdfExportResult, this, on_result);
-        QMetaObject::Connection timer_connection = connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
-
-        Document print_document(print_window.get(), print_config, *w->document.get());
-        print_document.Start(f);
-        timer.start();
-        loop.exec();
-
-        disconnect(result_connection);
-        disconnect(timer_connection);
-
-        if (!finished)
+        //render the whole document once to locate the caret page, then render that page only
+        PrintRenderResult probe = RenderPrintPdf(w, print_config, f, pdf_page_size, margins, 0, 0, true);
+        if (probe.timed_out)
         {
             QMessageBox::critical(this, tr("Yutovo"), tr("Timeout while preparing document for printing"));
             return;
         }
-
-        Rect caret_rect = print_document.GetCaretRect(w->document_widget->current_editor_state.caret_state);
-        Rect view_port = print_window->GetViewPort(0);
-        int current_page = 1;
-        if (view_port.height > 0)
-            current_page = (caret_rect.top - view_port.top) / view_port.height + 1;
+        int current_page = probe.caret_page;
         if (current_page < 1)
             current_page = 1;
-
-        std::tie(pdf, pdf_result) = render_pdf(current_page, current_page);
+        rendered = RenderPrintPdf(w, print_config, f, pdf_page_size, margins, current_page, current_page, false);
     }
     else if (printer.printRange() == QPrinter::PageRange)
-    {
-        std::tie(pdf, pdf_result) = render_pdf(printer.fromPage(), printer.toPage());
-    }
+        rendered = RenderPrintPdf(w, print_config, f, pdf_page_size, margins, printer.fromPage(), printer.toPage(), false);
     else
-    {
-        std::tie(pdf, pdf_result) = render_pdf(0, 0);
-    }
+        rendered = RenderPrintPdf(w, print_config, f, pdf_page_size, margins, 0, 0, false);
 
-    if (pdf_result != PdfResult::Success)
+    if (rendered.timed_out)
+    {
+        QMessageBox::critical(this, tr("Yutovo"), tr("Timeout while preparing document for printing"));
+        return;
+    }
+    if (rendered.result != PdfResult::Success)
     {
         QMessageBox::critical(this, tr("Yutovo"), tr("Error preparing document for printing"));
         return;
     }
+    const std::vector<uint8_t>& pdf = rendered.pdf;
 
     QTemporaryFile temp(QDir::temp().filePath("yutovo_print_XXXXXX.pdf"));
     if (!temp.open())
@@ -4444,6 +4370,68 @@ void MainWindow::UpdateCopyPaste()
     const QMimeData* mime_data = clipboard ? clipboard->mimeData() : nullptr;
     paste_action->setEnabled(editable && mime_data && (mime_data->hasText() || mime_data->hasImage()));
     cut_action->setEnabled(editable && !window.editor_state.selection_state.IsEmpty());
+}
+
+MainWindow::PrintRenderResult MainWindow::RenderPrintPdf(DocumentWindow* w, Config& print_config, TextFormat& f, const Size& pdf_page_size, const QMarginsF& margins, int first_page, int last_page, bool need_caret_page)
+{
+    PrintRenderResult out;
+    std::unique_ptr<QtPdfWindow> print_window(new QtPdfWindow(pdf_page_size));
+    if (first_page > 0)
+        print_window->SetPageRange(first_page, last_page);
+
+    bool finished = false;
+    QEventLoop loop;
+    QTimer timer;
+    timer.setSingleShot(true);
+    timer.setInterval(60000);
+
+    auto on_result =
+        [&](const std::vector<uint8_t>& p, const PdfResult r)
+        {
+            out.pdf = p;
+            out.result = r;
+            finished = true;
+            loop.quit();
+        };
+
+    QMetaObject::Connection result_connection = connect(print_window.get(), &QtPdfWindow::PdfExportResult, this, on_result);
+    QMetaObject::Connection timer_connection = connect(&timer, &QTimer::timeout, &loop, &QEventLoop::quit);
+
+    //the nested event loop below pumps the gui, so the tab can be closed while the render runs
+    QPointer<DocumentWindow> tab_guard(w);
+
+    Document print_document(print_window.get(), print_config, *w->document.get());
+    f.left_indent = (int)margins.left();
+    f.top_indent = (int)margins.top();
+    f.right_indent = (int)margins.right();
+    f.bottom_indent = (int)margins.bottom();
+    print_document.Start(f);
+    timer.start();
+    loop.exec();
+
+    disconnect(result_connection);
+    disconnect(timer_connection);
+
+    out.timed_out = !finished;
+    if (!tab_guard)
+    {
+        out.result = PdfResult::Error;
+        out.pdf.clear();
+        return out;
+    }
+
+    if (need_caret_page)
+    {
+        Rect caret_rect = print_document.GetCaretRect(w->document_widget->current_editor_state.caret_state);
+        Rect view_port = print_window->GetViewPort(0);
+        int current_page = 1;
+        if (view_port.height > 0)
+            current_page = (caret_rect.top - view_port.top) / view_port.height + 1;
+        if (current_page < 1)
+            current_page = 1;
+        out.caret_page = current_page;
+    }
+    return out;
 }
 
 void MainWindow::ClearMenuActions(QMenu* menu)
