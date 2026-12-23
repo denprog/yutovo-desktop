@@ -484,98 +484,142 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
         </message>
     </context>
     <context>
-    <name>FindDialog</name>
-    <message>
-        <source>Find</source>
-        <translation>Trova</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Sostituisci</translation>
-    </message>
-    <message>
-        <source>Find:</source>
-        <translation>Trova:</translation>
-    </message>
-    <message>
-        <source>Replace with:</source>
-        <translation>Sostituisci con:</translation>
-    </message>
-    <message>
-        <source>Match case</source>
-        <translation>Rispetta maiuscole/minuscole</translation>
-    </message>
-    <message>
-        <source>Match whole word</source>
-        <translation>Parola intera</translation>
-    </message>
-    <message>
-        <source>Previous match (Shift+Enter)</source>
-        <translation>Corrispondenza precedente (Maiusc+Invio)</translation>
-    </message>
-    <message>
-        <source>Next match (Enter)</source>
-        <translation>Corrispondenza successiva (Invio)</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <translation>Chiudi</translation>
-    </message>
-    <message>
-        <source>Close the dialog (Esc)</source>
-        <translation>Chiudi la finestra (Esc)</translation>
-    </message>
-    <message>
-        <source>Replace all</source>
-        <translation>Sostituisci tutto</translation>
-    </message>
-    <message>
-        <source>Replace the current match and find the next one</source>
-        <translation>Sostituisce la corrispondenza corrente e trova la successiva</translation>
-    </message>
-    <message>
-        <source>Replace every match in the document</source>
-        <translation>Sostituisce tutte le corrispondenze nel documento</translation>
-    </message>
-    <message>
-        <source>Not found</source>
-        <translation>Non trovato</translation>
-    </message>
-</context>
-<context>
+        <name>FindDialog</name>
+        <message>
+            <source>Find</source>
+            <translation>Trova</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Sostituisci</translation>
+        </message>
+        <message>
+            <source>Find:</source>
+            <translation>Trova:</translation>
+        </message>
+        <message>
+            <source>Replace with:</source>
+            <translation>Sostituisci con:</translation>
+        </message>
+        <message>
+            <source>Match case</source>
+            <translation>Rispetta maiuscole/minuscole</translation>
+        </message>
+        <message>
+            <source>Match whole word</source>
+            <translation>Parola intera</translation>
+        </message>
+        <message>
+            <source>Previous match (Shift+Enter)</source>
+            <translation>Corrispondenza precedente (Maiusc+Invio)</translation>
+        </message>
+        <message>
+            <source>Next match (Enter)</source>
+            <translation>Corrispondenza successiva (Invio)</translation>
+        </message>
+        <message>
+            <source>Close</source>
+            <translation>Chiudi</translation>
+        </message>
+        <message>
+            <source>Close the dialog (Esc)</source>
+            <translation>Chiudi la finestra (Esc)</translation>
+        </message>
+        <message>
+            <source>Replace all</source>
+            <translation>Sostituisci tutto</translation>
+        </message>
+        <message>
+            <source>Replace the current match and find the next one</source>
+            <translation>Sostituisce la corrispondenza corrente e trova la successiva</translation>
+        </message>
+        <message>
+            <source>Replace every match in the document</source>
+            <translation>Sostituisce tutte le corrispondenze nel documento</translation>
+        </message>
+        <message>
+            <source>Not found</source>
+            <translation>Non trovato</translation>
+        </message>
+    </context>
+    <context>
         <name>MainWindow</name>
-    <message>
-        <source>Open link in the default application?</source>
-        <translation>Aprire il collegamento nell’applicazione predefinita?</translation>
-    </message>
-    <message>
-        <source>Find</source>
-        <translation>Trova</translation>
-    </message>
-    <message>
-        <source>Replace</source>
-        <translation>Sostituisci</translation>
-    </message>
-    <message>
-        <source>&amp;Find...</source>
-        <translation>&amp;Trova...</translation>
-    </message>
-    <message>
-        <source>Find a substring in the document</source>
-        <translation>Trova una sottostringa nel documento</translation>
-    </message>
-    <message>
-        <source>&amp;Replace...</source>
-        <translation>&amp;Sostituisci...</translation>
-    </message>
-    <message>
-        <source>Replace substrings in the document</source>
-        <translation>Sostituisci sottostringhe nel documento</translation>
-    </message>
-    <message>
-        <source>Search highlight</source>
-        <translation>Evidenziazione ricerca</translation>
-    </message>
+        <message>
+            <source>English</source>
+            <translation>Inglese</translation>
+        </message>
+        <message>
+            <source>Russian</source>
+            <translation>Russo</translation>
+        </message>
+        <message>
+            <source>Spanish</source>
+            <translation>Spagnolo</translation>
+        </message>
+        <message>
+            <source>Portuguese (Brazil)</source>
+            <translation>Portoghese (Brasile)</translation>
+        </message>
+        <message>
+            <source>German</source>
+            <translation>Tedesco</translation>
+        </message>
+        <message>
+            <source>French</source>
+            <translation>Francese</translation>
+        </message>
+        <message>
+            <source>Italian</source>
+            <translation>Italiano</translation>
+        </message>
+        <message>
+            <source>Dutch</source>
+            <translation>Olandese</translation>
+        </message>
+        <message>
+            <source>Include document is outside the allowed directories</source>
+            <translation>Il documento incluso si trova fuori dalle cartelle consentite</translation>
+        </message>
+        <message>
+            <source>Link points outside the document directory</source>
+            <translation>Il collegamento punta fuori dalla cartella del documento</translation>
+        </message>
+        <message>
+            <source>Unsupported link scheme</source>
+            <translation>Schema di collegamento non supportato</translation>
+        </message>
+        <message>
+            <source>Open link in the default application?</source>
+            <translation>Aprire il collegamento nell’applicazione predefinita?</translation>
+        </message>
+        <message>
+            <source>Find</source>
+            <translation>Trova</translation>
+        </message>
+        <message>
+            <source>Replace</source>
+            <translation>Sostituisci</translation>
+        </message>
+        <message>
+            <source>&amp;Find...</source>
+            <translation>&amp;Trova...</translation>
+        </message>
+        <message>
+            <source>Find a substring in the document</source>
+            <translation>Trova una sottostringa nel documento</translation>
+        </message>
+        <message>
+            <source>&amp;Replace...</source>
+            <translation>&amp;Sostituisci...</translation>
+        </message>
+        <message>
+            <source>Replace substrings in the document</source>
+            <translation>Sostituisci sottostringhe nel documento</translation>
+        </message>
+        <message>
+            <source>Search highlight</source>
+            <translation>Evidenziazione ricerca</translation>
+        </message>
         <message>
             <source>This document online</source>
             <translation>Questo documento online</translation>
@@ -776,54 +820,54 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Insert text block</source>
             <translation>Inserisci blocco di testo</translation>
         </message>
-            <message>
-                <source>Unordered list</source>
-                <translation>Elenco puntato</translation>
-            </message>
-            <message>
-                <source>Small circle</source>
-                <translation>Cerchio piccolo</translation>
-            </message>
-            <message>
-                <source>Large circle</source>
-                <translation>Cerchio grande</translation>
-            </message>
-            <message>
-                <source>Diamond</source>
-                <translation>Rombo</translation>
-            </message>
-            <message>
-                <source>Square</source>
-                <translation>Quadrato</translation>
-            </message>
-            <message>
-                <source>Small circle list marker</source>
-                <translation>Punto elenco: cerchio piccolo</translation>
-            </message>
-            <message>
-                <source>Large circle list marker</source>
-                <translation>Punto elenco: cerchio grande</translation>
-            </message>
-            <message>
-                <source>Diamond list marker</source>
-                <translation>Punto elenco: rombo</translation>
-            </message>
-            <message>
-                <source>Square list marker</source>
-                <translation>Punto elenco: quadrato</translation>
-            </message>
-            <message>
-                <source>Numbered list</source>
-                <translation>Elenco numerato</translation>
-            </message>
-            <message>
-                <source>Numbered list with dots</source>
-                <translation>Elenco numerato con punti</translation>
-            </message>
-            <message>
-                <source>Numbered list with brackets</source>
-                <translation>Elenco numerato con parentesi</translation>
-            </message>
+        <message>
+            <source>Unordered list</source>
+            <translation>Elenco puntato</translation>
+        </message>
+        <message>
+            <source>Small circle</source>
+            <translation>Cerchio piccolo</translation>
+        </message>
+        <message>
+            <source>Large circle</source>
+            <translation>Cerchio grande</translation>
+        </message>
+        <message>
+            <source>Diamond</source>
+            <translation>Rombo</translation>
+        </message>
+        <message>
+            <source>Square</source>
+            <translation>Quadrato</translation>
+        </message>
+        <message>
+            <source>Small circle list marker</source>
+            <translation>Punto elenco: cerchio piccolo</translation>
+        </message>
+        <message>
+            <source>Large circle list marker</source>
+            <translation>Punto elenco: cerchio grande</translation>
+        </message>
+        <message>
+            <source>Diamond list marker</source>
+            <translation>Punto elenco: rombo</translation>
+        </message>
+        <message>
+            <source>Square list marker</source>
+            <translation>Punto elenco: quadrato</translation>
+        </message>
+        <message>
+            <source>Numbered list</source>
+            <translation>Elenco numerato</translation>
+        </message>
+        <message>
+            <source>Numbered list with dots</source>
+            <translation>Elenco numerato con punti</translation>
+        </message>
+        <message>
+            <source>Numbered list with brackets</source>
+            <translation>Elenco numerato con parentesi</translation>
+        </message>
         <message>
             <source>Bold</source>
             <translation>Grassetto</translation>
@@ -1172,30 +1216,30 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <source>Equation</source>
             <translation>Equazione</translation>
         </message>
-<message>
-    <source>Equal</source>
-    <translation>Uguale</translation>
-</message>
-<message>
-    <source>Greater</source>
-    <translation>Maggiore</translation>
-</message>
-<message>
-    <source>Less</source>
-    <translation>Minore</translation>
-</message>
-<message>
-    <source>Greater or equal</source>
-    <translation>Maggiore o uguale</translation>
-</message>
-<message>
-    <source>Less or equal</source>
-    <translation>Minore o uguale</translation>
-</message>
-<message>
-    <source>Not equal</source>
-    <translation>Diverso</translation>
-</message>
+        <message>
+            <source>Equal</source>
+            <translation>Uguale</translation>
+        </message>
+        <message>
+            <source>Greater</source>
+            <translation>Maggiore</translation>
+        </message>
+        <message>
+            <source>Less</source>
+            <translation>Minore</translation>
+        </message>
+        <message>
+            <source>Greater or equal</source>
+            <translation>Maggiore o uguale</translation>
+        </message>
+        <message>
+            <source>Less or equal</source>
+            <translation>Minore o uguale</translation>
+        </message>
+        <message>
+            <source>Not equal</source>
+            <translation>Diverso</translation>
+        </message>
         <message>
             <source>Sine</source>
             <translation>Seno</translation>
@@ -1690,6 +1734,26 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
     </context>
     <context>
         <name>PropertiesDialog</name>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Portoghese (Brasile)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>Tedesco</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>Francese</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Italiano</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Olandese</translation>
+    </message>
         <message>
             <source>Document properties</source>
             <translation>Proprietà del documento</translation>

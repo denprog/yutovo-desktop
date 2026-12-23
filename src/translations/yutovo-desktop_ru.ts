@@ -548,6 +548,50 @@
 <context>
     <name>MainWindow</name>
     <message>
+        <source>English</source>
+        <translation>Английский</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>Русский</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>Испанский</translation>
+    </message>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Португальский (Бразилия)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>Немецкий</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>Французский</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Итальянский</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Нидерландский</translation>
+    </message>
+    <message>
+        <source>Include document is outside the allowed directories</source>
+        <translation>Подключаемый документ находится вне разрешённых каталогов</translation>
+    </message>
+    <message>
+        <source>Link points outside the document directory</source>
+        <translation>Ссылка указывает вне каталога документа</translation>
+    </message>
+    <message>
+        <source>Unsupported link scheme</source>
+        <translation>Неподдерживаемая схема ссылки</translation>
+    </message>
+    <message>
         <source>Open link in the default application?</source>
         <translation>Открыть ссылку в приложении по умолчанию?</translation>
     </message>
@@ -1693,6 +1737,26 @@
 </context>
 <context>
     <name>PropertiesDialog</name>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Португальский (Бразилия)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>Немецкий</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>Французский</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Итальянский</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Нидерландский</translation>
+    </message>
     <message>
         <source>Document properties</source>
         <translation>Свойства документа</translation>

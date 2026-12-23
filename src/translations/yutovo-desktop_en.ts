@@ -154,6 +154,50 @@ You assume all responsibility and risk in relation to your use of this applicati
 <context>
     <name>MainWindow</name>
     <message>
+        <source>English</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>Russian</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>Spanish</translation>
+    </message>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Portuguese (Brazil)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>French</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Italian</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Dutch</translation>
+    </message>
+    <message>
+        <source>Include document is outside the allowed directories</source>
+        <translation>Include document is outside the allowed directories</translation>
+    </message>
+    <message>
+        <source>Link points outside the document directory</source>
+        <translation>Link points outside the document directory</translation>
+    </message>
+    <message>
+        <source>Unsupported link scheme</source>
+        <translation>Unsupported link scheme</translation>
+    </message>
+    <message>
         <source>Open link in the default application?</source>
         <translation>Open link in the default application?</translation>
     </message>
@@ -677,6 +721,41 @@ You assume all responsibility and risk in relation to your use of this applicati
     <message>
         <source>Determinant size</source>
         <translation>Determinant size</translation>
+    </message>
+</context>
+<context>
+    <name>PropertiesDialog</name>
+    <message>
+        <source>English</source>
+        <translation>English</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>Russian</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>Spanish</translation>
+    </message>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Portuguese (Brazil)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>German</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>French</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Italian</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Dutch</translation>
     </message>
 </context>
 </TS>

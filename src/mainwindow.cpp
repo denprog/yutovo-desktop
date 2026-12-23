@@ -4787,7 +4787,32 @@ void MainWindow::UpdateLocaleMessage()
     }
     Config c;
     document->GetConfig(c);
-    locale_status->setText(tr("Locale: ") + (tr(yutovo_calculator::LanguageToString(c.language).c_str())));
+
+    auto language_display_name = 
+        [](yutovo_calculator::Language lang)
+        {
+            switch (lang)
+            {
+            case yutovo_calculator::Language::Russian:
+                return tr("Russian");
+            case yutovo_calculator::Language::Spanish:
+                return tr("Spanish");
+            case yutovo_calculator::Language::BrazilianPortuguese:
+                return tr("Portuguese (Brazil)");
+            case yutovo_calculator::Language::German:
+                return tr("German");
+            case yutovo_calculator::Language::French:
+                return tr("French");
+            case yutovo_calculator::Language::Italian:
+                return tr("Italian");
+            case yutovo_calculator::Language::Dutch:
+                return tr("Dutch");
+            default:
+                return tr("English");
+            }
+        };
+
+    locale_status->setText(tr("Locale: ") + language_display_name(c.language));
     UpdateDocumentOnlineLink();
 }
 

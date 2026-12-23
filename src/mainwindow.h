@@ -339,6 +339,7 @@ private:
     void EnableButtons(bool enable);
 
     QString LanguageToString(yutovo_calculator::Language lang);
+
     QString GetUpdateSystemString();
 
     static QIcon LoadIcon(const QString& path);

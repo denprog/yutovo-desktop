@@ -543,7 +543,51 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
     </message>
 </context>
 <context>
-        <name>MainWindow</name>
+    <name>MainWindow</name>
+    <message>
+        <source>English</source>
+        <translation>Engels</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>Russisch</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>Spaans</translation>
+    </message>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Portugees (Brazilië)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>Duits</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>Frans</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Italiaans</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Nederlands</translation>
+    </message>
+    <message>
+        <source>Include document is outside the allowed directories</source>
+        <translation>Het ingesloten document bevindt zich buiten de toegestane mappen</translation>
+    </message>
+    <message>
+        <source>Link points outside the document directory</source>
+        <translation>De link wijst buiten de documentmap</translation>
+    </message>
+    <message>
+        <source>Unsupported link scheme</source>
+        <translation>Niet-ondersteund linkschema</translation>
+    </message>
     <message>
         <source>Open link in the default application?</source>
         <translation>Link openen in de standaardtoepassing?</translation>
@@ -1690,6 +1734,26 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
     </context>
     <context>
         <name>PropertiesDialog</name>
+        <message>
+            <source>Portuguese (Brazil)</source>
+            <translation>Portugees (Brazilië)</translation>
+        </message>
+        <message>
+            <source>German</source>
+            <translation>Duits</translation>
+        </message>
+        <message>
+            <source>French</source>
+            <translation>Frans</translation>
+        </message>
+        <message>
+            <source>Italian</source>
+            <translation>Italiaans</translation>
+        </message>
+        <message>
+            <source>Dutch</source>
+            <translation>Nederlands</translation>
+        </message>
         <message>
             <source>Document properties</source>
             <translation>Documenteigenschappen</translation>

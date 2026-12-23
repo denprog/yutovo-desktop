@@ -543,7 +543,51 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
     </message>
 </context>
 <context>
-        <name>MainWindow</name>
+    <name>MainWindow</name>
+    <message>
+        <source>English</source>
+        <translation>Anglais</translation>
+    </message>
+    <message>
+        <source>Russian</source>
+        <translation>Russe</translation>
+    </message>
+    <message>
+        <source>Spanish</source>
+        <translation>Espagnol</translation>
+    </message>
+    <message>
+        <source>Portuguese (Brazil)</source>
+        <translation>Portugais (Brésil)</translation>
+    </message>
+    <message>
+        <source>German</source>
+        <translation>Allemand</translation>
+    </message>
+    <message>
+        <source>French</source>
+        <translation>Français</translation>
+    </message>
+    <message>
+        <source>Italian</source>
+        <translation>Italien</translation>
+    </message>
+    <message>
+        <source>Dutch</source>
+        <translation>Néerlandais</translation>
+    </message>
+    <message>
+        <source>Include document is outside the allowed directories</source>
+        <translation>Le document inclus se trouve en dehors des répertoires autorisés</translation>
+    </message>
+    <message>
+        <source>Link points outside the document directory</source>
+        <translation>Le lien pointe en dehors du dossier du document</translation>
+    </message>
+    <message>
+        <source>Unsupported link scheme</source>
+        <translation>Schéma de lien non pris en charge</translation>
+    </message>
     <message>
         <source>Open link in the default application?</source>
         <translation>Ouvrir le lien dans l’application par défaut ?</translation>
@@ -1690,6 +1734,26 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
     </context>
     <context>
         <name>PropertiesDialog</name>
+        <message>
+            <source>Portuguese (Brazil)</source>
+            <translation>Portugais (Brésil)</translation>
+        </message>
+        <message>
+            <source>German</source>
+            <translation>Allemand</translation>
+        </message>
+        <message>
+            <source>French</source>
+            <translation>Français</translation>
+        </message>
+        <message>
+            <source>Italian</source>
+            <translation>Italien</translation>
+        </message>
+        <message>
+            <source>Dutch</source>
+            <translation>Néerlandais</translation>
+        </message>
         <message>
             <source>Document properties</source>
             <translation>Propriétés du document</translation>
