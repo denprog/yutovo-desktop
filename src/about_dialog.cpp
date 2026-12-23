@@ -39,6 +39,11 @@ AboutDialog::AboutDialog() :
     connect(form->ok, SIGNAL(clicked()), this, SLOT(OnOkClicked()));
 }
 
+AboutDialog::~AboutDialog()
+{
+    delete form;
+}
+
 void AboutDialog::OnOkClicked()
 {
     close();

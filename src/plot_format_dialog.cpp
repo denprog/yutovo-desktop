@@ -57,6 +57,11 @@ PlotFormatDialog::PlotFormatDialog(yutovo::PlotFormat& _plot_format, bool surfac
     connect(this, &QDialog::accepted, this, &PlotFormatDialog::OnAccepted);
 }
 
+PlotFormatDialog::~PlotFormatDialog()
+{
+    delete form;
+}
+
 void PlotFormatDialog::OnColorClicked()
 {
     QColorDialog d(QColor::fromRgba(plot_format.color.ToInt()), this);

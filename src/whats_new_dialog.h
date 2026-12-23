@@ -21,6 +21,7 @@ class WhatsNewDialog : public QDialog
 
 public:
     WhatsNewDialog(const QString& language, QWidget* parent = nullptr);
+    ~WhatsNewDialog();
 
 private slots:
     void OnOkClicked();

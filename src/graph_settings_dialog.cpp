@@ -35,6 +35,11 @@ GraphSettingsDialog::GraphSettingsDialog(yutovo::GraphFormat& _settings) :
     connect(this, &QDialog::accepted, this, &GraphSettingsDialog::OnAccepted);
 }
 
+GraphSettingsDialog::~GraphSettingsDialog()
+{
+    delete form;
+}
+
 void GraphSettingsDialog::OnColorClicked()
 {
     QColorDialog d(QColor::fromRgba(settings.color.ToInt()), this);

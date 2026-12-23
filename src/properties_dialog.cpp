@@ -42,6 +42,11 @@ PropertiesDialog::PropertiesDialog(yutovo::Config& _config) :
     form->indent_size->setEnabled(form->use_spaces->isChecked());
 }
 
+PropertiesDialog::~PropertiesDialog()
+{
+    delete form;
+}
+
 void PropertiesDialog::accept()
 {
     config.language = (yutovo_calculator::Language)(form->language->currentIndex() + 1);

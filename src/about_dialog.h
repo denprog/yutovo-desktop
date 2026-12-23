@@ -23,6 +23,7 @@ class AboutDialog : public QDialog
 
 public:
     AboutDialog();
+    ~AboutDialog();
 
 private slots:
     void OnOkClicked();

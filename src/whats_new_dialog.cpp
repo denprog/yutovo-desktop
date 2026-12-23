@@ -62,6 +62,11 @@ WhatsNewDialog::WhatsNewDialog(const QString& language, QWidget* parent) :
     connect(form->ok, SIGNAL(clicked()), this, SLOT(OnOkClicked()));
 }
 
+WhatsNewDialog::~WhatsNewDialog()
+{
+    delete form;
+}
+
 void WhatsNewDialog::OnOkClicked()
 {
     close();

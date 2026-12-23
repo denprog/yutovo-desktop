@@ -22,6 +22,7 @@ class PlotFormatDialog : public QDialog
 
 public:
     PlotFormatDialog(yutovo::PlotFormat& _plot_format, bool surface = false, bool histogram = false);
+    ~PlotFormatDialog();
 
 private slots:
     void OnColorClicked();

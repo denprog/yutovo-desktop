@@ -25,6 +25,7 @@ class PropertiesDialog : public QDialog
 
 public:
     PropertiesDialog(yutovo::Config& _config);
+    ~PropertiesDialog();
 
     virtual void accept();
 

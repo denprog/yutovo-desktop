@@ -29,6 +29,11 @@ TermsOfUseDialog::TermsOfUseDialog() :
     connect(form->ok, SIGNAL(clicked()), this, SLOT(OnOkClicked()));
 }
 
+TermsOfUseDialog::~TermsOfUseDialog()
+{
+    delete form;
+}
+
 void TermsOfUseDialog::OnOkClicked()
 {
     close();

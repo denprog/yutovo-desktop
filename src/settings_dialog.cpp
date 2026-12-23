@@ -56,6 +56,11 @@ SettingsDialog::SettingsDialog(yutovo::Config& _config, QHash<QString, QVariant>
     form->settings_tree->expandAll();
 }
 
+SettingsDialog::~SettingsDialog()
+{
+    delete form;
+}
+
 void SettingsDialog::OnSettingsTreeItemActivated(QTreeWidgetItem *item, int column)
 {
     QLayoutItem* _item;

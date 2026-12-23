@@ -24,6 +24,7 @@ class SettingsDialog : public QDialog
 
 public:
     SettingsDialog(yutovo::Config& _config, QHash<QString, QVariant>& _settings);
+    ~SettingsDialog();
 
 private slots:
     void OnSettingsTreeItemActivated(QTreeWidgetItem *item, int column);

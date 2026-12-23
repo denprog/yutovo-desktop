@@ -29,6 +29,11 @@ PrivacyPolicyDialog::PrivacyPolicyDialog() :
     connect(form->ok, SIGNAL(clicked()), this, SLOT(OnOkClicked()));
 }
 
+PrivacyPolicyDialog::~PrivacyPolicyDialog()
+{
+    delete form;
+}
+
 void PrivacyPolicyDialog::OnOkClicked()
 {
     close();

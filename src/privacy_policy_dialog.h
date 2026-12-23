@@ -21,6 +21,7 @@ class PrivacyPolicyDialog : public QDialog
 
 public:
     PrivacyPolicyDialog();
+    ~PrivacyPolicyDialog();
 
 private slots:
     void OnOkClicked();

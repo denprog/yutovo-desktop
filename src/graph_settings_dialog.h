@@ -22,6 +22,7 @@ class GraphSettingsDialog : public QDialog
 
 public:
     GraphSettingsDialog(yutovo::GraphFormat& _settings);
+    ~GraphSettingsDialog();
 
 private slots:
     void OnColorClicked();

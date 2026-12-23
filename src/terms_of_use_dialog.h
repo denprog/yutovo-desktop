@@ -21,6 +21,7 @@ class TermsOfUseDialog : public QDialog
 
 public:
     TermsOfUseDialog();
+    ~TermsOfUseDialog();
 
 private slots:
     void OnOkClicked();
