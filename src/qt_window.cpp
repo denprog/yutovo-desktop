@@ -137,7 +137,8 @@ void QtWindow::DrawFillPath(const std::list<Point>& path, const Color color)
     p.setRenderHint(QPainter::Antialiasing);
     p.setPen(QColor::fromRgba(color.ToInt()));
     p.setBrush(QColor::fromRgba(color.ToInt()));
-    p.setClipRegion(clip_region);
+    if (draw_doc)
+        p.setClipRegion(clip_region);
     QPainterPath _path;
     _path.addPolygon(polygon);
     p.drawPath(_path);
@@ -164,7 +165,8 @@ void QtWindow::DrawBezierPath(const std::list<Point>& path, const Color color)
     p.setRenderHint(QPainter::Antialiasing);
     p.setPen(QColor::fromRgba(color.ToInt()));
     p.setBrush(QColor::fromRgba(color.ToInt()));
-    p.setClipRegion(clip_region);
+    if (draw_doc)
+        p.setClipRegion(clip_region);
     QPainterPath _path;
     _path.moveTo(points[0]);
     for (int i = 1; i < points.size(); i += 3)
