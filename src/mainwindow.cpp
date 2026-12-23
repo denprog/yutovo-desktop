@@ -4471,10 +4471,10 @@ void MainWindow::UpdateRecentFiles(const QString add_file_name)
 {
     if (add_file_name != "")
     {
-        if (recent_files.size() > recent_files_count)
-            recent_files.erase(recent_files.end() - 1);
         recent_files.removeAll(add_file_name);
         recent_files.push_front(add_file_name);
+        while (recent_files.size() > (size_t)recent_files_count)
+            recent_files.erase(recent_files.end() - 1);
     }
 
     ClearMenuActions(recent_files_menu);
