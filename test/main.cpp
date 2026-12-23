@@ -1,6 +1,7 @@
 #include <QtTest/QtTest>
 #include <QApplication>
 #include <QSettings>
+#include <QDir>
 #include <QLocale>
 #include <yutovo-calculator/math_helper.h>
 #include "files.h"
@@ -21,6 +22,9 @@ int main(int argc, char** argv)
     app.setOrganizationName("Yutovo");
     app.setApplicationName("Yutovo Desktop");
     app.setAttribute(Qt::AA_Use96Dpi, true);
+
+    //the tests use the production organization/application name: keep them away from the developer's real configuration
+    QSettings::setPath(QSettings::NativeFormat, QSettings::UserScope, QDir::tempPath() + "/yutovo-desktop-test-settings");
 
     //force English UI for all tests so action text comparisons are stable
     QSettings settings;
