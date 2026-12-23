@@ -50,6 +50,7 @@ ResultSettingsForm::~ResultSettingsForm()
 {
     config.real_result.precision = ui->real_precision->value();
     config.real_result.exp = ui->real_exp->value();
+    config.real_result.default_angle_measure = (AngleMeasure)ui->real_default_angle_measure->currentIndex();
     config.real_result.result_angle_measure = (AngleMeasure)ui->real_result_angle_measure->currentIndex();
     config.real_result.show_angle_measure = ui->real_show_angle_measure->isChecked();
 
@@ -63,6 +64,7 @@ ResultSettingsForm::~ResultSettingsForm()
     config.complex_result.exp = ui->complex_exp->value();
     config.complex_result.form = (ComplexForm)ui->complex_form->currentIndex();
     config.complex_result.max_count = ui->complex_results_count->value();
+    config.complex_result.default_angle_measure = (AngleMeasure)ui->complex_default_angle_measure->currentIndex();
     config.complex_result.result_angle_measure = (AngleMeasure)ui->complex_result_angle_measure->currentIndex();
     config.complex_result.show_angle_measure = ui->complex_show_angle_measure->isChecked();
 
