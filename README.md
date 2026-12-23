@@ -57,6 +57,11 @@ The base features are:
 ## Installing from Snap Store
 [![Get it from the Snap Store](https://snapcraft.io/en/dark/install.svg)](https://snapcraft.io/yutovo)
 
+## Privacy and network use
+
+* Once every 24 hours the application sends an update check to `https://yutovo.ru/service/get-updates` containing only the application version, the operating system name and the interface language. It can be disabled in the settings (System → Check for updates).
+* The feedback dialog sends only the information you enter there plus the files you explicitly attach.
+
 ## Building for Ubuntu
 
 If you haven't yet, build [yutovo-logger](https://github.com/denprog/yutovo-logger), [yutovo-calculator](https://github.com/denprog/yutovo-calculator) and [yutovo-solver](https://github.com/denprog/yutovo-solver), [yutovo-editor](https://github.com/denprog/yutovo-editor).
