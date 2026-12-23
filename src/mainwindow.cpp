@@ -2941,9 +2941,9 @@ void MainWindow::OnStrikethrough()
 
 void MainWindow::OnTextSubscript()
 {
-    superscript_action->setChecked(false);
     if (block_format_slots)
         return;
+    superscript_action->setChecked(false);
     auto document = GetCurrentDocument();
     if (document)
         document->SetSubscript(subscript_action->isChecked());
@@ -2951,9 +2951,9 @@ void MainWindow::OnTextSubscript()
 
 void MainWindow::OnTextSuperscript()
 {
-    subscript_action->setChecked(false);
     if (block_format_slots)
         return;
+    subscript_action->setChecked(false);
     auto document = GetCurrentDocument();
     if (document)
         document->SetSuperscript(superscript_action->isChecked());

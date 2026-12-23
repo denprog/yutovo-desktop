@@ -355,7 +355,6 @@ void DocumentWidget::mousePressEvent(QMouseEvent *event)
 void DocumentWidget::mouseReleaseEvent(QMouseEvent *event)
 {
     mouse_capture_id = ElementId{};
-    EditorState s = document->GetEditorState();
     if (event->button() == Qt::LeftButton)
         document->MouseLButtonUp((int)event->pos().x() + window.document_point.x, (int)event->pos().y() + window.document_point.y);
 }

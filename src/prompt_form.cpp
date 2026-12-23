@@ -92,7 +92,7 @@ void PromptForm::Fill(std::vector<std::pair<IdentifierType, std::string>>&& _pro
 void PromptForm::ActivateCurrentItem()
 {
     int pos = row(currentItem());
-    if (prompt.size() > pos)
+    if (pos >= 0 && (size_t)pos < prompt.size())
         emit PromptActivated(prompt[pos].first, prompt[pos].second);
     hide();
 }
