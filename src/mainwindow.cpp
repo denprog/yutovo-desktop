@@ -3445,6 +3445,8 @@ void MainWindow::OnArcsch()
 void MainWindow::OnGreekLetter()
 {
     QAction* action = qobject_cast<QAction*>(sender());
+    if (!action)
+        return;
     QVariant v = action->data();
     QChar letter = v.toChar();
     auto document = GetCurrentDocument();
@@ -3455,6 +3457,8 @@ void MainWindow::OnGreekLetter()
 void MainWindow::OnCurrency()
 {
     QAction* action = qobject_cast<QAction*>(sender());
+    if (!action)
+        return;
     QVariant v = action->data();
     QString symbol = v.toString();
     auto document = GetCurrentDocument();
