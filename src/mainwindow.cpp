@@ -2458,6 +2458,7 @@ void MainWindow::CheckForUpdates()
 
     QNetworkRequest request(QUrl(UPDATES_SERVER_URL));
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setTransferTimeout(10000);
 
     QJsonDocument doc(json);
     update_network_manager->post(request, doc.toJson());

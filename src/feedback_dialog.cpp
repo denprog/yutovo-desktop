@@ -98,6 +98,7 @@ void FeedbackDialog::SendFeedback()
 
     QNetworkRequest request(QUrl(FEEDBACK_SERVER_URL));
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    request.setTransferTimeout(10000);
 
     QJsonDocument doc(json);
     network_manager->post(request, doc.toJson());
