@@ -25,6 +25,7 @@ private slots:
     void testFindReplaceMode();
     void testFindWholeWord();
     void testFindSelectionPrefill();
+    void testFindSelectionPrefillWrapped();
     void testFindNavigation();
     void testFindTabSwitch();
     void testFindMatchCase();

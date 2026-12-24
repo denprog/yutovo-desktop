@@ -550,3 +550,85 @@ void TestFind::testFindSelectionPrefill()
 
     dialog->close();
 }
+
+//A selection crossing the line breaks of a wrapped paragraph prefills the search field with the whole selected text,
+//and a phrase crossing them is found and replaced as a whole
+void TestFind::testFindSelectionPrefillWrapped()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    //a fresh document starts with a calculator and the caret stands inside it, where spaces are not typed -
+    //click into the document text below the block and start a new paragraph there
+    DocumentWindow* wnd = (DocumentWindow*)window->ui->editor_tabs->currentWidget();
+    QVERIFY(wnd);
+    QTest::mouseClick(wnd->document_widget, Qt::LeftButton, Qt::NoModifier, QPoint(300, 350));
+    QTest::qWait(200);
+    document->WaitTask(document->InsertParagraph(true));
+
+    //a long paragraph wraps into several lines; the phrase repeats between every two triples of the text,
+    //so some of its matches cross the line breaks
+    std::string text;
+    for (int i = 0; i < 60; ++i)
+        text += i < 59 ? "alpha beta gamma " : "alpha beta gamma";
+    document->WaitTask(document->InsertString(text, true));
+
+    //the caret is at the end of the text now - its paragraph is the one just filled
+    yutovo::ElementPtr str = document->GetParent(document->GetEditorState().caret_state.id);
+    QVERIFY(str && document->IsString(str->id));
+    yutovo::ElementPtr row = document->GetParent(str->id);
+    QVERIFY(row);
+    yutovo::ElementPtr paragraph = document->GetParent(row->id);
+    QVERIFY(paragraph && document->IsParagraph(paragraph->id));
+    QVERIFY(QString::fromStdU32String(document->ToText(paragraph->id)) == QString::fromStdString(text));
+    QVERIFY(paragraph->elements->Count() > 2);
+
+    //the first two lines of the paragraph are selected together - such a selection is kept as the rows of the paragraph
+    yutovo::EditorState state;
+    state.caret_state = yutovo::CaretState(paragraph->elements->Get(0)->elements->Get(0)->id, 0);
+    document->SetEditorState(state);
+    document->WaitTask(document->MoveCaretDown(true));
+    document->WaitTask(document->MoveCaretDown(true));
+    const QString lines = QString::fromStdU32String(document->ToText(paragraph->elements->Get(0)->id) +
+        document->ToText(paragraph->elements->Get(1)->id));
+    QVERIFY(lines.length() > 100);
+
+    //the whole selected text prefills the field
+    auto find_action = window->findChild<QAction*>("find_action");
+    QVERIFY(find_action);
+    find_action->trigger();
+    auto dialog = window->findChild<FindDialog*>();
+    QVERIFY(dialog);
+    auto edit = dialog->findChild<QLineEdit*>("search_edit");
+    QVERIFY(edit);
+    QCOMPARE(edit->text(), lines);
+
+    //every match is found - the ones crossing the line breaks included
+    edit->setText("gamma alpha beta");
+    auto count = dialog->findChild<QLabel*>("search_count");
+    QVERIFY(count);
+    QTRY_COMPARE(count->text(), QString("1/59"));
+
+    //replace all substitutes every match as a whole
+    window->findChild<QAction*>("replace_action")->trigger();
+    auto replace_edit = dialog->findChild<QLineEdit*>("replace_edit");
+    QVERIFY(replace_edit && replace_edit->isVisible());
+    replace_edit->setText("X");
+    QString replaced = "alpha beta ";
+    for (int i = 0; i < 59; ++i)
+        replaced += "X ";
+    replaced += "gamma";
+    dialog->findChild<QPushButton*>("replace_all_button")->click();
+    QTRY_COMPARE(QString::fromStdU32String(document->ToText(paragraph->id)), replaced);
+    QTRY_COMPARE(count->text(), QString("Not found"));
+
+    //one undo returns the whole text
+    document->Undo();
+    QVERIFY(QTest::qWaitFor(
+        [&]() -> bool
+        {
+            return QString::fromStdU32String(document->ToText(paragraph->id)) == QString::fromStdString(text);
+        }));
+
+    dialog->close();
+}
