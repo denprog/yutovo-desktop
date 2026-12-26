@@ -423,7 +423,7 @@ void MainWindow::SetupGuiActions()
 
 void MainWindow::AddEditorTab(const QString name, const QString tooltip)
 {
-    DocumentWindow* wnd = new DocumentWindow(config, settings, this);
+    DocumentWindow* wnd = new DocumentWindow(config, this);
 
     connect(wnd, &DocumentWindow::CaretMoved, this, &MainWindow::OnCaretMoved);
     connect(wnd, &DocumentWindow::DocumentChanged, this, &MainWindow::OnDocumentChanged);
@@ -4182,6 +4182,7 @@ void MainWindow::ReadSettings()
     settings.beginGroup("Documents");
     config.auto_prompt = settings.value("auto_prompt", true).toBool();
     config.undo_size = settings.value("undo_size", 100).toInt();
+    config.click_link = settings.value("click_link", 0).toInt();
     settings.endGroup();
 
     settings.beginGroup("Service");

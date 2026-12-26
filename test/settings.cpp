@@ -7,6 +7,7 @@
 
 #include "settings.h"
 #include <QAction>
+#include <QComboBox>
 #include <QDialogButtonBox>
 #include <QPushButton>
 #include <QSpinBox>
@@ -88,6 +89,19 @@ void TestSettings::SetRealPrecision(SettingsDialog* dialog, uint precision)
     auto spin = dialog->findChild<QSpinBox*>("real_precision");
     QTRY_VERIFY(spin != nullptr);
     spin->setValue(precision);
+}
+
+void TestSettings::SetClickLink(SettingsDialog* dialog, uint click_link)
+{
+    auto tree = dialog->findChild<QTreeWidget*>("settings_tree");
+    QVERIFY(tree);
+    auto items = tree->findItems("Documents", Qt::MatchExactly | Qt::MatchRecursive);
+    QVERIFY(items.size() == 1);
+    emit tree->itemClicked(items.first(), 0);
+
+    auto combo = dialog->findChild<QComboBox*>("click_link");
+    QTRY_VERIFY(combo != nullptr);
+    combo->setCurrentIndex(click_link);
 }
 
 //Result settings changed in the settings dialog must reach the open documents so that each new result picks them up
@@ -172,4 +186,45 @@ void TestSettings::testSearchHighlightColorButton()
 
     //the default is the light orange one
     QVERIFY(config.search_highlight_color == yutovo::Color::FromHex("#ffb84d"));
+}
+
+//The way of following a link chosen in the settings dialog must reach the config of the open documents
+void TestSettings::testClickLinkSettingReachesOpenDocuments()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    Config c;
+    document->GetConfig(c);
+    const uint original_click_link = c.click_link;
+    const uint new_click_link = original_click_link == 1 ? 0 : 1;
+
+    OpenSettings(
+        [&](SettingsDialog* dialog) -> void
+        {
+            SetClickLink(dialog, new_click_link);
+        });
+
+    QTRY_VERIFY(
+        [&]() -> bool
+        {
+            Config nc;
+            document->GetConfig(nc);
+            return nc.click_link == new_click_link;
+        }());
+
+    //restore the original value for the following tests
+    OpenSettings(
+        [&](SettingsDialog* dialog) -> void
+        {
+            SetClickLink(dialog, original_click_link);
+        });
+
+    QTRY_VERIFY(
+        [&]() -> bool
+        {
+            Config rc;
+            document->GetConfig(rc);
+            return rc.click_link == original_click_link;
+        }());
 }

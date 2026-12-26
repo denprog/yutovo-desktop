@@ -26,10 +26,12 @@ private slots:
     void testResultSettingsApplyToOpenDocuments();
     void testResultSettingsKeptWhenNotChanged();
     void testSearchHighlightColorButton();
+    void testClickLinkSettingReachesOpenDocuments();
 
 private:
     MainWindow* window;
 
     void OpenSettings(const std::function<void(SettingsDialog*)>& interact);
     void SetRealPrecision(SettingsDialog* dialog, uint precision);
+    void SetClickLink(SettingsDialog* dialog, uint click_link);
 };

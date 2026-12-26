@@ -16,11 +16,10 @@
 
 //DocumentWidget
 
-DocumentWidget::DocumentWidget(QWidget *parent, yutovo::Config& _config, QSettings& _settings) :
+DocumentWidget::DocumentWidget(QWidget *parent, yutovo::Config& _config) :
     QWidget(parent),
     window(size().width(), size().height(), _config),
     prompt_form(this),
-    settings(_settings),
     logger(Logger::GetInstance(_config.logs_path + "/yutovo-desktop", "yutovo-desktop", _config.log_console, _config.log_file))
 {
     connect(&window, &QtWindow::DocumentUpdated, this, &DocumentWidget::OnDocumentUpdated);
@@ -339,9 +338,8 @@ void DocumentWidget::mousePressEvent(QMouseEvent *event)
             }
         }
 
-        int c = settings.value("Documents/click_link", 0).toInt();
-        caret_moving_task_id = document->MoveCaret(x, y, ((event->modifiers() == Qt::ControlModifier && c == 1) || 
-            (event->modifiers() == 0 && c == 0)));
+        caret_moving_task_id = document->MoveCaret(x, y, ((event->modifiers() == Qt::ControlModifier && document->config.click_link == 1) || 
+            (event->modifiers() == 0 && document->config.click_link == 0)));
         left_click_pos = QPoint{x, y};
     }
     else if (event->buttons() == Qt::RightButton)
@@ -416,9 +414,9 @@ void DocumentWidget::mouseMoveEvent(QMouseEvent *event)
     
     if (document->IsString(id) && (document->IsEditable(id) || document->IsInsideResult(id)))
     {
-        int c = settings.value("Documents/click_link", 0).toInt();
-        if (document->GetElementType(id) == ElementType::LINK && ((event->modifiers() == Qt::ControlModifier && c == 1) ||
-            (event->modifiers() == 0 && c == 0)))
+        if (document->GetElementType(id) == ElementType::LINK && 
+            ((event->modifiers() == Qt::ControlModifier && document->config.click_link == 1) || 
+            (event->modifiers() == 0 && document->config.click_link == 0)))
         {
             setCursor(Qt::PointingHandCursor);
         }

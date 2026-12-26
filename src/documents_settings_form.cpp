@@ -32,5 +32,6 @@ DocumentsSettingsForm::~DocumentsSettingsForm()
     settings["Documents/auto_prompt"] = form->auto_prompt->isChecked();
     config.undo_size = form->undo_size->value();
     config.auto_prompt = form->auto_prompt->isChecked();
+    config.click_link = form->click_link->currentIndex();
     delete form;
 }

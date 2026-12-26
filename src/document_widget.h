@@ -9,7 +9,6 @@
 #define __DOCUMENT_WIDGET_H__
 
 #include <QWidget>
-#include <QSettings>
 #include <cstdio>
 #include <memory>
 #include <yutovo-editor/document.h>
@@ -24,7 +23,7 @@ class DocumentWidget : public QWidget
     Q_OBJECT
 
 public:
-    DocumentWidget(QWidget *parent, yutovo::Config& _config, QSettings& _settings);
+    DocumentWidget(QWidget *parent, yutovo::Config& _config);
     virtual ~DocumentWidget();
 
     DocumentPtr CreateDocument(Config& config);
@@ -82,8 +81,6 @@ private:
     ShortcutsMap shortcuts_map;
     
     EditorState current_editor_state;
-
-    QSettings& settings;
 
     uint caret_moving_task_id = 0;
 
