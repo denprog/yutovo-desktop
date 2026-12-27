@@ -834,8 +834,8 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Rechenblock</translation>
     </message>
     <message>
-        <source>Insert text block</source>
-        <translation>Textblock einfügen</translation>
+        <source>Text block</source>
+        <translation>Textblock</translation>
     </message>
         <message>
             <source>Unordered list</source>

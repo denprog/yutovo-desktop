@@ -833,8 +833,8 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Blocco di calcolo</translation>
         </message>
         <message>
-            <source>Insert text block</source>
-            <translation>Inserisci blocco di testo</translation>
+            <source>Text block</source>
+            <translation>Blocco di testo</translation>
         </message>
         <message>
             <source>Unordered list</source>

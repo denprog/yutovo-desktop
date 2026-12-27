@@ -836,8 +836,8 @@
         <translation>Блок вычислений</translation>
     </message>
     <message>
-        <source>Insert text block</source>
-        <translation>Вставить текстовый блок</translation>
+        <source>Text block</source>
+        <translation>Текстовый блок</translation>
     </message>
         <message>
             <source>Unordered list</source>

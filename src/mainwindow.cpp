@@ -673,10 +673,10 @@ void MainWindow::CreateActions()
     connect(calculator_action, &QAction::triggered, this, &MainWindow::OnInsertCode);
     format_toolbar->addAction(calculator_action);
 
-    text_block_action = new QAction(LoadIcon(":/icons/images/format/text_block.png"), tr("Insert text block"), this);
+    text_block_action = new QAction(LoadIcon(":/icons/images/format/text_block.png"), tr("Text block"), this);
     text_block_action->setObjectName("text_block_action");
     text_block_action->setProperty("command", "\\text_block");
-    text_block_action->setStatusTip(tr("Insert text block"));
+    text_block_action->setStatusTip(tr("Text block"));
     connect(text_block_action, &QAction::triggered, this, &MainWindow::OnInsertTextBlock);
     format_toolbar->addAction(text_block_action);
 

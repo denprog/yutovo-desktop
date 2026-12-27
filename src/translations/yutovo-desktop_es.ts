@@ -836,8 +836,8 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Bloque de cálculo</translation>
     </message>
     <message>
-        <source>Insert text block</source>
-        <translation>Insertar bloque de texto</translation>
+        <source>Text block</source>
+        <translation>Bloque de texto</translation>
     </message>
         <message>
             <source>Unordered list</source>

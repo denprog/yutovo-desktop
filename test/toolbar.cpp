@@ -609,7 +609,7 @@ void TestToolbar::testTextBlock()
     auto action = window->findChild<QAction*>("text_block_action");
     QVERIFY(action);
     QVERIFY(!action->icon().isNull());
-    QCOMPARE(action->text(), "Insert text block");
+    QCOMPARE(action->text(), "Text block");
 
     action->trigger();
     QTest::qWait(200);

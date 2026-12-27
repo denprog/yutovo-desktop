@@ -833,8 +833,8 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
             <translation>Rekenblok</translation>
         </message>
         <message>
-            <source>Insert text block</source>
-            <translation>Tekstblok invoegen</translation>
+            <source>Text block</source>
+            <translation>Tekstblok</translation>
         </message>
             <message>
                 <source>Unordered list</source>

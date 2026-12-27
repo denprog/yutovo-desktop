@@ -833,8 +833,8 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Bloc de calcul</translation>
         </message>
         <message>
-            <source>Insert text block</source>
-            <translation>Insérer un bloc de texte</translation>
+            <source>Text block</source>
+            <translation>Bloc de texte</translation>
         </message>
             <message>
                 <source>Unordered list</source>
