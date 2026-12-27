@@ -89,8 +89,8 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Cornice della pagina</translation>
         </message>
         <message>
-            <source>Code block frame</source>
-            <translation>Cornice del blocco di codice</translation>
+            <source>Calculation block frame</source>
+            <translation>Cornice del blocco di calcolo</translation>
         </message>
         <message>
             <source>Numbers</source>
@@ -829,8 +829,8 @@ Voi assumete l'intera responsabilità e il rischio relativi all'utilizzo di ques
             <translation>Ricalcola l'intero documento</translation>
         </message>
         <message>
-            <source>Insert calculator</source>
-            <translation>Inserisci calcolatrice</translation>
+            <source>Calculation block</source>
+            <translation>Blocco di calcolo</translation>
         </message>
         <message>
             <source>Insert text block</source>

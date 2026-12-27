@@ -92,8 +92,8 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Borda da página</translation>
     </message>
     <message>
-        <source>Code block frame</source>
-        <translation>Borda do bloco de código</translation>
+        <source>Calculation block frame</source>
+        <translation>Borda do bloco de cálculos</translation>
     </message>
     <message>
         <source>Numbers</source>
@@ -832,8 +832,8 @@ Você assume toda a responsabilidade e risco relacionados ao uso deste aplicativ
         <translation>Recalcular todo o documento</translation>
     </message>
     <message>
-        <source>Insert calculator</source>
-        <translation>Inserir calculadora</translation>
+        <source>Calculation block</source>
+        <translation>Bloco de cálculos</translation>
     </message>
     <message>
         <source>Insert text block</source>

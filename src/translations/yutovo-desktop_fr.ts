@@ -89,8 +89,8 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Cadre de page</translation>
         </message>
         <message>
-            <source>Code block frame</source>
-            <translation>Cadre du bloc de code</translation>
+            <source>Calculation block frame</source>
+            <translation>Cadre du bloc de calcul</translation>
         </message>
         <message>
             <source>Numbers</source>
@@ -829,8 +829,8 @@ Vous assumez l'entière responsabilité et tous les risques liés à l'utilisati
             <translation>Recalculer tout le document</translation>
         </message>
         <message>
-            <source>Insert calculator</source>
-            <translation>Insérer un calculateur</translation>
+            <source>Calculation block</source>
+            <translation>Bloc de calcul</translation>
         </message>
         <message>
             <source>Insert text block</source>

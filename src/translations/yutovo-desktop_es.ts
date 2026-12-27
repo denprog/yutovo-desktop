@@ -92,8 +92,8 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Marco de página</translation>
     </message>
     <message>
-        <source>Code block frame</source>
-        <translation>Marco del bloque de código</translation>
+        <source>Calculation block frame</source>
+        <translation>Marco del bloque de cálculo</translation>
     </message>
     <message>
         <source>Numbers</source>
@@ -832,8 +832,8 @@ Usted acepta toda la responsabilidad y el riesgo relacionados con el uso de esta
         <translation>Recalcular todo el documento</translation>
     </message>
     <message>
-        <source>Insert calculator</source>
-        <translation>Insertar calculadora</translation>
+        <source>Calculation block</source>
+        <translation>Bloque de cálculo</translation>
     </message>
     <message>
         <source>Insert text block</source>

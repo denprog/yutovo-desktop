@@ -92,8 +92,8 @@
         <translation>Рамка страницы</translation>
     </message>
     <message>
-        <source>Code block frame</source>
-        <translation>Рамка блока кода</translation>
+        <source>Calculation block frame</source>
+        <translation>Рамка блока вычислений</translation>
     </message>
     <message>
         <source>Numbers</source>
@@ -832,8 +832,8 @@
         <translation>Пересчитать весь документ</translation>
     </message>
     <message>
-        <source>Insert calculator</source>
-        <translation>Вставить калькулятор</translation>
+        <source>Calculation block</source>
+        <translation>Блок вычислений</translation>
     </message>
     <message>
         <source>Insert text block</source>

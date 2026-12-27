@@ -667,9 +667,9 @@ void MainWindow::CreateActions()
     format_toolbar->setObjectName("format_toolbar");
     format_toolbar->setStyleSheet("QToolBar{spacing:4px;}");
 
-    calculator_action = new QAction(LoadIcon(":/icons/images/format/code.png"), tr("Insert calculator"), this);
+    calculator_action = new QAction(LoadIcon(":/icons/images/format/code.png"), tr("Calculation block"), this);
     calculator_action->setProperty("command", "\\code");
-    calculator_action->setStatusTip(tr("Insert calculator"));
+    calculator_action->setStatusTip(tr("Calculation block"));
     connect(calculator_action, &QAction::triggered, this, &MainWindow::OnInsertCode);
     format_toolbar->addAction(calculator_action);
 

@@ -89,8 +89,8 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
             <translation>Paginakader</translation>
         </message>
         <message>
-            <source>Code block frame</source>
-            <translation>Codeblokkader</translation>
+            <source>Calculation block frame</source>
+            <translation>Rekenblokkader</translation>
         </message>
         <message>
             <source>Numbers</source>
@@ -829,8 +829,8 @@ U draagt de volledige verantwoordelijkheid en het risico voor het gebruik van de
             <translation>Het hele document opnieuw berekenen</translation>
         </message>
         <message>
-            <source>Insert calculator</source>
-            <translation>Rekenmachine invoegen</translation>
+            <source>Calculation block</source>
+            <translation>Rekenblok</translation>
         </message>
         <message>
             <source>Insert text block</source>

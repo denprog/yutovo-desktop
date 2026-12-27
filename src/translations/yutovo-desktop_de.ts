@@ -90,8 +90,8 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Seitenrahmen</translation>
     </message>
     <message>
-        <source>Code block frame</source>
-        <translation>Rahmen des Codeblocks</translation>
+        <source>Calculation block frame</source>
+        <translation>Rahmen des Rechenblocks</translation>
     </message>
     <message>
         <source>Numbers</source>
@@ -830,8 +830,8 @@ Sie übernehmen die gesamte Verantwortung und das gesamte Risiko im Zusammenhang
         <translation>Gesamtes Dokument neu berechnen</translation>
     </message>
     <message>
-        <source>Insert calculator</source>
-        <translation>Rechner einfügen</translation>
+        <source>Calculation block</source>
+        <translation>Rechenblock</translation>
     </message>
     <message>
         <source>Insert text block</source>
