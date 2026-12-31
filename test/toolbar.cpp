@@ -1072,3 +1072,80 @@ void TestToolbar::testMatrixToolbar()
     QVERIFY(determinant->isEnabled());
     QVERIFY(vector->isEnabled());
 }
+
+//The subscript/superscript toggles follow the whole selection: the state is merged over the selected strings like the other toggles,
+//so the button stays pressed after decorating a selection and the second press turns the decoration off
+void TestToolbar::testTextSubscript()
+{
+    auto document = window->GetCurrentDocument();
+    QVERIFY(document);
+
+    QAction* subscript = window->subscript_action;
+    QAction* superscript = window->superscript_action;
+    QVERIFY(subscript && subscript->isCheckable());
+    QVERIFY(superscript && superscript->isCheckable());
+
+    //click into the document text below the code block and type a line
+    auto widget = window->findChild<DocumentWidget*>();
+    QVERIFY(widget);
+    QTest::mouseClick(widget, Qt::LeftButton, Qt::NoModifier, QPoint(300, 350));
+    QTest::qWait(200);
+    document->WaitTask(document->InsertString("H2O", true));
+    QTest::qWait(200);
+
+    auto html_contains = 
+        [document](const char* part) -> bool
+        {
+            return QString::fromStdString(document->ToHtml()).contains(part);
+        };
+
+    //select the "2" forward - both toggles are off for a plain selection
+    //(Home would go to the paragraph start, the code block of a new document shares the paragraph with the typed text)
+    document->WaitTask(document->MoveCaretLeft(false));
+    document->WaitTask(document->MoveCaretLeft(false));
+    document->WaitTask(document->MoveCaretRight(true));
+    QTest::qWait(200);
+    QVERIFY(subscript->isEnabled());
+    QVERIFY(!subscript->isChecked());
+    QVERIFY(!superscript->isChecked());
+
+    //the first press decorates the selection and the toggle stays pressed
+    subscript->trigger();
+    QTest::qWait(300);
+    QVERIFY2(html_contains("<sub>2</sub>"), QString::fromStdString(document->ToHtml()).toUtf8());
+    QVERIFY(subscript->isChecked());
+    QVERIFY(!superscript->isChecked());
+
+    //the second press turns the decoration off
+    subscript->trigger();
+    QTest::qWait(300);
+    QVERIFY(!html_contains("<sub>"));
+    QVERIFY(!subscript->isChecked());
+
+    //superscript replaces the subscript of the selection
+    subscript->trigger();
+    QTest::qWait(300);
+    QVERIFY(subscript->isChecked());
+    superscript->trigger();
+    QTest::qWait(300);
+    QVERIFY2(html_contains("<sup>2</sup>"), QString::fromStdString(document->ToHtml()).toUtf8());
+    QVERIFY(!html_contains("<sub>"));
+    QVERIFY(superscript->isChecked());
+    QVERIFY(!subscript->isChecked());
+
+    //and subscript replaces the superscript of the selection
+    subscript->trigger();
+    QTest::qWait(300);
+    QVERIFY2(html_contains("<sub>2</sub>"), QString::fromStdString(document->ToHtml()).toUtf8());
+    QVERIFY(!html_contains("<sup>"));
+    QVERIFY(subscript->isChecked());
+    QVERIFY(!superscript->isChecked());
+
+    //without a selection the toggles follow the string under the caret
+    document->WaitTask(document->MoveCaretRight(false));
+    QTest::qWait(200);
+    QVERIFY(!subscript->isChecked());
+    document->WaitTask(document->MoveCaretLeft(false));
+    QTest::qWait(200);
+    QVERIFY(subscript->isChecked());
+}

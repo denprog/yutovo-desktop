@@ -47,6 +47,8 @@ private slots:
     void testTextBlockNoCodeBlock();
     void testTextBlockInText();
 
+    void testTextSubscript();
+
 private:
     MainWindow* window;
 };

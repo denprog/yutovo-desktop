@@ -445,7 +445,8 @@ void QtWindow::OnCaretMoved(const EditorState _editor_state)
     {
         //the merge below starts from an empty format
         string_format.Reset();
-        bool set_family = true, set_size = true, set_bold = true, set_italic = true, set_underline = true, set_strikethrough = true;
+        bool set_family = true, set_size = true, set_bold = true, set_italic = true, set_underline = true, set_strikethrough = true, 
+            set_subscript = true, set_superscript = true;
         for (auto& state : s.state)
         {
             for (int i = state.start; i < state.start + state.size; ++i)
@@ -513,6 +514,26 @@ void QtWindow::OnCaretMoved(const EditorState _editor_state)
                         }
                         else
                             string_format.strikethrough = f.strikethrough;
+                    }
+                    if (set_subscript)
+                    {
+                        if (string_format.subscript == true && f.subscript == false)
+                        {
+                            string_format.subscript = false;
+                            set_subscript = false;
+                        }
+                        else
+                            string_format.subscript = f.subscript;
+                    }
+                    if (set_superscript)
+                    {
+                        if (string_format.superscript == true && f.superscript == false)
+                        {
+                            string_format.superscript = false;
+                            set_superscript = false;
+                        }
+                        else
+                            string_format.superscript = f.superscript;
                     }
                 }
             }
